@@ -1,0 +1,25 @@
+Checked Modular
+Checked Tail
+Checked Checks
+Checked Fast
+Checked AllSizesCore
+Checked EventBoundCore
+Checked Sphere
+Checked SphereTail
+Checked PackedSphere
+Checked SphereRows0
+Checked IntegerSeeds
+Checked ModularDigits
+Checked Finite
+Checked SphereRows1
+Checked SphereRows2
+Checked SphereRows3
+Checked SphereRows5
+Checked SphereRows6
+Checked SphereRows4
+Checked TailRows
+'Erdos142Nroot.wroblewski' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Nroot.uniform_roth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Nroot.uniform_erdos142' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked AllSizes
+Fresh build complete: 21 modules.
