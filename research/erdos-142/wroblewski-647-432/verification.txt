@@ -1,0 +1,61 @@
+Fresh Lean 4.33.1 build of the graded-witness proof at exponent 647/432
+
+Checked Modular
+Checked Tail
+Checked Checks
+Checked Fast
+Checked AllSizesCore
+Checked IntegerMask
+Checked EventBoundCore
+Checked Sphere
+Checked GradedSeed0
+Checked GradedSeed3
+Checked GradedSeed1
+Checked GradedSeed2
+Checked SphereTail
+Checked PackedSphere
+Checked SphereRows0
+Checked IntegerSeeds
+Checked ModularDigits
+Checked Finite
+Checked RefSeeds
+Checked SphereRows1
+Checked SphereRows3
+Checked SphereRows4
+Checked SphereRows5
+Checked SphereRows6
+Checked WeakSparse
+Checked SphereRows2
+Checked SparseCheck
+Checked TailRows
+Checked WeakSphere
+Checked AllSizes
+Checked Refinements
+Checked RefSphere1
+Checked RefSphere10
+Checked RefSphere11
+Checked RefDigits
+Checked RefSphere12
+Checked RefProducts
+Checked RefSphere13
+Checked RefSphere14
+Checked RefSphere3
+Checked RefSphere2
+Checked RefSphere0
+Checked RefSphere4
+Checked RefSphere5
+Checked RefSphere8
+Checked RefSphere7
+Checked RefSphere9
+Checked RefSphere6
+Checked RefFinite
+'Erdos142Graded.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Graded.one_based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Graded.uniform_erdos142' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked RefAll
+Fresh build complete: 50 modules.
+
+Independent exact integer replay
+239 certified rows cover every n from 1 through 51,718,605,749,551,104.
+Digit count 447,000,576, modulus 8,649,755,859,375, and induction factor 447,000,512 verified.
+Uniform exponent 647/432 certified for every positive integer.
