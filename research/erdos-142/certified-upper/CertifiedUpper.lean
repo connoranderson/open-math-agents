@@ -378,3 +378,44 @@ theorem progression_across_each_hole {N k : ℕ} (hk : 1 < k) (A : Finset ℕ)
 end Erdos142Upper
 
 #print axioms Erdos142Upper.progression_across_each_hole
+
+namespace Erdos142Upper
+open Finset
+
+/-- Across each hole there is a nearly arithmetic progression. Exactly one gap is
+one unit longer than its other gaps. The preceding extremal number is the only
+hypothesis on the size. -/
+theorem one_long_gap_at_each_hole {N k : ℕ} (hk : 1 < k) (A : Finset ℕ)
+    (hA : A ⊆ Icc 1 (N+1)) (hf : (A : Set ℕ).IsAPOfLengthFree k)
+    (hlarge : Set.IsAPOfLengthFree.maxCard k N < A.card)
+    {h : ℕ} (hh : h ∈ Icc 1 (N+1)) (hmiss : h ∉ A) :
+    ∃ a d b : ℕ, 1 ≤ a ∧ 0 < d ∧ 0 < b ∧ b < k ∧ a+(k-1)*d ≤ N ∧
+      a+(b-1)*d < h ∧ h ≤ a+b*d ∧
+      ∀ j < k, a+j*d+(if j<b then 0 else 1) ∈ A := by
+  obtain ⟨a,d,hd,hl,hr,hmem⟩ := progression_across_each_hole hk A hA hf hlarge h hh hmiss
+  have crossing : ∃ j : ℕ, h ≤ a+j*d := ⟨k-1, hr⟩
+  let b := Nat.find crossing
+  have hb : h ≤ a+b*d := Nat.find_spec crossing
+  have hb_le : b ≤ k-1 := Nat.find_min' crossing hr
+  have hfirst (j : ℕ) (hj : j < b) : a+j*d < h :=
+    lt_of_not_ge (Nat.find_min crossing hj)
+  have hb_pos : 0 < b := by
+    by_contra! hzero
+    have : b = 0 := by omega
+    simp [this] at hb
+    omega
+  have ha : a ∈ A := by simpa [hl] using hmem 0 (by omega)
+  have hend : a+(k-1)*d+1 ∈ A := by simpa [not_lt.mpr hr] using hmem (k-1) (by omega)
+  have hlo := (mem_Icc.mp (hA ha)).1
+  have hhi := (mem_Icc.mp (hA hend)).2
+  refine ⟨a,d,b,hlo,hd,hb_pos,by omega,by omega,hfirst _ (by omega),hb,?_⟩
+  intro j hj
+  by_cases hbefore : j < b
+  · simpa [hbefore,hfirst j hbefore] using hmem j hj
+  · have hafter : h ≤ a+j*d := hb.trans (Nat.add_le_add_left
+        (Nat.mul_le_mul_right d (Nat.le_of_not_gt hbefore)) a)
+    simpa [hbefore,not_lt.mpr hafter] using hmem j hj
+
+end Erdos142Upper
+
+#print axioms Erdos142Upper.one_long_gap_at_each_hole
