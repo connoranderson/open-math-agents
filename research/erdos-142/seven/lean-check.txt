@@ -13,3 +13,8 @@
 'Erdos142Seven.exact140' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos142Seven.punctured_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos142Seven.exact55_of_upper54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Seven.beyond_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Seven.first_after_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Seven.corrected54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Seven.corrected55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Cover.upper54' depends on axioms: [propext, Classical.choice, Quot.sound]

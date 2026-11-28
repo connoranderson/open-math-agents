@@ -163,6 +163,11 @@ private lemma certified_free (N M k : ℕ) (hk : 2≤k)
   simp at hit
 
 
+theorem numeric_lower (N M v : ℕ)
+    (hc : ∀ d : Fin (N+1), d.val≠0 → common M d.val 6=0)
+    (hcard : (maskSet N M).card=v) : v≤r 7 N :=
+  hcard ▸ card_le (maskSet N M) (filter_subset _ _) (certified_free N M 7 (by decide) hc)
+
 def witness188 : ℕ := 778459467183605657461590574302616414378624292223193169790
 
 set_option maxRecDepth 5000 in

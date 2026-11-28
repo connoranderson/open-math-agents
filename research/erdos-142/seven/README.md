@@ -10,11 +10,32 @@ Write r₇(N) for the largest size of a subset of [1,N] containing no seven dist
 | 55 | 44 | 43 |
 | 66 | 52 | 51 |
 
-The integer enumeration includes a witness at every N through 94. An independent SAT calculation excludes 43 elements at 54 and 52 at 66. Removing the last point gives r₇(55) ≤ r₇(54)+1. `Seven.lean` checks the matching witnesses directly. The comparison uses the printed entries on the fifth PDF page. Shao, Deng, Liang and Xu later published further exact values. Their abstract confirms work on these sequences, but we could not inspect their seven-term table. Priority for these corrections and for the larger evaluations below is unconfirmed. [Rubin, 1973, Table I](https://oeis.org/A003002/a003002.pdf) · [Shao et al., 2012](https://doi.org/10.1016/j.jcss.2011.09.003)
+Shao, Deng, Liang and Xu had already corrected these values. Their Table 4 gives 42 at 54, 45 at 57 and 51 at 65–66. Since the maximum can rise by at most one per step, their entries at 54 and 57 force 43 at 55. We independently reconstructed the corrections. The covering certificate in the kernel subdirectory gives closed Lean theorems for 54 and 55. For 66, two independent SAT encodings supply checked upper certificates and Lean verifies a matching witness. [Rubin, 1973, Table I](https://oeis.org/A003002/a003002.pdf) · [Shao et al., 2012](https://doi.org/10.1016/j.jcss.2011.09.003) · [Original Table 4, public extraction](https://figures.semanticscholar.org/a568323e8a8289248744af71ac5887dff58679b9/6-Table4-1.png)
 
-## Larger exact values
+## Extending the 2012 table
 
-The enumeration reproduces every finite upper input below. `Seven.lean` proves the matching lower bounds without external assumptions. Its `exactN` theorems take the displayed smaller upper bounds as explicit hypotheses. Translation preserves progression-freeness, so splitting the ambient interval gives r₇(a+b) ≤ r₇(a)+r₇(b).
+Shao et al.’s table ends at r₇(148)=110. A search seeded by their 148-point construction found a 111-element set in [1,149]. Its seven-term progression test is a closed Lean calculation. Deleting 149 proves the matching upper bound from their final entry, giving **r₇(149)=111**. With bit positions numbered from 1, the new witness mask is 1414864976797335505506280155746874897605588974. [Original Table 4](https://figures.semanticscholar.org/a568323e8a8289248744af71ac5887dff58679b9/6-Table4-1.png)
+
+The same published data, interval subadditivity and matching base-seven digit witnesses determine forty further individual entries. The overlapping endpoints in the display agree. We have checked these indices against Table 4. Publication priority beyond that comparison is unconfirmed.
+
+| N | r₇(N) |
+|---|---|
+| 174 | 132 |
+| 178–181 | N−43 |
+| 182–188 | N−44 |
+| 188–190 | 144 |
+| 216 | 162 |
+| 220–223 | N−55 |
+| 224–230 | N−56 |
+| 231–237 | N−57 |
+| 237–239 | 180 |
+| 286–290 | 216 |
+
+In particular, the base-seven set already has 216 elements at N=286, while r₇(290) ≤ 2r₇(145) = 216. This bounds every intervening maximum. The other intervals follow by the same monotonicity, or by a gain of exactly one per step between two attained bounds. Beyond.lean records nine earlier upper inputs explicitly, at N = 45, 62, 66, 70, 94, 108, 112, 119 and 145. The 45-point entry appears in Rubin, and the other eight appear in Shao et al. The additional 149-point theorem takes the separate upper input at 148.
+
+## Additional subadditive checks
+
+The values below through 140 were already determined by Shao et al. The 188 entry extends beyond their table. Our enumeration reproduces every finite upper input below. `Seven.lean` proves the matching lower bounds without external assumptions. Its `exactN` theorems take the displayed smaller upper bounds as explicit hypotheses. Translation preserves progression-freeness, so splitting the ambient interval gives r₇(a+b) ≤ r₇(a)+r₇(b).
 
 | N | r₇(N) | Upper inputs |
 |---:|---:|---|
