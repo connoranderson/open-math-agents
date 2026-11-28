@@ -290,3 +290,91 @@ end Erdos142Upper
 #print axioms Erdos142Upper.checked_upper
 #print axioms Erdos142Upper.upper_symmetric
 #print axioms Erdos142Upper.card_le_pairs
+
+namespace Erdos142Upper
+open Finset
+
+/-- Deleting an omitted ambient point forces a progression across the resulting gap
+whenever the original free set exceeds the preceding extremal number. -/
+theorem progression_across_each_hole {N k : ℕ} (hk : 1 < k) (A : Finset ℕ)
+    (hA : A ⊆ Icc 1 (N+1)) (hf : (A : Set ℕ).IsAPOfLengthFree k)
+    (hlarge : Set.IsAPOfLengthFree.maxCard k N < A.card)
+    (h : ℕ) (hh : h ∈ Icc 1 (N+1)) (hmiss : h ∉ A) :
+    ∃ a d : ℕ, 0 < d ∧ a < h ∧ h ≤ a+(k-1)*d ∧
+      ∀ j < k, (if a+j*d < h then a+j*d else a+j*d+1) ∈ A := by
+  classical
+  let down (x : ℕ) := if x < h then x else x-1
+  let up (y : ℕ) := if y < h then y else y+1
+  let B := A.image down
+  have hh' := mem_Icc.mp hh
+  have inv (x : ℕ) (hx : x ∈ A) : up (down x) = x := by
+    have hn : x ≠ h := fun he => hmiss (he ▸ hx)
+    dsimp [up, down]
+    split_ifs <;> omega
+  have Bcard : B.card = A.card := by
+    apply card_image_of_injOn
+    intro x hx y hy he
+    simpa only [inv x hx, inv y hy] using congrArg up he
+  have Bsub : B ⊆ Icc 1 N := by
+    intro y hy
+    obtain ⟨x,hx,rfl⟩ := mem_image.mp hy
+    have ha := mem_Icc.mp (hA hx)
+    have hn : x ≠ h := fun he => hmiss (he ▸ hx)
+    apply mem_Icc.mpr
+    dsimp [down]
+    split_ifs <;> omega
+  have hex : ∃ T : Set ℕ, T ⊆ (B : Set ℕ) ∧ T.IsAPOfLength k := by
+    by_contra! hb
+    have hB : (B : Set ℕ).IsAPOfLengthFree k := fun T ht hp => (hb T ht hp).elim
+    have hcard : B.card ≤ Set.IsAPOfLengthFree.maxCard k N := by
+      unfold Set.IsAPOfLengthFree.maxCard
+      refine le_csSup ?_ ⟨B, Bsub, hB, rfl⟩
+      refine ⟨(Icc 1 N : Finset ℕ).card, ?_⟩
+      rintro _ ⟨S,hS,_,rfl⟩
+      exact card_le_card hS
+    omega
+  obtain ⟨T,hT,a,d,hlen,hset⟩ := hex
+  have hin (j : ℕ) (hj : j < k) : a+j*d ∈ B := by
+    apply hT
+    rw [hset]
+    exact ⟨j, by exact_mod_cast hj, by simp⟩
+  have hd : 0 < d := by
+    by_contra! h
+    obtain rfl : d = 0 := by omega
+    have hs : T = {a} := by
+      rw [hset]
+      ext z
+      simp only [smul_zero, add_zero, Set.mem_ofPred_eq, Set.mem_singleton_iff]
+      constructor
+      · rintro ⟨_,_,rfl⟩
+        rfl
+      · rintro rfl
+        exact ⟨0, by exact_mod_cast (show 0 < k by omega), rfl⟩
+    change T.encard = k at hlen
+    rw [hs, Set.encard_singleton] at hlen
+    have : (1 : ℕ) = k := by exact_mod_cast hlen
+    omega
+  have lifted (j : ℕ) (hj : j < k) : up (a+j*d) ∈ A := by
+    obtain ⟨x,hx,he⟩ := mem_image.mp (hin j hj)
+    rw [← he,inv x hx]
+    exact hx
+  have below : a < h := by
+    by_contra! ha
+    obtain ⟨j,hj,hnot⟩ := ap_gap hk hf (a+1) d hd
+    have hp := lifted j hj
+    have hhi : ¬ a+j*d < h := by omega
+    simp only [up, if_neg hhi] at hp
+    exact hnot (by simpa only [Nat.add_right_comm a (j*d) 1] using hp)
+  have above : h ≤ a+(k-1)*d := by
+    by_contra! hend
+    obtain ⟨j,hj,hnot⟩ := ap_gap hk hf a d hd
+    have hj' : j ≤ k-1 := by omega
+    have hsmall : a+j*d < h := by
+      apply lt_of_le_of_lt _ hend
+      exact Nat.add_le_add_left (Nat.mul_le_mul_right d hj') a
+    exact hnot (by simpa only [up, if_pos hsmall] using lifted j hj)
+  exact ⟨a,d,hd,below,above,lifted⟩
+
+end Erdos142Upper
+
+#print axioms Erdos142Upper.progression_across_each_hole
