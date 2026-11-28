@@ -1,0 +1,2 @@
+'Erdos396Window.finite_prime_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos396Window.governor_window_on_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
