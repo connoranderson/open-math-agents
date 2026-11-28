@@ -51,6 +51,14 @@ For every row take the numbers x with 1 ≤ x ≤ N for which x−1 has no digit
 
 ## Sharp extremum after removing one residue
 
+For arbitrary interval length, put N=7q+t with 0≤t<7. The sharp maximum among all seven-term progression-free subsets of [1,N] missing at least one residue modulo seven is
+
+**t r₇(q+1) + (6−t) r₇(q).**
+
+Exactly t residue classes have length q+1. Omitting a shorter class leaves t long fibers and 6−t short ones. Since a progression with step coprime to seven would meet the omitted class, one may choose an extremizer independently in each surviving fiber. The same fiber count bounds any other choice of omitted class. Both directions are proved for every q and t by `missing_residue_upper` and `missing_residue_attain` in `Fibers.lean`.
+
+At N=149 the bound is 110, and at N=150 it is 111. Thus every 111-element extremizer at 149 meets all seven residues. A 112-element set at 150, if one exists, must likewise meet every residue. The Lean proof of this constraint uses the three disjoint seven-point intervals in [1,21] and needs no published bound. The unrestricted value at 150 is either 111 or 112; our searches have not settled which.
+
 Among sets in [1,7N−1] omitting every multiple of seven, the exact largest size is 6r₇(N). A progression with step indivisible by seven meets the missing residue. A progression with step divisible by seven lies in one fiber and descends to a seven-term progression in its quotient. Hence the six fibers may independently use any extremizers for [1,N]. The file checks both directions for arbitrary punctured sets (`punctured_iff`), the matching cardinal bound (`punctured_upper`), and the construction (`lift_spec`, `amplify`).
 
 A verified 38-element set in [1,49] consequently yields r₇(49·7ᵐ) ≥ 38·6ᵐ at every m ≥ 0. On these intervals the base-seven digit construction alone has size 36·6ᵐ.

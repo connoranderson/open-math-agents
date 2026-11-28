@@ -1,0 +1,3 @@
+'Erdos142Seven.missing_residue_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Seven.missing_residue_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Seven.full_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
