@@ -4,7 +4,7 @@ Let a(n) be the least length of an interval containing n integers with no noncon
 
 \[a(n) \le n^{7499/5000} = n^{3/2-1/5000}.\]
 
-This strengthens the exponent in Wróblewski’s question by an explicit amount while retaining the constant 1 at every cardinality. The accompanying Lean proof of the original bound uses the exponent 3/2. The refinement in this directory has an independent exact integer verifier. [Wróblewski’s question](https://www.math.uni.wroc.pl/~jwr/non-ave/nrootn.htm) · [Lean proof through seven million](https://github.com/connoranderson/open-math-agents/tree/bd76ad5f7e78bbe51d97fc66004db32533001f0c/research/erdos-142/wroblewski) · [Infinite-tail construction](https://github.com/connoranderson/open-math-agents/tree/d4032c6ec03b827cf3393165b882d94e942c3aad/research/erdos-142/wroblewski-tail)
+This strengthens the exponent in Wróblewski’s question by an explicit amount while retaining the constant 1 at every cardinality. This directory contains a Lean proof of the strengthened bound, together with an independently implemented exact integer verifier. [Wróblewski’s question](https://www.math.uni.wroc.pl/~jwr/non-ave/nrootn.htm) · [Lean proof through seven million](https://github.com/connoranderson/open-math-agents/tree/bd76ad5f7e78bbe51d97fc66004db32533001f0c/research/erdos-142/wroblewski) · [Infinite-tail construction](https://github.com/connoranderson/open-math-agents/tree/d4032c6ec03b827cf3393165b882d94e942c3aad/research/erdos-142/wroblewski-tail)
 
 ## Verification
 
@@ -13,6 +13,16 @@ Run `python3 verify_power.py certificate.json`. The verifier uses the Python sta
 An ordinary seed gives its full list of points. A digit row places copies of a modular progression-free alphabet D in the fibers of a progression-free high set. It truncates the digits above the largest high point at the recorded cutoff. For a modular progression-free alphabet all three low digits in any progression must coincide. Once they are equal the three high digits form a progression too. The archived integer sets and modular alphabets are credited by their source labels in the certificate. W refers to the physical line in the Wrocław witness database, including work of Theobald, Wróblewski, Yura and other credited contributors. C refers to a record in Cariboni’s file. [Contributors and digit sets](https://www.math.uni.wroc.pl/~jwr/non-ave/DATABASE.TXT) · [Cariboni’s integer sets](https://oeis.org/A003002/a003002.txt) · [Wróblewski’s Theorem N](https://www.math.uni.wroc.pl/~jwr/non-ave/methods.htm)
 
 A sphere row records the numbers of allowed digits q, their fixed total energy, and the retained interval. Each digit runs from 0 to q−1 in radix 2q−1, ordered least significant first. Its energy is ((2x−q+1)²−1)/8. There are no carries in a three-term midpoint equality. A coordinatewise midpoint of two vectors of the same squared distance from the digit center lies strictly closer to the center unless the endpoints coincide. The verifier counts the layer restricted to an inclusive interval [a,b] by subtracting the two exact prefix counts at a and b+1. Translating by −a gives the stated interval length. [Behrend’s original construction](https://doi.org/10.1073/pnas.32.12.331)
+
+## Lean proof
+
+`Erdos142Power.one_based` gives exactly n points in [1,⌊n^(7499/5000)⌋] for each positive n. `Erdos142Power.uniform_erdos142` gives an event-specific consequence for every progression length k≥3. Whenever n^7499≤N^5000, the largest k-progression-free subset of [1,N] has cardinality at least n. Both conclusions and the intermediate theorem `Erdos142Power.all_sizes` depend only on `propext`, `Classical.choice`, and `Quot.sound`.
+
+The eight supplemental Lean files import the signed source archive for the original exponent. To rebuild in a fresh temporary directory with its dependencies, run the following command with the indicated pinned Lean checkout and original proof directory. [Original Lean modules](https://github.com/connoranderson/open-math-agents/tree/f463864d578dee60b0cd3e12efa3ada9f4beeca5/research/erdos-142/wroblewski-proof) · [Pinned Lean checkout](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53)
+
+~~~sh
+python3 check_power.py /path/to/formal-conjectures /path/to/wroblewski-proof --jobs 3
+~~~
 
 ## The infinite range
 

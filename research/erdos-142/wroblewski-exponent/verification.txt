@@ -1,0 +1,33 @@
+Checked Modular
+Checked Tail
+Checked Checks
+Checked Fast
+Checked AllSizesCore
+Checked EventBoundCore
+Checked Sphere
+Checked SphereTail
+Checked PackedSphere
+Checked PowerSphere0
+Checked IntegerSeeds
+Checked PowerSphere1
+Checked ModularDigits
+Checked Finite
+Checked PowerSphere2
+Checked PowerSeeds
+Checked SphereRows0
+Checked PowerDigits
+Checked PowerProducts
+Checked SphereRows3
+Checked SphereRows1
+Checked SphereRows5
+Checked SphereRows2
+Checked SphereRows4
+Checked SphereRows6
+Checked TailRows
+Checked AllSizes
+Checked PowerFinite
+'Erdos142Power.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Power.one_based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Power.uniform_erdos142' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked PowerAll
+Fresh build complete: 29 modules.
