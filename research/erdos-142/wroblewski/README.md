@@ -31,4 +31,6 @@ In particular, nine six-digit alphabets below an eight-digit alphabet and total 
 
 ## Scope and provenance
 
-The gap certificate combines archival modular alphabets and ordinary integer sets with mixed-radix and clipped constant-energy layers. The numerical assertions in this directory have an independent executable check. They give upper bounds on a(k) and do not assert exact values. A 2024 calculation by Warren D. Smith discusses Wróblewski’s conjecture and its earlier bounds. [Smith’s paper, Section 5](https://rxiv.org/pdf/2401.0063v1.pdf)
+The gap certificate combines archival modular alphabets and ordinary integer sets with mixed-radix and clipped constant-energy layers. The numerical assertions in this directory have an independent executable check. They give upper bounds on a(k) and do not assert exact values. A 2024 calculation by Warren D. Smith discusses Wróblewski’s conjecture and its earlier bounds. [Smith’s discussion, pp. 9–10](https://rxiv.org/pdf/2401.0063v1.pdf)
+
+The separate tail-gap-certificate.json file supplies 9,834,312 points in 26,379,762,073 sites. It covers [8,861,637, 9,834,312]. Its four low-digit steps all use Theobald’s 40-element alphabet modulo 275, after explicit affine transformations. Run the same verifier on this file.
