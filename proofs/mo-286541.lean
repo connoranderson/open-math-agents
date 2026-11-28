@@ -229,3 +229,277 @@ theorem OMA.solution : type_of% @OMA.S_mo_286541.main := by
   intro k hk n
   obtain ⟨s, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : k ≠ 0)
   exact Cigler.identity s n
+
+/-! ## The nonvanishing denominator
+
+The binomial moments factor as scaled beta moments. Each beta Hankel
+matrix is a positive definite Gram matrix of monomials; Schur products
+preserve strict positive definiteness. The determinant identity then gives
+positivity for the Fuss-Catalan denominator whenever k is at least two. -/
+
+open MeasureTheory ProbabilityTheory Matrix
+open scoped ENNReal
+namespace Cigler
+
+private lemma beta_density_nn {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (x : ℝ) :
+    0 ≤ betaPDFReal a b x := by
+  by_cases hx : 0 < x ∧ x < 1
+  · exact (betaPDFReal_pos hx.1 hx.2 ha hb).le
+  · simp [betaPDFReal, hx]
+
+private lemma density_mass {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    ∫ x : ℝ, betaPDFReal a b x = 1 := by
+  rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ (beta_density_nn ha hb))
+    (stronglyMeasurable_betaPDFReal _ _).aestronglyMeasurable]
+  change (∫⁻ x, betaPDF a b x).toReal = 1
+  rw [lintegral_betaPDF_eq_one ha hb, ENNReal.toReal_one]
+
+noncomputable def betaMoment (a b : ℝ) (m : ℕ) : ℝ := beta (a+m) b / beta a b
+
+private lemma density_shift {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (m : ℕ) (x : ℝ) :
+    x^m * betaPDFReal a b x = betaMoment a b m * betaPDFReal (a+m) b x := by
+  by_cases hx : 0 < x ∧ x < 1
+  · simp only [betaPDFReal, if_pos hx, betaMoment]
+    rw [show a+(m:ℝ)-1 = (a-1)+m by ring, Real.rpow_add hx.1, Real.rpow_natCast]
+    have h := (beta_pos ha hb).ne'
+    have h' := (beta_pos (show 0 < a+m by positivity) hb).ne'
+    field_simp
+  · simp [betaPDFReal, hx]
+
+private lemma beta_integrable {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (m : ℕ) :
+    Integrable (fun x : ℝ => x^m * betaPDFReal a b x) := by
+  simp_rw [density_shift ha hb m]
+  apply Integrable.const_mul
+  by_contra h
+  have e := density_mass (show 0 < a+m by positivity) hb
+  rw [integral_undef h] at e
+  norm_num at e
+
+private lemma beta_moment_eq {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (m : ℕ) :
+    betaMoment a b m = ∫ x : ℝ, x^m * betaPDFReal a b x := by
+  simp_rw [density_shift ha hb m]
+  rw [integral_const_mul, density_mass (by positivity) hb, mul_one]
+
+private lemma gram_pos {w : ℝ → ℝ} (hw : ∀ x, 0 ≤ w x) (hmass : ∫ x, w x ≠ 0)
+    (hm : ∀ m : ℕ, Integrable (fun x : ℝ => x^m*w x)) (n : ℕ) :
+    (Matrix.of fun i j : Fin n => ∫ x : ℝ, x^(i.val+j.val)*w x).PosDef := by
+  apply Matrix.PosDef.of_dotProduct_mulVec_pos
+  · ext i j
+    simp [Matrix.conjTranspose_apply, add_comm]
+  · intro v hv
+    let p : Polynomial ℝ := ∑ i : Fin n, Polynomial.monomial i.val (v i)
+    have hp : p ≠ 0 := by
+      intro h
+      apply hv
+      funext j
+      have e := congrArg (fun q : Polynomial ℝ => q.coeff j.val) h
+      simpa [p, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Fin.val_inj] using e
+    let f := fun x : ℝ => (p.eval x)^2*w x
+    have expand (x : ℝ) : f x =
+        ∑ i : Fin n, ∑ j : Fin n, v i * (x^(i.val+j.val)*w x) * v j := by
+      simp only [f, p, Polynomial.eval_finsetSum, Polynomial.eval_monomial, sq, Finset.sum_mul,
+        Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [pow_add]
+      ring
+    have hij (i j : Fin n) : Integrable (fun x : ℝ => v i * (x^(i.val+j.val)*w x) * v j) :=
+      ((hm _).const_mul _).mul_const _
+    have hf : Integrable f := by
+      simp_rw [show f = _ from funext expand]
+      exact integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => hij i j
+    have eval : ∫ x, f x = star v ⬝ᵥ ((Matrix.of fun i j : Fin n =>
+        ∫ x : ℝ, x^(i.val+j.val)*w x) *ᵥ v) := by
+      rw [show f = _ from funext expand, integral_finsetSum _ fun i _ =>
+        integrable_finsetSum _ fun j _ => hij i j]
+      simp_rw [integral_finsetSum _ fun j _ => hij _ j, integral_mul_const, integral_const_mul]
+      simp [dotProduct, Matrix.mulVec, Finset.mul_sum, mul_assoc]
+    rw [← eval]
+    have fnn (x : ℝ) : 0 ≤ f x := mul_nonneg (sq_nonneg _) (hw _)
+    refine lt_of_le_of_ne (integral_nonneg fnn) ?_
+    intro bad
+    have hfzero := (integral_eq_zero_iff_of_nonneg fnn hf).mp bad.symm
+    have roots : ∀ᵐ x : ℝ, ¬ p.IsRoot x := by
+      rw [ae_iff]
+      simpa using (Polynomial.finite_setOfPred_isRoot hp).measure_zero (μ := volume)
+    apply hmass
+    calc
+      ∫ x, w x = ∫ _x : ℝ, (0:ℝ) := integral_congr_ae (by
+        filter_upwards [roots, hfzero] with x hx he
+        change p.eval x ≠ 0 at hx
+        change (p.eval x)^2*w x = 0 at he
+        exact (mul_eq_zero.mp he).resolve_left (pow_ne_zero _ hx))
+      _ = 0 := by simp
+
+private lemma beta_pd {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (n : ℕ) :
+    (Matrix.of fun i j : Fin n => betaMoment a b (i.val+j.val)).PosDef := by
+  simp_rw [beta_moment_eq ha hb]
+  exact gram_pos (beta_density_nn ha hb) (by rw [density_mass ha hb]; norm_num) (beta_integrable ha hb) n
+end Cigler
+
+open ProbabilityTheory Matrix
+namespace Cigler
+private def progression (p r m : ℕ) : ℝ := ∏ t ∈ Finset.range m, ((p:ℝ)*t+r+1)
+
+private lemma progression_ne (p r m : ℕ) : progression p r m ≠ 0 :=
+  Finset.prod_ne_zero_iff.mpr (fun _ _ => by positivity)
+
+private lemma factorial_blocks (p m : ℕ) :
+    (Nat.factorial (p*m) : ℝ) = ∏ r ∈ Finset.range p, progression p r m := by
+  induction m with
+  | zero => simp [progression]
+  | succ m ih =>
+    have hf (j : ℕ) : (Nat.factorial (p*m+j) : ℝ) =
+        Nat.factorial (p*m) * ∏ r ∈ Finset.range j, ((p:ℝ)*m+r+1) := by
+      induction j with
+      | zero => simp
+      | succ j hj =>
+        rw [← Nat.add_assoc, Nat.factorial_succ, Nat.cast_mul, hj, Finset.prod_range_succ]
+        push_cast
+        ring
+    rw [Nat.mul_succ, hf, ih]
+    simp [progression, Finset.prod_range_succ, Finset.prod_mul_distrib]
+
+private lemma progression_last (q m : ℕ) :
+    progression (q+1) q m = (q+1 : ℝ)^m * Nat.factorial m := by
+  induction m with
+  | zero => simp [progression]
+  | succ m ih =>
+    rw [show progression (q+1) q (m+1) = progression (q+1) q m *
+      (((q+1 : ℕ):ℝ)*m+q+1) from Finset.prod_range_succ _ _, ih, pow_succ, Nat.factorial_succ]
+    push_cast
+    ring
+
+private lemma choose_product (q m : ℕ) :
+    (Nat.choose ((q+1)*m) m : ℝ) = (q+1 : ℝ)^m *
+      ∏ r ∈ Finset.range q, progression (q+1) r m / progression q r m := by
+  have h := Nat.choose_mul_factorial_mul_factorial (n := (q+1)*m) (k := m) (by nlinarith)
+  rw [show (q+1)*m-m=q*m by rw [Nat.add_mul, one_mul]; omega] at h
+  have h' : (Nat.choose ((q+1)*m) m : ℝ) * Nat.factorial m * Nat.factorial (q*m) =
+      Nat.factorial ((q+1)*m) := by exact_mod_cast h
+  rw [factorial_blocks (q+1) m, Finset.prod_range_succ, progression_last, factorial_blocks q m] at h'
+  rw [Finset.prod_div_distrib]
+  have hn : (∏ r ∈ Finset.range q, progression q r m) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr fun r _ => progression_ne q r m
+  have hm : (Nat.factorial m : ℝ) ≠ 0 := by positivity
+  field_simp
+  apply (mul_right_cancel₀ hm)
+  linear_combination h'
+
+private lemma beta_step {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (m : ℕ) :
+    beta (a+(m+1:ℕ)) b / beta a b =
+      (beta (a+m) b / beta a b) * ((a+m)/(a+b+m)) := by
+  simp only [Nat.cast_add, Nat.cast_one, beta]
+  rw [show a+(m+1)=a+m+1 by ring, show a+m+1+b=(a+m+b)+1 by ring,
+    Real.Gamma_add_one (by positivity : a+m ≠ 0), Real.Gamma_add_one (by positivity : a+m+b ≠ 0)]
+  rw [show a+b+m=a+m+b by ring]
+  ring_nf
+  field_simp
+
+private lemma progression_beta {p q r : ℕ} (hpq : q < p) (hq : 0 < q) (m : ℕ) :
+    progression p r m / progression q r m =
+      ((p:ℝ)/q)^m * (beta (((r+1 : ℝ)/p)+m) (((r+1 : ℝ)/q)-((r+1 : ℝ)/p)) /
+        beta ((r+1 : ℝ)/p) (((r+1 : ℝ)/q)-((r+1 : ℝ)/p))) := by
+  have qp : (0:ℝ) < q := by exact_mod_cast hq
+  have pp : (q:ℝ) < p := by exact_mod_cast hpq
+  have pp' : (0:ℝ) < p := lt_trans qp pp
+  have ha : 0 < (r+1 : ℝ)/p := by positivity
+  have hb : 0 < (r+1 : ℝ)/q-(r+1 : ℝ)/p :=
+    sub_pos.mpr (div_lt_div_of_pos_left (by positivity) qp pp)
+  induction m with
+  | zero => simp [progression, (beta_pos ha hb).ne']
+  | succ m ih =>
+    simp only [progression, Finset.prod_range_succ] at ih ⊢
+    rw [mul_div_mul_comm, ih, pow_succ, beta_step ha hb]
+    have h₁ : ((q:ℝ)*m+r+1) ≠ 0 := by positivity
+    have step : ((p:ℝ)*m+r+1)/((q:ℝ)*m+r+1) =
+        ((p:ℝ)/q)*(((r+1 : ℝ)/p+m) /
+        ((r+1 : ℝ)/p+((r+1 : ℝ)/q-(r+1 : ℝ)/p)+m)) := by
+      rw [show (r+1 : ℝ)/p+((r+1 : ℝ)/q-(r+1 : ℝ)/p)+m=(r+1 : ℝ)/q+m by ring]
+      have hb' : ((r+1 : ℝ)/q+m) ≠ 0 := by positivity
+      field_simp [pp'.ne', qp.ne']
+      ring
+    rw [step]
+    ring
+
+private lemma geometric_scale {u : ℕ → ℝ} {n : ℕ}
+    (hu : (Matrix.of fun i j : Fin n => u (i.val+j.val)).PosDef) {c : ℝ} (hc : c ≠ 0) :
+    (Matrix.of fun i j : Fin n => c^(i.val+j.val)*u (i.val+j.val)).PosDef := by
+  let D := Matrix.diagonal fun i : Fin n => c^i.val
+  have hi : Function.Injective D.mulVec := by
+    intro f g h
+    funext i
+    have e := congrFun h i
+    simp only [D, Matrix.mulVec_diagonal] at e
+    exact mul_left_cancel₀ (pow_ne_zero _ hc) e
+  convert hu.conjTranspose_mul_mul_same hi using 1
+  ext i j
+  simp [D, Matrix.mul_diagonal, Matrix.diagonal_mul, pow_add, mul_right_comm]
+end Cigler
+
+namespace Cigler
+open Matrix ProbabilityTheory OMA.S_mo_286541
+
+private lemma partial_products {f : ℕ → ℕ → ℝ} {n : ℕ}
+    (hf : ∀ r, (Matrix.of fun i j : Fin n => f r (i.val+j.val)).PosDef)
+    (v : ℕ) : (Matrix.of fun i j : Fin n => ∏ r ∈ Finset.range (v+1), f r (i.val+j.val)).PosDef := by
+  induction v with
+  | zero => simpa using hf 0
+  | succ v ih =>
+    have he : (Matrix.of fun i j : Fin n => ∏ r ∈ Finset.range (v+1+1), f r (i.val+j.val)) =
+        Matrix.hadamard (Matrix.of fun i j : Fin n => ∏ r ∈ Finset.range (v+1), f r (i.val+j.val))
+          (Matrix.of fun i j : Fin n => f (v+1) (i.val+j.val)) := by
+      ext i j
+      simp only [Matrix.of_apply, Matrix.hadamard_apply, Finset.prod_range_succ]
+    rw [he]
+    exact ih.hadamard (hf (v+1))
+
+private theorem binomial_pos (v n : ℕ) :
+    0 < (hankel (binomialMoment (v+2)) n).det := by
+  let q := v+1
+  let p := q+1
+  have qp : 0 < q := by dsimp [q]; omega
+  have hpq : q < p := by dsimp [p]; omega
+  have qr : (0:ℝ) < q := by exact_mod_cast qp
+  have pr : (q:ℝ) < p := by exact_mod_cast hpq
+  have pp : (0:ℝ) < p := qr.trans pr
+  let u := fun r m => progression p r m / progression q r m
+  have up (r : ℕ) : (Matrix.of fun i j : Fin (n+1) => u r (i.val+j.val)).PosDef := by
+    have ha : 0 < (r+1 : ℝ)/p := by positivity
+    have hb : 0 < (r+1 : ℝ)/q-(r+1 : ℝ)/p := sub_pos.mpr (div_lt_div_of_pos_left (by positivity) qr pr)
+    simpa only [u, progression_beta hpq qp, betaMoment] using
+      geometric_scale (beta_pd ha hb (n+1)) (show (p:ℝ)/q ≠ 0 by positivity)
+  have total := geometric_scale (u := fun m => ∏ r ∈ Finset.range (v+1), u r m)
+    (n := n+1) (partial_products up v) pp.ne'
+  have h : (Matrix.of fun i j : Fin (n+1) =>
+      (p:ℝ)^(i.val+j.val) * ∏ r ∈ Finset.range (v+1), u r (i.val+j.val)) =
+      (hankel (binomialMoment (v+2)) n).map (Rat.castHom ℝ) := by
+    ext i j
+    simpa [q, p, u, hankel, binomialMoment] using (choose_product (v+1) (i.val+j.val)).symm
+  rw [h] at total
+  have ht := total.det_pos
+  have hcast := Rat.cast_det (F := ℝ) (hankel (binomialMoment (v+2)) n)
+  have hpdet : 0 < ((hankel (binomialMoment (v+2)) n).det : ℝ) := hcast.symm ▸ ht
+  exact_mod_cast hpdet
+
+theorem denominator_positive {k : ℕ} (hk : 2 ≤ k) (n : ℕ) :
+    0 < (hankel (fussCatalan k) n).det := by
+  obtain ⟨v, rfl⟩ : ∃ v, k = v+2 := ⟨k-2, by omega⟩
+  have h := binomial_pos v n
+  rw [identity (v+1) n] at h
+  exact pos_of_mul_pos_right h (by positivity)
+
+theorem literal_quotient {k : ℕ} (hk : 2 ≤ k) (n : ℕ) :
+    (hankel (binomialMoment k) n).det / (hankel (fussCatalan k) n).det = (k:ℚ)^n := by
+  apply (div_eq_iff (denominator_positive hk n).ne').2
+  obtain ⟨s, rfl⟩ : ∃ s, k = s+1 := ⟨k-1, by omega⟩
+  exact identity s n
+
+theorem degenerate_denominator (n : ℕ) : (hankel (fussCatalan 1) (n+1)).det = 0 := by
+  apply Matrix.det_zero_of_row_eq (i := (0 : Fin (n+2))) (j := (0 : Fin (n+1)).succ)
+    (Fin.succ_ne_zero _).symm
+  ext j
+  simp [hankel, fussCatalan, binomialMoment]
+end Cigler
