@@ -157,6 +157,25 @@ theorem first_6_96 (published : Set.IsAPOfLengthFree.maxCard 6 147 ≤ 95) :
   have lo := lower_6_150
   omega
 
+def witness4_147 : ℕ := 219788976763960750840486293008625178652052942
+
+set_option maxRecDepth 5000 in
+theorem lower_4_147 : 60 ≤ Set.IsAPOfLengthFree.maxCard 4 147 := by
+  have checks : ∀ d : Fin 148, d.val≠0 → common witness4_147 d.val 3=0 := by decide
+  have hs := certified_free 147 witness4_147 4 (by decide) checks
+  have hcard : (maskSet 147 witness4_147).card=60 := by decide
+  exact hcard ▸ card_le_r (maskSet 147 witness4_147) (filter_subset _ _) hs
+
+
+def witness5_121 : ℕ := 5144696414268571926489092026685409146
+
+set_option maxRecDepth 5000 in
+theorem lower_5_121 : 70 ≤ Set.IsAPOfLengthFree.maxCard 5 121 := by
+  have checks : ∀ d : Fin 122, d.val≠0 → common witness5_121 d.val 4=0 := by decide
+  have hs := certified_free 121 witness5_121 5 (by decide) checks
+  have hcard : (maskSet 121 witness5_121).card=70 := by decide
+  exact hcard ▸ card_le_r (maskSet 121 witness5_121) (filter_subset _ _) hs
+
 end Erdos142Finite
 
 #print axioms Erdos142Finite.lower_5_116
@@ -168,3 +187,6 @@ end Erdos142Finite
 #print axioms Erdos142Finite.first_5_69
 #print axioms Erdos142Finite.lower_6_150
 #print axioms Erdos142Finite.first_6_96
+
+#print axioms Erdos142Finite.lower_4_147
+#print axioms Erdos142Finite.lower_5_121
