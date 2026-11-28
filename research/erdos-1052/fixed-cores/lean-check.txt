@@ -1,0 +1,6 @@
+'Erdos1052Core.outside_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Core.shifted_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Core.no_seven_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Core.two_successors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Core.no_two_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Core.no_109_family' depends on axioms: [propext, Classical.choice, Quot.sound]
