@@ -21,3 +21,10 @@ A modular alphabet D modulo m requires that a+c≡2b for a,b,c∈D implies a=b=c
 Ten ten-digit alphabets in radix 19 have a full charge-39 layer of d=344,186,880 points. These lie in [0,(M−1)/2] for M=19¹⁰=6,131,066,257,801, so their progression-freeness also holds modulo M. The verifier checks the layer count and M^1000≤b^1499 for b=344,186,830.
 
 For n>d·7,000,001 put h=⌈n/d⌉. Then 7,000,001<h<n and n≥dh−(d−1)≥bh. An h-point witness in L sites, with L^1000≤h^1499, gives d·h points in at most M·L sites by appending the modular layer to each high point. Since (M·L)^1000≤(bh)^1499≤n^1499, one can retain n points. The 277 verified rows cover the entire required base range.
+
+
+## Rebuilding the Lean proof
+
+The three public statements in `RefAll.lean` are `Erdos142Refined.all_sizes`, `Erdos142Refined.one_based`, and `Erdos142Refined.uniform_erdos142`. The last shows that the extremal function for every progression length k≥3 is at least n whenever n^1499≤N^1000.
+
+Run `python3 check_refined.py FORMAL_CONJECTURES WROBLEWSKI_PROOF --jobs 3`. The first path is the Google DeepMind formal-conjectures checkout at commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53` with its Mathlib cache. The second is the source directory of the signed parent proof. The script rebuilds all modules in a fresh directory and checks the axiom reports of the three conclusions. The replacement Sphere module exports four existing supporting lemmas used by WeakSphere. [Pinned formal-conjectures checkout](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53) · [Signed parent proof](https://github.com/connoranderson/open-math-agents/tree/f463864d578dee60b0cd3e12efa3ada9f4beeca5/research/erdos-142/wroblewski-proof)

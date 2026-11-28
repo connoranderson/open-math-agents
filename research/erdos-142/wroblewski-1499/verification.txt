@@ -1,0 +1,48 @@
+Fresh Lean build on formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+Checked Modular
+Checked Tail
+Checked Checks
+Checked Fast
+Checked AllSizesCore
+Checked EventBoundCore
+Checked Sphere
+Checked SphereTail
+Checked PackedSphere
+Checked SphereRows0
+Checked IntegerSeeds
+Checked ModularDigits
+Checked Finite
+Checked SphereRows1
+Checked RefSeeds
+Checked SphereRows2
+Checked SphereRows3
+Checked SphereRows5
+Checked SphereRows6
+Checked SphereRows4
+Checked WeakSphere
+Checked TailRows
+Checked Refinements
+Checked AllSizes
+Checked RefSphere0
+Checked RefSphere1
+Checked RefDigits
+Checked RefProducts
+Checked RefSphere4
+Checked RefSphere5
+Checked RefSphere6
+Checked RefSphere3
+Checked RefSphere7
+Checked RefSphere8
+Checked RefSphere2
+Checked RefFinite
+'Erdos142Refined.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Refined.one_based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Refined.uniform_erdos142' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked RefAll
+Fresh build complete: 37 modules.
+
+Independent integer certificate replay
+277 certified rows cover every n from 1 through 8,071,077,175,525,376.
+Digit count 344,186,880, modulus 6,131,066,257,801, and induction factor 344,186,830 verified.
+Uniform exponent 1499/1000 certified for every positive integer.
