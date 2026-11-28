@@ -1,0 +1,2 @@
+n=54, t=43: LRAT.check = true (1622 clauses, 30164 proof steps)
+n=66, t=52: LRAT.check = true (2444 clauses, 102034 proof steps)
