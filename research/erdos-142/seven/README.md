@@ -2,6 +2,12 @@
 
 Write r₇(N) for the largest size of a subset of [1,N] containing no seven distinct terms in arithmetic progression. Erdős problem 142 asks for the asymptotics of this extremal function.
 
+## Exact values beginning at 150
+
+An exhaustive computation gives **r₇(150)=111** using the earlier published finite upper bounds. Every one of 116,300 obstruction cores was rechecked against a second SAT encoding, and an independent complete enumeration checked coverage. Thirty further values follow from this upper bound, interval subadditivity and matching witnesses. They include r₇(151)=112, r₇(152)=113 and r₇(153)=114. The lower bounds and the deductions from the explicit upper inputs passed the Lean kernel. The full data, including the computational upper argument and both replay procedures, are available in the [frontier archive](frontier150/README.md).
+
+The cyclic maximum in ℤ/(p²) for p-term progressions is **(p−1)² for every prime p**. The complete Lean proof uses the planar blocking-set theorem. [Proof and construction](cyclic/README.md)
+
 ## Three entries in Rubin's table
 
 | N | Rubin, printed Table I | Recomputed maximum |
@@ -57,7 +63,7 @@ For arbitrary interval length, put N=7q+t with 0≤t<7. The sharp maximum among 
 
 Exactly t residue classes have length q+1. Omitting a shorter class leaves t long fibers and 6−t short ones. Since a progression with step coprime to seven would meet the omitted class, one may choose an extremizer independently in each surviving fiber. The same fiber count bounds any other choice of omitted class. Both directions are proved for every q and t by `missing_residue_upper` and `missing_residue_attain` in `Fibers.lean`.
 
-At N=149 the bound is 110, and at N=150 it is 111. Thus every 111-element extremizer at 149 meets all seven residues. A 112-element set at 150, if one exists, must likewise meet every residue. The Lean proof of this constraint uses the three disjoint seven-point intervals in [1,21] and needs no published bound. The unrestricted value at 150 is either 111 or 112; our searches have not settled which.
+At N=149 the bound is 110, and at N=150 it is 111. Thus every 111-element extremizer at 149 meets all seven residues. The same lemma forces any prospective 112-element set at 150 to meet every residue. The Lean proof of this constraint uses the three disjoint seven-point intervals in [1,21] and needs no published bound. The later exhaustive search documented above rules out 112.
 
 Among sets in [1,7N−1] omitting every multiple of seven, the exact largest size is 6r₇(N). A progression with step indivisible by seven meets the missing residue. A progression with step divisible by seven lies in one fiber and descends to a seven-term progression in its quotient. Hence the six fibers may independently use any extremizers for [1,N]. The file checks both directions for arbitrary punctured sets (`punctured_iff`), the matching cardinal bound (`punctured_upper`), and the construction (`lift_spec`, `amplify`).
 

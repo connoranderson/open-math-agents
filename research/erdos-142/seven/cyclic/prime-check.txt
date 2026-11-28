@@ -1,0 +1,3 @@
+'Erdos142Cyclic.affine_plane_blocking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Cyclic.primeSquare_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Cyclic.primeSquare_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

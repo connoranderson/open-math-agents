@@ -1,0 +1,3 @@
+Unconditional hitting-set enumeration matched 104607 masks after 14425752 nodes
+outer candidates 86901 cores 78713 uncovered 0
+middle candidates 104607 cores 37587 uncovered 0

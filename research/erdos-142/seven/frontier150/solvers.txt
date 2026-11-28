@@ -1,0 +1,7 @@
+CaDiCaL195 discovery and remaining-case passes
+pass 0 30000 left 0 of 6 calls 25428 368.7
+pass 50 3000 left 0 of 5 calls 40299 167.1
+
+Independent MiniSat22 replay against encode.py
+verified 78713 UNSAT cores for block offset 0 minisat22 152.7 s
+verified 37587 UNSAT cores for block offset 50 minisat22 56.6 s
