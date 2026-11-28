@@ -1,0 +1,59 @@
+Checked Modular
+Checked Tail
+Checked Checks
+Checked Fast
+Checked AllSizesCore
+Checked IntegerMask
+Checked EventBoundCore
+Checked Sphere
+Checked GradedSeed0
+Checked GradedSeed2
+Checked GradedSeed3
+Checked GradedSeed1
+Checked SphereTail
+Checked PackedSphere
+Checked SphereRows0
+Checked IntegerSeeds
+Checked ModularDigits
+Checked Finite
+Checked SphereRows1
+Checked RefSeeds
+Checked SphereRows2
+Checked SphereRows3
+Checked SphereRows5
+Checked SphereRows6
+Checked SphereRows4
+Checked WeakSparse
+Checked TailRows
+Checked SparseCheck
+Checked AllSizes
+Checked WeakSphere
+Checked Refinements
+Checked RefSphere1
+Checked RefSphere10
+Checked RefSphere11
+Checked RefSphere12
+Checked RefSphere13
+Checked RefDigits
+Checked RefSphere14
+Checked RefProducts
+Checked RefSphere15
+Checked RefSphere2
+Checked RefSphere0
+Checked RefSphere3
+Checked RefSphere4
+Checked RefSphere5
+Checked RefSphere6
+Checked RefSphere8
+Checked RefSphere9
+Checked RefSphere7
+Checked RefFinite
+'Erdos142Graded.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Graded.one_based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Graded.uniform_erdos142' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked RefAll
+Fresh build complete: 51 modules.
+
+262 certified rows cover each n from 1 through 51,718,605,749,551,104 outside [555,337, 556,122].
+Digit count 447,000,576, modulus 8,649,755,859,375, and induction factor 447,000,512 verified.
+Uniform exponent 599/400 certified for every positive integer outside [555,337, 556,122].
