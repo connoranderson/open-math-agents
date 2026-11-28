@@ -1,13 +1,23 @@
 import OMAReductions.R_Erdos128_erdos_128_R2
 import Mathlib.Combinatorics.SimpleGraph.StronglyRegular
+import Mathlib.NumberTheory.Niven
+import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
+import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.LinearAlgebra.Trace
 
 /-!
 # Sparse halves for triangle-free strongly regular graphs
 
-The main theorem, `sparse_half_of_spectral_parameters`, uses the positive
-integral spectral parameters k = (q+1)c + q² and the Krein bound c ≤ q(q+1)
-as explicit hypotheses. The concrete 77- and 100-vertex theorems require only
-triangle-freeness and the stated strongly regular parameters.
+The theorem `sparse_half_of_strongly_regular` proves the Erdős bound for every
+finite triangle-free strongly regular graph, including disconnected graphs and
+small orders. In a putative counterexample we construct the negative-eigenvalue
+projector, identify its integer rank with its trace, and restrict it to a
+vertex neighborhood to lower-bound its rank by k. This proves the positive
+integer parameter equation k=(q+1)c+q² and the Krein bound c≤q(q+1) needed
+for the finite parameter analysis. The spectral feasibility argument draws
+on Norman Biggs, "Strongly Regular Graphs with No Triangles", §§1–3
+(https://arxiv.org/abs/0911.2160).
 
 For an oriented path a-u-v, begin with the neighbors of u and v, omitting
 u and v themselves. Remove a and add t neighbors of a outside the neighborhood
@@ -368,8 +378,294 @@ theorem sparse_half_of_spectral_parameters {V : Type} [Fintype V] (G : SimpleGra
       Fintype.card_le_of_embedding (G.induceHomOfLE hST).mapEdgeSet
   exact ⟨S,hs,(Nat.mul_le_mul_left 50 hedge).trans he⟩
 
+
+set_option maxHeartbeats 1500000 in
+/-- The negative-eigenvalue projector has integral trace. Its restriction to
+an independent neighborhood is positive definite, so its rank is at least k. -/
+private theorem negative_projection_multiplicity {V : Type} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] {n k c : ℕ} (h : G.IsSRGWith n k 0 c) (hTF : G.CliqueFree 3)
+    (hn : 0 < n) (hc : 0 < c) {r : ℝ} (hr : 0 < r) (hrk : r < k)
+    (hparam : ((n:ℝ)-1-k)*c = (k:ℝ)*(k-1))
+    (hroot : r^2+c*r+c=k) :
+    ∃ m : ℕ, k ≤ m ∧ (2*r+c)*m = ((n:ℝ)-1)*r+k := by
+  classical
+  let A := G.adjMatrix ℝ
+  let I : Matrix V V ℝ := 1
+  let J : Matrix V V ℝ := fun _ _ => 1
+  let b := ((k:ℝ)-r)/n
+  let d := 2*r+c
+  let B := r • I-A+b • J
+  let P := d⁻¹ • B
+  have hn' : (0:ℝ) < n := by exact_mod_cast hn
+  have hbp : 0 < b := div_pos (sub_pos.mpr hrk) hn'
+  have hdp : 0 < d := by dsimp [d]; positivity
+  have hbn : b*n=(k:ℝ)-r := div_mul_cancel₀ _ hn'.ne'
+  have hE : (c:ℝ)*n=((k:ℝ)-r)^2+d*(k-r) := by
+    dsimp [d]
+    linear_combination hparam + hroot
+  have hE2 : (c:ℝ) = b*(k-r)+d*b := by
+    apply mul_right_cancel₀ (b := (n:ℝ)) hn'.ne'
+    calc
+      (c:ℝ)*n = ((k:ℝ)-r)*(b*n)+d*(b*n) := by rw [hbn,pow_two] at *; exact hE
+      _ = (b*(k-r)+d*b)*n := by ring
+  have hJcoef : (c:ℝ)+2*r*b-2*k*b+n*b^2=d*b := by linear_combination hE2 + b*hbn
+  have hIcoef : r^2 + ((k:ℝ)-c) = d*r := by dsimp [d]; linarith only [hroot]
+  have hC : Gᶜ.adjMatrix ℝ = J-I-A := by
+    ext i j
+    change Gᶜ.adjMatrix ℝ i j = (1-(1 : Matrix V V ℝ) i j)-G.adjMatrix ℝ i j
+    by_cases hij : i = j
+    · subst j; simp
+    · by_cases ha : G.Adj i j <;> simp [SimpleGraph.adjMatrix_apply,SimpleGraph.compl_adj,hij,ha,Matrix.one_apply]
+  have hAA : A*A = ((k:ℝ)-c) • I - (c:ℝ) • A + (c:ℝ) • J := by
+    have hh := h.matrix_eq (α := ℝ)
+    simp only [pow_two,zero_smul,add_zero,hC] at hh
+    change A*A=k • I+c • (J-I-A) at hh
+    rw [hh]
+    ext i j
+    change k • I i j + c • (J i j - I i j - A i j) =
+      ((k:ℝ)-c)*I i j - c*A i j + c*J i j
+    simp only [nsmul_eq_mul]; ring
+  have hAJ : A*J = (k:ℝ) • J := by
+    ext i j
+    change (G.adjMatrix ℝ * J) i j = (k:ℝ)*1
+    rw [G.adjMatrix_mul_apply]
+    change (∑ _ ∈ G.neighborFinset i, (1:ℝ)) = _
+    simp [h.regular i]
+  have hJA : J*A = (k:ℝ) • J := by
+    ext i j
+    change (J * G.adjMatrix ℝ) i j = (k:ℝ)*1
+    rw [G.mul_adjMatrix_apply]
+    change (∑ _ ∈ G.neighborFinset j, (1:ℝ)) = _
+    simp [h.regular j]
+  have hJJ : J*J = (n:ℝ) • J := by
+    ext i j
+    rw [Matrix.mul_apply]
+    change (∑ _ : V, (1:ℝ)*1) = (n:ℝ)*1
+    simp [h.card]
+  have hBB : B*B=d • B := by
+    dsimp only [B]
+    simp only [sub_mul,mul_sub,add_mul,mul_add,smul_mul_assoc,mul_smul_comm,hAA,hAJ,hJA,hJJ,
+      show A*I=A from mul_one _, show I*A=A from one_mul _, show I*J=J from one_mul _,
+      show J*I=J from mul_one _, show I*I=I from one_mul _]
+    ext i j
+    simp only [Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul]
+    have hAcoef : -(2*r)-(c:ℝ) = -d := by dsimp [d]; ring
+    linear_combination I i j * hIcoef + J i j * hJcoef + A i j * hAcoef
+  have hP : IsIdempotentElem P := by
+    change (d⁻¹ • B)*(d⁻¹ • B)=d⁻¹ • B
+    rw [smul_mul_assoc,mul_smul_comm,hBB,smul_smul,smul_smul,mul_assoc,inv_mul_cancel₀ hdp.ne',mul_one]
+  have hf : IsIdempotentElem P.toLin' := hP.map Matrix.toLinAlgEquiv'
+  have htr : P.trace = (P.rank:ℝ) := by
+    calc
+      P.trace = (Module.finrank ℝ (LinearMap.range P.toLin') : ℝ) := by
+        simpa only [Matrix.trace_toLin'_eq] using ((LinearMap.isProj_range_iff_isIdempotentElem P.toLin').mpr hf).trace
+      _ = _ := by rw [Matrix.toLin'_apply']; rfl
+  have hdiag (i : V) : P i i = d⁻¹*(r+b) := by
+    change d⁻¹*(r*(1 : Matrix V V ℝ) i i - G.adjMatrix ℝ i i + b*1)=_
+    simp
+  have htrval : P.trace=(n:ℝ)*(d⁻¹*(r+b)) := by simp [Matrix.trace,Matrix.diag,hdiag,h.card,nsmul_eq_mul]
+  have hmul : d*(P.rank:ℝ)=((n:ℝ)-1)*r+k := by
+    rw [← htr,htrval]
+    field_simp [hdp.ne']
+    nlinarith only [hbn]
+  refine ⟨P.rank, ?_, hmul⟩
+  obtain ⟨u⟩ := Fintype.card_pos_iff.mp (h.card.trans_gt hn)
+  let W := G.neighborSet u
+  let Jw : Matrix W W ℝ := fun _ _ => 1
+  have hpJ : Jw.PosSemidef := by
+    have := Matrix.posSemidef_vecMulVec_self_star (fun _ : W => (1:ℝ))
+    convert this using 1
+    ext i j
+    simp [Jw,Matrix.vecMulVec]
+  have hsub : P.submatrix (fun v : W => v.val) (fun v : W => v.val) =
+      d⁻¹ • (r • (1 : Matrix W W ℝ) + b • Jw) := by
+    ext i j
+    have hna : ¬G.Adj i.val j.val :=
+      fun e => not_adj_of_cliqueFree_three hTF i.property e j.property
+    change d⁻¹*(r*(1 : Matrix V V ℝ) i.val j.val-G.adjMatrix ℝ i.val j.val+b*1)
+      = d⁻¹*(r*(1 : Matrix W W ℝ) i j+b*1)
+    by_cases hij : i = j
+    · subst j; simp [SimpleGraph.adjMatrix_apply,Matrix.one_apply]
+    · have hval : i.val ≠ j.val := fun he => hij (Subtype.ext he)
+      simp [SimpleGraph.adjMatrix_apply,hna,Matrix.one_apply,hij,hval]
+  have hw := ((Matrix.PosDef.one.smul hr).add_posSemidef (hpJ.smul hbp.le)).smul (inv_pos.mpr hdp)
+  have hle := Matrix.rank_submatrix_le P (fun v : W => v.val) (fun v : W => v.val)
+  rw [hsub,Matrix.rank_of_isUnit _ hw.isUnit] at hle
+  have hcw : Fintype.card W = k := (G.card_neighborSet_eq_degree u).trans (h.regular u)
+  simpa only [hcw] using hle
+
+/-- The trace equation makes the positive root rational in a counterexample.
+It is integral over the integers and therefore an integer. The rank lower
+bound gives the Krein inequality by the strongly regular parameter identity. -/
+private theorem integral_krein_of_trace {n k c m : ℕ} {r : ℝ}
+    (hc : 0 < c) (hkc : c < k) (hsmall : 2*k+1 < n)
+    (hparam : ((n:ℝ)-1-k)*c = (k:ℝ)*(k-1))
+    (hr : 0 < r) (hroot : r^2 + c*r + c = k)
+    (hm : k ≤ m) (htrace : (2*r+c)*m = ((n:ℝ)-1)*r+k) :
+    ∃ q : ℕ, 0 < q ∧ k = (q+1)*c+q^2 ∧ c ≤ q*(q+1) := by
+  have hc1 : (1:ℝ) ≤ c := by exact_mod_cast hc
+  have hsm : 2*(k:ℝ)+1 < n := by exact_mod_cast hsmall
+  have hd : 2*(m:ℝ)-((n:ℝ)-1) ≠ 0 := by
+    intro hz
+    have hmc : (m:ℝ) ≤ (m:ℝ)*c := by nlinarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) m) (sub_nonneg.mpr hc1)]
+    have hz' := congrArg (fun y : ℝ => y*r) hz
+    nlinarith only [htrace,hmc,hz',hz,hsm]
+  have hrat : ∃ p : ℚ, r = (p : ℝ) := by
+    refine ⟨((k:ℚ)-m*c)/(2*(m:ℚ)-((n:ℚ)-1)), ?_⟩
+    push_cast
+    apply (eq_div_iff hd).2
+    nlinarith only [htrace]
+  have hint : IsIntegral ℤ r := by
+    let p := Polynomial.X^2 + Polynomial.C (c:ℤ)*Polynomial.X + Polynomial.C ((c:ℤ)-k)
+    refine ⟨p, (Polynomial.isMonicOfDegree_add_add_two (c:ℤ) ((c:ℤ)-k)).monic, ?_⟩
+    simp [p]
+    linarith
+  obtain ⟨z,hz⟩ := hint.exists_int_iff_exists_rat.mp hrat
+  have hzpos : (0:ℤ) < z := by exact_mod_cast (hz ▸ hr : 0 < (z:ℝ))
+  lift z to ℕ using hzpos.le with q hq
+  have hrq : r = (q:ℝ) := by simpa using hz
+  have hqr : 0 < (q:ℝ) := hrq ▸ hr
+  have hkn : (0:ℝ) < k := by exact_mod_cast (lt_trans hc hkc)
+  have hdpos : 0 < 2*r+c := by linarith
+  have hmr : (k:ℝ) ≤ m := by exact_mod_cast hm
+  have H : 0 ≤ ((n:ℝ)-1)*r+k-k*(2*r+c) := by nlinarith only [htrace, mul_nonneg hdpos.le (sub_nonneg.mpr hmr)]
+  have hfac : (r^2+r-c)*(c+r-1)*k =
+      (c:ℝ)*(((n:ℝ)-1)*r+k-k*(2*r+c)) := by
+    linear_combination -r*hparam + (k:ℝ)*r*hroot
+  have hf := (hfac.trans_ge (mul_nonneg (by positivity) H))
+  have hb : 0 ≤ r^2+r-c := by
+    have hp : 0 < (c:ℝ)+r-1 := by linarith
+    by_contra! hh
+    exact (not_lt_of_ge hf) (mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos hh hp) hkn)
+  refine ⟨q, by exact_mod_cast hqr, ?_, ?_⟩
+  · have : (k:ℝ) = (r+1)*c+r^2 := by linarith only [hroot]
+    rw [hrq] at this
+    exact_mod_cast this
+  · have : (c:ℝ) ≤ r*(r+1) := by nlinarith only [hb]
+    rw [hrq] at this
+    exact_mod_cast this
+
+private theorem spectral_parameters_of_counterexample {V : Type} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] {n k c : ℕ} (h : G.IsSRGWith n k 0 c) (hTF : G.CliqueFree 3)
+    (hH : ∀ S : Set V, 2*S.ncard+1 ≥ Fintype.card V →
+      50*(G.induce S).edgeSet.ncard > Fintype.card V^2) :
+    0 < c ∧ ∃ q : ℕ, 0 < q ∧ k = (q+1)*c+q^2 ∧ c ≤ q*(q+1) := by
+  classical
+  have hmin := twelve_le_card G hTF hH
+  rw [h.card] at hmin
+  have hn : 0 < n := by omega
+  obtain ⟨v⟩ := Fintype.card_pos_iff.mp (h.card.trans_gt hn)
+  have hdc : (G.neighborSet v).ncard = k := by
+    rw [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card]
+    exact (G.card_neighborSet_eq_degree v).trans (h.regular v)
+  have hsmall := five_mul_deg_lt_two_mul_card G hTF hH v
+  rw [hdc,h.card] at hsmall
+  have hhe : 2*G.edgeSet.ncard=n*k := by
+    have he : G.edgeSet.ncard = G.edgeFinset.card := by
+      rw [SimpleGraph.edgeFinset, Set.ncard_eq_toFinset_card']
+    rw [he, ← G.sum_degrees_eq_twice_card_edges]
+    calc
+      (∑ v : V, G.degree v) = ∑ _v : V, k := Finset.sum_congr rfl (fun x _ => h.regular x)
+      _ = n*k := by simp [h.card]
+  have hdens := eight_hundred_mul_edges_gt G hTF hH
+  rw [h.card] at hdens
+  have hpd : n*(73*n) < n*(400*k) := by nlinarith only [hdens,hhe]
+  have hd := Nat.lt_of_mul_lt_mul_left hpd
+  have hk2 : 2 < k := by omega
+  have hgap : 2*k+1 < n := by omega
+  have hp := h.param_eq G hn
+  rw [Nat.sub_zero] at hp
+  have hc : 0 < c := by
+    by_contra! hz
+    have : c = 0 := by omega
+    rw [this,Nat.mul_zero] at hp
+    rcases Nat.mul_eq_zero.mp hp with h0 | h0 <;> omega
+  have hkc : c < k := by
+    by_contra! hge
+    have hmul := Nat.mul_le_mul_left (n-k-1) hge
+    have hlt := Nat.mul_lt_mul_of_pos_right (show k-1 < n-k-1 by omega) (show 0 < k by omega)
+    nlinarith only [hp,hmul,hlt]
+  have hpar : ((n:ℝ)-1-k)*c=(k:ℝ)*(k-1) := by
+    have hh : ((n-k-1:ℕ):ℝ)*c=(k:ℝ)*((k-1:ℕ):ℝ) := by exact_mod_cast hp.symm
+    rw [Nat.cast_sub (by omega : 1 ≤ n-k), Nat.cast_sub (by omega : k ≤ n),
+      Nat.cast_sub (by omega : 1 ≤ k),Nat.cast_one] at hh
+    linarith only [hh]
+  let D : ℝ := (c:ℝ)^2+4*((k:ℝ)-c)
+  let r := (Real.sqrt D-c)/2
+  have hkc' : (c:ℝ) < k := by exact_mod_cast hkc
+  have hc1 : (1:ℝ) ≤ c := by exact_mod_cast hc
+  have hD : 0 ≤ D := by dsimp [D]; nlinarith [sq_nonneg (c:ℝ)]
+  have hs := Real.sq_sqrt hD
+  have hsig : (c:ℝ) < Real.sqrt D := by
+    by_contra! hle
+    have hh := mul_nonneg (sub_nonneg.mpr hle) (add_nonneg (Nat.cast_nonneg (α := ℝ) c) (Real.sqrt_nonneg D))
+    dsimp only [D] at hs
+    nlinarith only [hh,hs,hkc']
+  have hr : 0 < r := by dsimp [r]; linarith
+  have hroot : r^2+c*r+c=k := by
+    dsimp only [D] at hs
+    dsimp only [r]
+    nlinarith only [hs]
+  have hrk : r < k := by
+    nlinarith only [hroot,hc1,sq_nonneg r,mul_nonneg (sub_nonneg.mpr hc1) hr.le]
+  obtain ⟨m,hm,ht⟩ := negative_projection_multiplicity G h hTF hn hc hr hrk hpar hroot
+  exact ⟨hc,integral_krein_of_trace hc hkc hgap hpar hr hroot hm ht⟩
+
+/-- The Erdős 128 bound for every finite triangle-free strongly regular graph,
+with no restrictions on its spectral parameters. -/
+theorem sparse_half_of_strongly_regular {V : Type} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] {n k l c : ℕ} (h : G.IsSRGWith n k l c) (hTF : G.CliqueFree 3) :
+    ∃ S : Set V, S.ncard = n/2 ∧ 50*(G.induce S).edgeSet.ncard ≤ n^2 := by
+  classical
+  have hzero : G.IsSRGWith n k 0 c := by
+    refine ⟨h.card,h.regular,?_,h.of_not_adj⟩
+    intro v w hvw
+    apply Fintype.card_eq_zero_iff.mpr
+    refine ⟨fun x => ?_⟩
+    obtain ⟨hvx,hwx⟩ := G.mem_commonNeighbors.mp x.property
+    exact not_adj_of_cliqueFree_three hTF hvw hwx hvx
+  by_contra! hbad
+  have hH (T : Set V) (ht : 2*T.ncard+1 ≥ Fintype.card V) :
+      50*(G.induce T).edgeSet.ncard > Fintype.card V^2 := by
+    rw [h.card] at ht ⊢
+    obtain ⟨S,hST,hs⟩ := T.exists_subset_card_eq (show n/2 ≤ T.ncard by omega)
+    have hedge : (G.induce S).edgeSet.ncard ≤ (G.induce T).edgeSet.ncard := by
+      simpa only [← Nat.card_coe_set_eq,Nat.card_eq_fintype_card] using
+        Fintype.card_le_of_embedding (G.induceHomOfLE hST).mapEdgeSet
+    exact (hbad S hs).trans_le (Nat.mul_le_mul_left 50 hedge)
+  obtain ⟨hc,q,hq,hk,hc'⟩ := spectral_parameters_of_counterexample G hzero hTF hH
+  obtain ⟨S,hs,he⟩ := sparse_half_of_spectral_parameters G hzero hq hc hk hc' hTF
+  exact (not_lt_of_ge he) (hbad S hs)
+
+/-- A regular triangle-free counterexample must have two distinct nonedges
+with different numbers of common neighbors. -/
+theorem regular_counterexample_has_variable_codegree {V : Type} [Fintype V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] {k : ℕ} (hreg : G.IsRegularOfDegree k)
+    (hTF : G.CliqueFree 3) (hbad : ∀ S : Set V, S.ncard = Fintype.card V / 2 →
+       Fintype.card V^2 < 50*(G.induce S).edgeSet.ncard) :
+    ∃ x y u v : V, x ≠ y ∧ ¬G.Adj x y ∧ u ≠ v ∧ ¬G.Adj u v ∧
+      Fintype.card (G.commonNeighbors x y) < Fintype.card (G.commonNeighbors u v) := by
+  classical
+  by_contra! hflat
+  have hconst : ∃ c : ℕ, ∀ x y : V, x ≠ y → ¬ G.Adj x y →
+      Fintype.card (G.commonNeighbors x y) = c := by
+    by_cases hne : ∃ x y : V, x ≠ y ∧ ¬G.Adj x y
+    · obtain ⟨x,y,hxy,hnxy⟩ := hne
+      refine ⟨Fintype.card (G.commonNeighbors x y), fun u v huv hnuv => ?_⟩
+      exact (hflat x y u v hxy hnxy huv hnuv).antisymm (hflat u v x y huv hnuv hxy hnxy)
+    · exact ⟨0,fun x y hxy hnxy => False.elim (hne ⟨x,y,hxy,hnxy⟩)⟩
+  obtain ⟨c,hc⟩ := hconst
+  have hsrg : G.IsSRGWith (Fintype.card V) k 0 c := by
+    refine ⟨rfl,hreg,?_,fun x y hxy => hc x y hxy⟩
+    intro u v huv
+    apply Fintype.card_eq_zero_iff.mpr
+    refine ⟨fun z => ?_⟩
+    obtain ⟨huz,hvz⟩ := G.mem_commonNeighbors.mp z.property
+    exact not_adj_of_cliqueFree_three hTF huv hvz huz
+  obtain ⟨S,hs,he⟩ := sparse_half_of_strongly_regular G hsrg hTF
+  exact (not_lt_of_ge he) (hbad S hs)
+
 end Erdos128Regular
 
-#print axioms Erdos128Regular.half_for_m22_parameters
-#print axioms Erdos128Regular.half_for_higman_sims_parameters
-#print axioms Erdos128Regular.sparse_half_of_spectral_parameters
+#print axioms Erdos128Regular.sparse_half_of_strongly_regular
+#print axioms Erdos128Regular.regular_counterexample_has_variable_codegree
