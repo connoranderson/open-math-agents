@@ -1,0 +1,32 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Formal-conjectures checkout 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+Canonical center-present formula SHA-256 e83d7f2eec9ec42289fafeba3fc5ed5d76a61b49356e088c4c255c2b3bc70dc3
+center-in N=143 k=4 threshold=28: LRAT.check=true, 7343 clauses, 5008773 steps
+RUP chunk check=true, 7343 clauses, 5008773 actions, 385 blocks
+Trimmed binary certificate SHA-256 418ff868473dc5231c1dc15e31cf050bd920892846406e655ba437855de6b6f1
+
+Canonical center-absent formula SHA-256 f794413af5866cf32ff0cda712a07a56f14ac2738a8b8368d9d8ae8b3bbf3abc
+center-out: N=143 k=4 threshold=29, 7486 canonical clauses
+RUP chunk check=true, 54549293 actions, 4989 blocks
+Binary certificate: 5236209928 bytes, SHA-256 e5a8a9d68ad2a5530d64b79087548d6e5ed1854b7a8f031756a5ab9da13fe611
+Prefix through 70: 3983539125 bytes, SHA-256 ff4ee701752f853a6aace031fccecb453835283a5dfd2368e32891fa82742694
+Terminal eight-case proof: 1252670803 bytes, SHA-256 d8a74479593d4ec66880a808352e713ab1023701dd701a6bc85101a0b0694544
+The prefix was generated with untrimmed local solver proofs. The reproduction script trims those proofs before concatenation and can produce a shorter valid certificate.
+
+Independent exhaustive symmetric search
+N=143, target 57: UNSAT 33009247 nodes
+N=143, target 58: UNSAT 221071540 nodes
+N=142, target 58: UNSAT 197939489 nodes
+561 cardinality decisions agree with exhaustive subset enumeration on lengths 1..33
+
+Lean kernel output for the finite results
+'Erdos142Chunk.chunks_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Upper.exact_reflection_143_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Upper.exact_reflection_143_of_chunk_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Four.lower_4_144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Four.lower_4_147' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Four.lower_4_151' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Four.witness_139_55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Four.witness_139_56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Upper.odd_interval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
