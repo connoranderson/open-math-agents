@@ -22,7 +22,11 @@ on Norman Biggs, "Strongly Regular Graphs with No Triangles", §§1–3
 For an oriented path a-u-v, begin with the neighbors of u and v, omitting
 u and v themselves. Remove a and add t neighbors of a outside the neighborhood
 of v. The resulting set has 2k-3+t vertices and (k-2)(c-1)+t(2c-1) edges.
-Taking t=9 gives 38 vertices and 105 edges for the M22 parameters, and
+For arbitrary triangle-free graphs, `path_edge_count` expresses the two
+cross-edge sums in common-neighbor counts. The theorem
+`sparse_half_of_path_bounds` turns local upper bounds on those counts into
+a sufficient condition using the three path degrees. In the regular examples,
+taking t=9 gives 38 vertices and 105 edges for the M22 parameters, and
 50 vertices and 199 edges for the Higman–Sims parameters.
 
 Alexander Razborov proved the strongly regular case in §4.4 of "More about
@@ -223,46 +227,45 @@ theorem remaining_parameter_triples {V : Type} [Fintype V] (G : SimpleGraph V)
     norm_num at hk <;> subst k <;> simp_all <;> omega
 
 
-/-- For a path a-u-v, take the two endpoint-deleted neighborhoods at u and v,
-remove a, then add t vertices from N(a) outside N(v). The three parts are
-independent, and strong regularity determines all three cross-edge counts. -/
-theorem path_neighborhood_witness {V : Type} [Fintype V] (G : SimpleGraph V)
-    [DecidableRel G.Adj] {n k c t : ℕ} (h : G.IsSRGWith n k 0 c)
-    (hTF : G.CliqueFree 3) (hn : 0 < n) (hk : 2 ≤ k) (ht : t ≤ k-c) :
-    ∃ S : Set V, S.ncard = (k-2)+(k-1)+t ∧
-      (G.induce S).edgeSet.ncard = (k-2)*(c-1)+t*((c-1)+c) := by
-  classical
-  obtain ⟨u⟩ := Fintype.card_pos_iff.mp (h.card.trans_gt hn)
-  have hdeg (x : V) : (G.neighborFinset x).card = k := h.regular x
-  obtain ⟨v, huv'⟩ := Finset.card_pos.mp (show 0 < (G.neighborFinset u).card by rw [hdeg]; omega)
-  have huv := (G.mem_neighborFinset _ _).mp huv'
-  have hvu := (G.mem_neighborFinset _ _).mpr huv.symm
+/-- Exact edge count for a path construction in any triangle-free graph.
+P and B are the neighborhoods at u and v with the path vertices removed.
+The added set T consists of neighbors of a outside the neighborhood of v. -/
+theorem path_edge_count {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (hTF : G.CliqueFree 3) {a u v : V} (hav : a ≠ v)
+    (hua : G.Adj u a) (huv : G.Adj u v) (T : Finset V)
+    (hTC : T ⊆ G.neighborFinset a \ G.neighborFinset v) :
+    let P := ((G.neighborFinset u).erase v).erase a
+    let B := (G.neighborFinset v).erase u
+    let C := fun (x y : V) => Fintype.card (G.commonNeighbors x y)
+    (T ∪ (B ∪ P)).card = (G.degree u-2)+(G.degree v-1)+T.card ∧
+      (G.induce (↑(T ∪ (B ∪ P)) : Set V)).edgeSet.ncard =
+        (∑ x ∈ P, (C v x-1)) + ∑ w ∈ T, ((C u w-1)+C v w) := by
   let A := (G.neighborFinset u).erase v
   let B := (G.neighborFinset v).erase u
-  have hA : #A = k-1 := by dsimp only [A]; rw [Finset.card_erase_of_mem huv', hdeg]
-  have hB : #B = k-1 := by dsimp only [B]; rw [Finset.card_erase_of_mem hvu, hdeg]
-  obtain ⟨a, ha⟩ := Finset.card_pos.mp (show 0 < #A by omega)
   let P := A.erase a
-  have hP : #P = k-2 := by dsimp only [P]; rw [Finset.card_erase_of_mem ha, hA]; omega
+  let C := fun (x y : V) => Fintype.card (G.commonNeighbors x y)
+  change (T ∪ (B ∪ P)).card = _ ∧ (G.induce (↑(T ∪ (B ∪ P)) : Set V)).edgeSet.ncard =
+    (∑ x ∈ P, (C v x-1)) + ∑ w ∈ T, ((C u w-1)+C v w)
+  have huv' := (G.mem_neighborFinset _ _).mpr huv
+  have hvu := (G.mem_neighborFinset _ _).mpr huv.symm
+  have ha : a ∈ A := Finset.mem_erase.mpr ⟨hav,(G.mem_neighborFinset _ _).mpr hua⟩
+  have hB : #B = G.degree v-1 := by dsimp only [B]; rw [Finset.card_erase_of_mem hvu]; rfl
+  have hP : #P = G.degree u-2 := by
+    dsimp only [P]
+    rw [Finset.card_erase_of_mem ha]
+    dsimp only [A]
+    rw [Finset.card_erase_of_mem huv',G.card_neighborFinset_eq_degree]
+    omega
   have huA {x : V} (hx : x ∈ A) : G.Adj u x :=
     (G.mem_neighborFinset _ _).mp (Finset.mem_of_mem_erase hx)
   have hvB {x : V} (hx : x ∈ B) : G.Adj v x :=
     (G.mem_neighborFinset _ _).mp (Finset.mem_of_mem_erase hx)
-  have hav : a ≠ v := Finset.ne_of_mem_erase ha
   have hva : ¬ G.Adj v a := fun e => not_adj_of_cliqueFree_three hTF huv e (huA ha)
-  have hinter (x y : V) (hne : x ≠ y) (hna : ¬ G.Adj x y) :
-      #(G.neighborFinset x ∩ G.neighborFinset y) = c := by
-    have heq : G.neighborFinset x ∩ G.neighborFinset y = (G.commonNeighbors x y).toFinset := by
+  have hfilter (x y : V) :
+      #((G.neighborFinset x).filter (G.Adj y)) = C x y := by
+    have heq : (G.neighborFinset x).filter (G.Adj y) = (G.commonNeighbors x y).toFinset := by
       ext z; simp [SimpleGraph.mem_commonNeighbors]
-    rw [heq, Set.toFinset_card, h.of_not_adj hne hna]
-  have hfilter (x y : V) (hne : x ≠ y) (hna : ¬ G.Adj x y) :
-      #((G.neighborFinset x).filter (G.Adj y)) = c := by
-    have heq : (G.neighborFinset x).filter (G.Adj y) = G.neighborFinset x ∩ G.neighborFinset y := by
-      ext z; simp
-    rw [heq, hinter x y hne hna]
-  let C := G.neighborFinset a \ G.neighborFinset v
-  have hC : #C = k-c := by dsimp only [C]; rw [Finset.card_sdiff, hdeg, hinter v a hav.symm hva]
-  obtain ⟨T, hTC, hT⟩ := Finset.exists_subset_card_eq (show t ≤ #C by omega)
+    rw [heq,Set.toFinset_card]
   have hpath {w : V} (hw : w ∈ T) :
       G.Adj a w ∧ ¬ G.Adj u w ∧ ¬ G.Adj v w ∧ w ≠ u ∧ w ≠ v := by
     have hwc := Finset.mem_sdiff.mp (hTC hw)
@@ -284,20 +287,18 @@ theorem path_neighborhood_witness {V : Type} [Fintype V] (G : SimpleGraph V)
     rcases Finset.mem_union.mp hwp with hb | hp
     · exact (hpath hw).2.2.1 (hvB hb)
     · exact (hpath hw).2.1 (huA (Finset.mem_of_mem_erase hp))
-  have hBPdeg (x : V) (hx : x ∈ P) : #(B.filter (G.Adj x)) = c-1 := by
+  have hBPdeg (x : V) (hx : x ∈ P) : #(B.filter (G.Adj x)) = C v x-1 := by
     have hxA := Finset.mem_of_mem_erase hx
-    have hne : v ≠ x := (Finset.ne_of_mem_erase hxA).symm
-    have hna : ¬ G.Adj v x := fun e => not_adj_of_cliqueFree_three hTF huv e (huA hxA)
     have hm : u ∈ (G.neighborFinset v).filter (G.Adj x) := Finset.mem_filter.mpr ⟨hvu, (huA hxA).symm⟩
     dsimp only [B]
-    rw [Finset.filter_erase, Finset.card_erase_of_mem hm, hfilter v x hne hna]
+    rw [Finset.filter_erase, Finset.card_erase_of_mem hm, hfilter v x]
   have hzero (x : V) (hx : x ∈ P) : #(P.filter (G.Adj x)) = 0 := by
     rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
     exact hind (fun _ hy => huA (Finset.mem_of_mem_erase hy)) x hx
   have hbase := sum_adj_union_indep G hBP (hind (fun _ hy => hvB hy))
   rw [Finset.sum_congr rfl hBPdeg, Finset.sum_congr rfl hzero] at hbase
-  have hUDeg (w : V) (hw : w ∈ T) : #((B ∪ P).filter (G.Adj w)) = (c-1)+c := by
-    obtain ⟨haw, hnuw, hnvw, hwu, hwv⟩ := hpath hw
+  have hUDeg (w : V) (hw : w ∈ T) : #((B ∪ P).filter (G.Adj w)) = (C u w-1)+C v w := by
+    obtain ⟨haw, hnuw, hnvw, _, _⟩ := hpath hw
     have hBu : u ∉ (G.neighborFinset v).filter (G.Adj w) := by
       intro hy; exact hnuw (Finset.mem_filter.mp hy).2.symm
     have hAv : v ∉ (G.neighborFinset u).filter (G.Adj w) := by
@@ -305,13 +306,13 @@ theorem path_neighborhood_witness {V : Type} [Fintype V] (G : SimpleGraph V)
     have hPa : a ∈ A.filter (G.Adj w) := Finset.mem_filter.mpr ⟨ha,haw.symm⟩
     rw [Finset.filter_union, Finset.card_union_of_disjoint
       (hBP.mono (Finset.filter_subset _ _) (Finset.filter_subset _ _))]
-    have hBc : #(B.filter (G.Adj w)) = c := by
+    have hBc : #(B.filter (G.Adj w)) = C v w := by
       dsimp only [B]
-      rw [Finset.filter_erase, Finset.erase_eq_of_notMem hBu, hfilter v w hwv.symm hnvw]
-    have hAc : #(A.filter (G.Adj w)) = c := by
+      rw [Finset.filter_erase, Finset.erase_eq_of_notMem hBu, hfilter v w]
+    have hAc : #(A.filter (G.Adj w)) = C u w := by
       dsimp only [A]
-      rw [Finset.filter_erase, Finset.erase_eq_of_notMem hAv, hfilter u w hwu.symm hnuw]
-    have hPc : #(P.filter (G.Adj w)) = c-1 := by
+      rw [Finset.filter_erase, Finset.erase_eq_of_notMem hAv, hfilter u w]
+    have hPc : #(P.filter (G.Adj w)) = C u w-1 := by
       dsimp only [P]
       rw [Finset.filter_erase, Finset.card_erase_of_mem hPa, hAc]
     rw [hBc,hPc]
@@ -325,15 +326,116 @@ theorem path_neighborhood_witness {V : Type} [Fintype V] (G : SimpleGraph V)
       · simp [hxy, hxy.symm]
       · have hyx : ¬ G.Adj w x := fun hy => hxy hy.symm
         simp only [if_neg hxy, if_neg hyx]
-  refine ⟨(↑(T ∪ (B ∪ P)) : Set V), ?_, ?_⟩
-  · rw [Set.ncard_coe_finset, Finset.card_union_of_disjoint hTU,
-      Finset.card_union_of_disjoint hBP,hT,hB,hP]
+  constructor
+  · rw [Finset.card_union_of_disjoint hTU,Finset.card_union_of_disjoint hBP,hB,hP]
     omega
   · have he := two_mul_induce_edgeSet_ncard G (T ∪ (B ∪ P))
     rw [sum_adj_union_indep G hTU (hind (fun _ hw => (hpath hw).1)), hswap,
       Finset.sum_congr rfl hUDeg, hbase] at he
-    simp [hT,hP] at he
+    simp only [Finset.sum_const_zero,add_zero] at he
     omega
+
+/-- A path with bounded nonedge codegrees at its two middle-edge endpoints
+produces a set with explicit size and edge bounds. Degrees may vary throughout
+the graph. Setting both lower bounds to zero gives an upper-bound test. -/
+theorem path_witness_of_codegree_bounds {V : Type} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (hTF : G.CliqueFree 3) {a u v : V} (hav : a ≠ v)
+    (hua : G.Adj u a) (huv : G.Adj u v) {lu cu lv cv t : ℕ}
+    (hu : ∀ w, u ≠ w → ¬G.Adj u w →
+      lu ≤ Fintype.card (G.commonNeighbors u w) ∧ Fintype.card (G.commonNeighbors u w) ≤ cu)
+    (hv : ∀ w, v ≠ w → ¬G.Adj v w →
+      lv ≤ Fintype.card (G.commonNeighbors v w) ∧ Fintype.card (G.commonNeighbors v w) ≤ cv)
+    (ht : t ≤ G.degree a-cv) :
+    ∃ S : Set V, S.ncard = (G.degree u-2)+(G.degree v-1)+t ∧
+      (G.degree u-2)*(lv-1)+t*((lu-1)+lv) ≤ (G.induce S).edgeSet.ncard ∧
+      (G.induce S).edgeSet.ncard ≤ (G.degree u-2)*(cv-1)+t*((cu-1)+cv) := by
+  classical
+  let P := ((G.neighborFinset u).erase v).erase a
+  let B := (G.neighborFinset v).erase u
+  let C := fun (x y : V) => Fintype.card (G.commonNeighbors x y)
+  let R := G.neighborFinset a \ G.neighborFinset v
+  have hva : ¬G.Adj v a := fun e => not_adj_of_cliqueFree_three hTF huv e hua
+  have hcardR : #R = G.degree a-C v a := by
+    have hh : G.neighborFinset v ∩ G.neighborFinset a = (G.commonNeighbors v a).toFinset := by
+      ext z; simp [SimpleGraph.mem_commonNeighbors]
+    dsimp only [R,C]
+    rw [Finset.card_sdiff, G.card_neighborFinset_eq_degree,hh,Set.toFinset_card]
+  have hcap : C v a ≤ cv := (hv a hav.symm hva).2
+  obtain ⟨T,hT,ht'⟩ := Finset.exists_subset_card_eq (show t ≤ #R by omega)
+  have hp : #P=G.degree u-2 := by
+    have ha : a ∈ (G.neighborFinset u).erase v := Finset.mem_erase.mpr ⟨hav,(G.mem_neighborFinset _ _).mpr hua⟩
+    dsimp only [P]
+    rw [Finset.card_erase_of_mem ha,Finset.card_erase_of_mem ((G.mem_neighborFinset _ _).mpr huv),
+      G.card_neighborFinset_eq_degree]
+    omega
+  obtain ⟨hs,he⟩ := path_edge_count G hTF hav hua huv T hT
+  change #(T ∪ (B ∪ P)) = _ at hs
+  change (G.induce (↑(T ∪ (B ∪ P)) : Set V)).edgeSet.ncard =
+     (∑ x ∈ P,(C v x-1)) + ∑ w ∈ T,((C u w-1)+C v w) at he
+  have base (x : V) (hx : x ∈ P) : lv-1 ≤ C v x-1 ∧ C v x-1 ≤ cv-1 := by
+    have hx' := Finset.mem_of_mem_erase (s := (G.neighborFinset u).erase v) hx
+    have hux := (G.mem_neighborFinset _ _).mp (Finset.mem_of_mem_erase hx')
+    have hna := fun (e : G.Adj v x) => not_adj_of_cliqueFree_three hTF huv e hux
+    obtain ⟨hl,hh⟩ := hv x (Finset.ne_of_mem_erase hx').symm hna
+    exact ⟨Nat.sub_le_sub_right hl 1,Nat.sub_le_sub_right hh 1⟩
+  have addend (w : V) (hw : w ∈ T) :
+      (lu-1)+lv ≤ (C u w-1)+C v w ∧ (C u w-1)+C v w ≤ (cu-1)+cv := by
+    have hwR := Finset.mem_sdiff.mp (hT hw)
+    have haw := (G.mem_neighborFinset _ _).mp hwR.1
+    have hvw : ¬ G.Adj v w := fun e => hwR.2 ((G.mem_neighborFinset _ _).mpr e)
+    have huw : ¬ G.Adj u w := fun e => not_adj_of_cliqueFree_three hTF hua haw e
+    have hwu : u ≠ w := fun heq => hvw (heq ▸ huv.symm)
+    have hwv : v ≠ w := fun heq => hva (heq ▸ haw.symm)
+    obtain ⟨hul,huu⟩ := hu w hwu huw
+    obtain ⟨hvl,hvu⟩ := hv w hwv hvw
+    exact ⟨Nat.add_le_add (Nat.sub_le_sub_right hul _) hvl,Nat.add_le_add (Nat.sub_le_sub_right huu _) hvu⟩
+  refine ⟨(↑(T ∪ (B ∪ P)) : Set V), ?_, ?_, ?_⟩
+  · rw [Set.ncard_coe_finset,hs,ht']
+  · rw [he]
+    simpa [hp,ht'] using Nat.add_le_add (Finset.sum_le_sum (fun x hx => (base x hx).1))
+      (Finset.sum_le_sum (fun w hw => (addend w hw).1))
+  · rw [he]
+    simpa [hp,ht'] using Nat.add_le_add (Finset.sum_le_sum (fun x hx => (base x hx).2))
+      (Finset.sum_le_sum (fun w hw => (addend w hw).2))
+
+/-- A sufficient condition for a sparse half in a general triangle-free graph.
+Only the three path degrees and the upper bounds on common-neighbor counts
+at u and v enter the two integer tests. -/
+theorem sparse_half_of_path_bounds {V : Type} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (hTF : G.CliqueFree 3) {a u v : V} (hav : a ≠ v)
+    (hua : G.Adj u a) (huv : G.Adj u v) {cu cv t : ℕ}
+    (hu : ∀ w, u ≠ w → ¬G.Adj u w → Fintype.card (G.commonNeighbors u w) ≤ cu)
+    (hv : ∀ w, v ≠ w → ¬G.Adj v w → Fintype.card (G.commonNeighbors v w) ≤ cv)
+    (ht : t ≤ G.degree a-cv)
+    (hsize : (G.degree u-2)+(G.degree v-1)+t = Fintype.card V/2)
+    (hedges : 50*((G.degree u-2)*(cv-1)+t*((cu-1)+cv)) ≤ Fintype.card V^2) :
+    ∃ S : Set V, S.ncard = Fintype.card V/2 ∧
+      50*(G.induce S).edgeSet.ncard ≤ Fintype.card V^2 := by
+  obtain ⟨S,hs,_,he⟩ := path_witness_of_codegree_bounds G hTF hav hua huv (lu := 0) (lv := 0)
+    (fun w hn ha => ⟨Nat.zero_le _,hu w hn ha⟩) (fun w hn ha => ⟨Nat.zero_le _,hv w hn ha⟩) ht
+  exact ⟨S,hs.trans hsize,(Nat.mul_le_mul_left 50 he).trans hedges⟩
+
+/-- Strong regularity fixes both endpoint codegrees, so the lower and upper
+edge bounds of the path construction coincide. -/
+theorem path_neighborhood_witness {V : Type} [Fintype V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] {n k c t : ℕ} (h : G.IsSRGWith n k 0 c)
+    (hTF : G.CliqueFree 3) (hn : 0 < n) (hk : 2 ≤ k) (ht : t ≤ k-c) :
+    ∃ S : Set V, S.ncard = (k-2)+(k-1)+t ∧
+      (G.induce S).edgeSet.ncard = (k-2)*(c-1)+t*((c-1)+c) := by
+  classical
+  obtain ⟨u⟩ := Fintype.card_pos_iff.mp (h.card.trans_gt hn)
+  have hd : (G.neighborFinset u).card = k := h.regular u
+  obtain ⟨v,hv⟩ := Finset.card_pos.mp (show 0 < (G.neighborFinset u).card by omega)
+  obtain ⟨a,ha⟩ := Finset.card_pos.mp (show 0 < ((G.neighborFinset u).erase v).card by
+    rw [Finset.card_erase_of_mem hv]; omega)
+  have H (x y : V) (hne : x ≠ y) (hna : ¬G.Adj x y) :
+      c ≤ Fintype.card (G.commonNeighbors x y) ∧ Fintype.card (G.commonNeighbors x y) ≤ c := by
+    rw [h.of_not_adj hne hna]; exact ⟨le_rfl,le_rfl⟩
+  obtain ⟨S,hs,hl,hh⟩ := path_witness_of_codegree_bounds G hTF (Finset.ne_of_mem_erase ha)
+    ((G.mem_neighborFinset _ _).mp (Finset.mem_of_mem_erase ha)) ((G.mem_neighborFinset _ _).mp hv)
+    (H u) (H v) (t := t) (by simpa only [h.regular a] using ht)
+  exact ⟨S,by simpa only [h.regular u,h.regular v] using hs,
+    by simpa only [h.regular u] using hh.antisymm hl⟩
 
 /-- A 38-vertex sparse half from the parameters of the M22 graph. -/
 theorem half_for_m22_parameters {V : Type} [Fintype V] (G : SimpleGraph V)
@@ -612,7 +714,7 @@ private theorem spectral_parameters_of_counterexample {V : Type} [Fintype V] (G 
   exact ⟨hc,integral_krein_of_trace hc hkc hgap hpar hr hroot hm ht⟩
 
 /-- The Erdős 128 bound for every finite triangle-free strongly regular graph,
-with no restrictions on its spectral parameters. -/
+given its strongly regular parameters and triangle-freeness. -/
 theorem sparse_half_of_strongly_regular {V : Type} [Fintype V] (G : SimpleGraph V)
     [DecidableRel G.Adj] {n k l c : ℕ} (h : G.IsSRGWith n k l c) (hTF : G.CliqueFree 3) :
     ∃ S : Set V, S.ncard = n/2 ∧ 50*(G.induce S).edgeSet.ncard ≤ n^2 := by
@@ -669,3 +771,4 @@ end Erdos128Regular
 
 #print axioms Erdos128Regular.sparse_half_of_strongly_regular
 #print axioms Erdos128Regular.regular_counterexample_has_variable_codegree
+#print axioms Erdos128Regular.sparse_half_of_path_bounds
