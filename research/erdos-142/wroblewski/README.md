@@ -2,7 +2,7 @@
 
 For every integer 1 ≤ k ≤ 7,000,000 there is a set of k integers in [1, ⌊k√k⌋] containing no nonconstant three-term arithmetic progression.
 
-Wróblewski defines a(k) as the least number of sites in an interval containing a k-element progression-free set. His project records a(k) ≤ k√k for k ≤ 1,408,000 and k > 7,000,000. The certificate here covers the entire intervening interval of 5,592,000 cardinalities. A second certificate independently covers the lower range. Together with the stated large-cardinality result these imply the conjecture for every positive integer. The two files here give a self-contained proof through 7,000,000. The uniform lower bound is a special case relevant to the finite Roth numbers in Erdős #142. [Original conjecture and reported ranges](https://www.math.uni.wroc.pl/~jwr/non-ave/nrootn.htm) · [Erdős #142](https://www.erdosproblems.com/142)
+Wróblewski defines a(k) as the least number of sites in an interval containing a k-element progression-free set. His project records a(k) ≤ k√k for k ≤ 1,408,000 and k > 7,000,000. The certificate here covers the entire intervening interval of 5,592,000 cardinalities. A second certificate independently covers the lower range. The two files here give a self-contained proof through 7,000,000. A companion construction proves the remaining infinite range independently of the earlier range report. Together these produce progression-free sets of the stated size for every positive integer. [Construction above seven million and its exact verifier](https://github.com/connoranderson/open-math-agents/tree/d4032c6ec03b827cf3393165b882d94e942c3aad/research/erdos-142/wroblewski-tail) The uniform lower bound is a special case relevant to the finite Roth numbers in Erdős #142. [Original conjecture and reported ranges](https://www.math.uni.wroc.pl/~jwr/non-ave/nrootn.htm) · [Erdős #142](https://www.erdosproblems.com/142)
 
 ## Verification
 
@@ -14,6 +14,18 @@ python3 verify_gap.py small-certificate.json
 ~~~
 
 The outputs confirm 43 constructions covering [1,408,001, 7,000,000] and 100 constructions covering [1, 1,408,000]. Each printed line gives the first covered cardinality, the constructed cardinality, and the interval length. To check a line (s,t,L), the program verifies (s−1)³ < L² ≤ s³. Any k with s ≤ k ≤ t can be obtained by deleting t−k points and translating the remaining zero-based set into [1,L].
+
+## Lean verification
+
+The theorem `Erdos142Nroot.through_seven_million` states that for every `1 ≤ n ≤ 7000000` there exists an integer `L` with `n ≤ rothNumberNat L` and `L² ≤ n³`. The module `Finite.lean` combines every interval in the two certificates. The proof uses only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The standalone modules were checked with Lean 4.33.1 and the pinned formal-conjectures checkout. To replay the proof, point the following command at a checkout of the pinned revision with its Lake dependencies available. [Pinned Lean project](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53)
+
+~~~sh
+python3 check_finite.py /path/to/formal-conjectures
+~~~
+
+`Modular.lean` proves the truncated digit construction. `Checks.lean` verifies ordinary progression-free sets and counts the retained digits. `Fast.lean` proves the reflected-mask test for modular alphabets. `Sphere.lean` proves the fixed-energy construction and its counting recurrence, including strict clipping. `IntegerSeeds.lean` and `ModularDigits.lean` contain the explicit finite witnesses. The proof checks these data with ordinary kernel reduction.
 
 ## The modular construction
 
