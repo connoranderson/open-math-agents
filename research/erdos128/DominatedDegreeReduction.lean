@@ -10,7 +10,7 @@ hypothesis of the reduction alone is equivalent to the full problem.
 
 The imported reduction module is generated from
 `reductions/Erdos128.erdos_128.R3.H2.R1.H2.R1.lean` in commit
-`ce6f0a2300277eff58ed8b817cf18534a0a5a967` of the contributor fork.
+`1a4cb71bb1c0e38b8c3ef6c5810783e1c679b2a7` of PR #190101.
 -/
 
 namespace Erdos128Chromatic
