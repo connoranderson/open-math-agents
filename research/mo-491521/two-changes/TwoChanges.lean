@@ -1203,3 +1203,24 @@ end HammingCardinality
 
 #print axioms HammingCardinality.variation_two
 #print axioms HammingCardinality.volume_one
+
+namespace HammingCardinality
+open Finset OMA.S_mo_491521
+
+theorem sparse_volume_central {n d : ℕ} (hd : 2*d<n) (y : Word n) (hy : ones y≤d) :
+    2*volume n 2 d y + centralCount d y + n = 2+n*n := by
+  have outside : ¬(d < ones y ∧ ones y < n-d) := by omega
+  have p := partition hd y
+  rw [far_eq_close,if_neg outside] at p
+  have v := volume_split y (d:=d) (classification (by omega))
+  rw [constants_in_ball hd y (by omega),if_pos hy] at v
+  change volume n 2 d y = 1+(closePairs d y).card at v
+  omega
+
+theorem swap_dist_sum {n : ℕ} (a b : Fin n) (hab : a≠b) (y : Word n) :
+    hammingDist (arc (a,b)) y + hammingDist (arc (b,a)) y=n := by
+  change hammingDist (arc (a,b)) y + hammingDist (arc (a,b).swap) y=n
+  rw [arc_swap (a,b) hab]
+  exact complement_dist _ _
+
+end HammingCardinality

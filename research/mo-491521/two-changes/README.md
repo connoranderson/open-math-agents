@@ -1,4 +1,4 @@
-# Hamming balls with at most two changes
+# Hamming-ball volumes and improving exchanges
 
 For a binary word of length $n$, count a change whenever consecutive bits differ. Write $V_k(y,d)$ for the number of words with at most $k$ changes at Hamming distance at most $d$ from $y$.
 
@@ -58,11 +58,28 @@ When $R=1$, the center alternates. Flip one zero. At the old central distance th
 
 The same move can decrease the volume at other radii. For instance take $n=156$ and $d=74$. Climb from height zero to 14, inserting 32 excursions with steps $(+1,-1)$ at height 3. Descend to zero, inserting 16 excursions with steps $(-1,+1)$ at each of heights 13 and 9. The minimum and maximum are unique in one period. The original volume is 7,037 and folding gives 7,001. This example concerns the choice of the two global extrema. The project's general exchange allows other choices.
 
+## Exchanges near the maximum cutoff
+
+Write $n=m+1$. At cutoff $k=m-1$, the excluded words are the two alternating words. Given a nonconstant center $y$, a flip at one or two of its changing edges can increase its distance from the closer alternating word or keep it fixed. This preserves or increases $V_{m-1}(y,d)$ for every $2d<n$.
+
+At cutoff $k=m-2$, whenever $y$ has at least four changes, **one fixed pair of changing edges works for every radius** $2d<n$. The flip complements all bits between the two edges. At cutoffs zero and $m$, a nonconstant center also admits an improving exchange. At cutoff $m$, every radius is allowed.
+
+To see the two-edge result, compare $y$ with $0101\ldots$. Put $s_i=1$ at an agreement and $s_i=-1$ at a disagreement, and let $P_j=\sum_{i<j}s_i$ and $T=P_n$. The excluded words at $k=m-2$ alternate except for at most one repeated adjacent bit. They have a unique representation by an alternating phase and a prefix to flip of length $j$, with $0\le j<n$. For each $j$, the two complementary phases have distances $(n\pm(T-2P_j))/2$ from $y$. Thus any legal flip that weakly reduces $|T-2P_j|$ at every $j$ gives the required comparison simultaneously at all radii below half the length.
+
+When $T\ge3$, use the first crossing above level $1$ and the last crossing from below level $T-1$. Each gives two consecutive positive steps, so the cut between them is a changing edge of $y$. The prefix heights before the first cut are at most $1$, and those after the last cut are at least $T-1$. The two cut heights add to $T$. Flipping the interval between them preserves the absolute score inside and contracts it outside. Negating the signs covers $T\le-3$.
+
+For the remaining case consider $M_i=2P_i+s_i$. Its increments are $s_i+s_{i+1}$, so it changes only at legal cuts. If all cuts point in one direction, four cuts imply $|T|\ge3$. Otherwise consider a reversal of direction. The last cut before the reversal and the first cut of the opposite sign have the same prefix height $u$. Between them the heights are $u,u+1$ for a peak or $u,u-1$ for a trough. Reflecting the interval lowers the absolute centered score at a peak with $2u\ge T$ or a trough with $2u\le T$. Negate the signs if necessary so the first reversal is a peak. Its height is nonnegative. If $2u<T$, the walk must turn upward again to reach $T$. Its next trough occurs at a height at most $u$ and supplies the required pair.
+
+An independent finite check tested all 29,826 centers with at least four changes at lengths 5 through 14. For each center a single pair contracted every absolute prefix score, including the two endpoint scores.
+
+## Credits and project receipt
+
+Hailin Wang posed the original problem, @sarrazola formalized the statement, and @Rainbows4Blood introduced the one- or two-edge exchange reduction. This archive records the independent Lean proofs developed for @connoranderson. The project queued the balanced cutoff-two and cutoff-$m-1$ cases together on December 4, 2026. Receipt 30935 identifies the checked proof and receipt 30936 identifies its companion reduction. The cutoff-$m-2$ theorem and the endpoint cutoff proofs appear in this research update. [Original question](https://mathoverflow.net/questions/491521/volume-inequality-in-hamming-ball-with-total-variation-constraint) · [Exchange reduction](https://github.com/lefttosolve2/open-math-agents/pull/165898) · [Official paired receipt](https://lefttosolve.com/api/submissions/2b1fbc076fdbe265f34eadb3)
+
 ## Finite checks and Lean verification
 
 The two integer Walsh-transform programs independently checked the parent inequality and the one-or-two-edge exchange through length 20. The profile computation continued through length 24, checking every cutoff, allowable radius, and center up to complementation. At length 24 it tested 2,414,054,160 triples meeting the exchange hypotheses. For length 16, transition mask `0xb0e`, cutoff two and radius seven, all single removals and all removals of consecutive changing edges strictly decrease the volume. A nonconsecutive pair succeeds.
 
-`TwoChanges.lean` contains the complete kernel proof of the general two-change bound. `Geometry.lean` proves the exchange when the radius is at most one and proves that every move ties at the odd middle radius. The finite census uses ordinary integer arithmetic. The arbitrary-cutoff exchange remains open.
+`TwoChanges.lean` proves the general two-change bound, and `SharpProfile.lean` proves the deficit identity and classifies its balanced extremizers. `Geometry.lean` covers radii zero and one and shows that every move ties at the odd middle radius. `BalancedExchange.lean` proves the central-layer fold for balanced centers. `AlternatingExchange.lean`, `SecondHighExchange.lean`, and `LowExchange.lean` prove the cutoff-$m-1$, cutoff-$m-2$, and endpoint exchange results, respectively. The arbitrary-cutoff exchange remains open.
 
-
-Run `bash run_lean.sh /path/to/formal-conjectures` from this directory after fetching the pinned Mathlib cache. The script builds the two project prerequisites in a temporary directory. The statement carries its original conjectural declaration. Each printed result depends only on the three permitted axioms. `SharpProfile.lean` proves the deficit identity and characterizes every balanced center attaining the maximum. The folding argument above is a mathematical proof.
+Run `bash run_lean.sh /path/to/formal-conjectures` from this directory with the pinned formal-conjectures revision and its Mathlib cache. The script builds the original project statement and reduction, then compiles the seven research modules in a temporary directory. The statement retains its original conjectural declaration. The research theorems use only `propext`, `Classical.choice`, and `Quot.sound`.
