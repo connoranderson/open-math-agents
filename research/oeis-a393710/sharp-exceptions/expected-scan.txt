@@ -1,0 +1,5 @@
+interval (100000000,10000000000000000]
+candidates with repetitions 1427717252
+failures 0
+maximum witness prime 157
+first n attaining it 1750880919174582

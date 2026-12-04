@@ -1,0 +1,7 @@
+import A393710Squarefree
+import A393710Window
+
+#print axioms A393710NearSquares.evenExceptions
+#print axioms A393710NearSquares.twoOfShortOddModulus
+#print axioms A393710Window.sharpThroughOneHundredMillion
+#print axioms A393710Squarefree.even_nonsquarefree
