@@ -1,0 +1,37 @@
+Small cardinalities checked through 70,840.
+78 certified rows cover each n from 4,111,703 through 51,718,605,749,551,104.
+Digit count 3,272,642,560, modulus 116,490,258,898,219, and induction factor 2,757,165,438 verified.
+Uniform exponent 149/100 certified for positive n up through 70,840 and all n ≥ 4,111,703.
+189 certified rows cover every n from 1 through 62,016,768,000.
+Digit count 447,000,576, modulus 8,649,755,859,375, and induction factor 436,158,779 verified.
+Uniform exponent 7487/5000 certified for every positive integer.
+Fixed witness widths cover 344,197 further cardinalities in 29 intervals.
+72,910 through 73,600
+77,262 through 78,400
+80,898 through 84,800
+89,471 through 91,560
+96,860 through 101,480
+106,396 through 112,000
+118,470 through 128,360
+134,693 through 138,456
+152,960 through 155,000
+172,637 through 176,000
+186,881 through 197,280
+220,147 through 230,400
+239,787 through 257,600
+384,641 through 400,000
+455,181 through 456,000
+480,964 through 513,600
+797,953 through 800,000
+830,309 through 832,000
+987,015 through 1,025,600
+2,125,942 through 2,126,336
+2,238,636 through 2,248,192
+2,348,615 through 2,364,928
+2,456,125 through 2,481,664
+2,788,950 through 2,819,072
+3,023,149 through 3,043,968
+3,248,768 through 3,268,864
+3,452,619 through 3,467,520
+3,720,213 through 3,739,136
+3,978,684 through 3,999,488

@@ -1,0 +1,4 @@
+Small cardinalities checked through 70,840.
+78 certified rows cover each n from 4,111,703 through 51,718,605,749,551,104.
+Digit count 3,272,642,560, modulus 116,490,258,898,219, and induction factor 2,757,165,438 verified.
+Uniform exponent 149/100 certified for positive n up through 70,840 and all n ≥ 4,111,703.

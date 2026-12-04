@@ -1,0 +1,65 @@
+Checked Modular
+Checked Checks
+Checked Fast
+Checked HeightCheck
+Checked IntegerMask
+Checked GradedSeed0
+Checked GradedSeed1
+Checked GradedSeed2
+Checked GradedSeed3
+Checked IntegerSeeds
+Checked ModularDigits
+Checked RefDigits
+Checked RefSeeds
+Checked Sphere
+Checked Finite
+Checked Tail
+Checked AllSizesCore
+Checked EventBoundCore
+Checked SphereTail
+Checked PackedSphere
+Checked SphereRows0
+Checked SphereRows1
+Checked SphereRows2
+Checked SphereRows3
+Checked SphereRows4
+Checked SphereRows5
+Checked SphereRows6
+Checked TailRows
+Checked AllSizes
+Checked WeakSparse
+Checked SparseCheck
+Checked WeakSphere
+Checked Refinements
+Checked RefProducts
+Checked RefSphere0
+Checked RefSphere1
+Checked RefSphere10
+Checked RefSphere11
+Checked RefSphere12
+Checked RefSphere13
+Checked RefSphere14
+Checked RefSphere15
+Checked RefSphere2
+Checked RefSphere3
+Checked RefSphere4
+Checked RefSphere5
+Checked RefSphere6
+Checked RefSphere7
+Checked RefSphere8
+Checked RefSphere9
+Checked RefFinite
+'Erdos142Graded.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Graded.one_based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Graded.uniform_erdos142' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked RefAll
+Checked Whole
+'Erdos142December.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142December.one_based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142December.uniform_erdos142' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked All599
+Checked Window
+'Erdos142Lift.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Lift.one_based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Lift.uniform_erdos142' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Uniform14974
