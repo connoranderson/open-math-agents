@@ -4,6 +4,7 @@ open scoped ENNReal NNReal
 namespace OMA.Orientation
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 
+omit [IsProbabilityMeasure μ] in
 theorem two_tail {X : Ω → ℝ} {v : ℝ≥0} (hX : HasSubgaussianMGF X v μ)
     {t : ℝ} (ht : 0 ≤ t) :
     μ.real {ω | t ≤ |X ω|} ≤ 2 * exp (-t^2/(2 * v)) := by

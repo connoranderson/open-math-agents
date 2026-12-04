@@ -8,7 +8,7 @@ noncomputable def coins (B : Type*) [Fintype B] : Measure (B → Bool) :=
   Measure.pi (fun _ : B => fair)
 noncomputable instance (B : Type*) [Fintype B] : IsProbabilityMeasure (coins B) := by
   unfold coins; infer_instance
-variable {B I K : Type*} [Fintype B] [Fintype I] [Fintype K]
+variable {B I K : Type*} [Fintype B] [Fintype K]
 def cylinder (coord : I × K → B) (want : I × K → Bool) (i : I) : Set (B → Bool) :=
   {ω | ∀ j, ω (coord (i,j)) = want (i,j)}
 
@@ -35,6 +35,7 @@ private lemma cylinder_product (coord : I × K → B) (want : I × K → Bool)
   rw [hset, hi.measure_inter_preimage_eq_mul _ (fun _ _ => MeasurableSet.singleton _)]
   simp [hp, ← pow_mul, Nat.mul_comm]
 
+omit [Fintype K] in
 lemma cylinders_measurable (coord : I × K → B) (want : I × K → Bool) (i : I) :
     MeasurableSet (cylinder coord want i) := by
   exact Set.to_countable _ |>.measurableSet
