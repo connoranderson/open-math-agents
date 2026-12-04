@@ -1,0 +1,16 @@
+{
+  "file": "statements/mo-365121.lean",
+  "type": "statement",
+  "problem": "mo-365121",
+  "module": "OMAStatements.S_mo_365121",
+  "ok": true,
+  "kind": "statement",
+  "polarity": "proof",
+  "theorem": "OMA.S_mo_365121.main",
+  "imports": "Mathlib",
+  "errors": [],
+  "target": "",
+  "verdict": "accepted",
+  "reason": "the statement compiles; it now needs a human review of the translation",
+  "log": "OMASubmission_85693.lean:51:8: warning: declaration uses `sorry`\nOMA_AUDIT_a3350407229e6966bdcebc3b1a948aff\n'OMA.S_mo_365121.main' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+}

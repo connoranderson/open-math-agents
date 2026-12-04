@@ -1,0 +1,3 @@
+Even corrected normalizer matches its product through q^72, all t coefficients.
+Odd corrected normalizer matches its product through q^72, all t coefficients.
+Printed odd identity at q^2 t^5 z has left coefficient 2 and right coefficient 0.
