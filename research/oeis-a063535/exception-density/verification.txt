@@ -1,0 +1,4 @@
+'A063535Density.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A063535Density.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A063535Density.exceptions_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A063535Density.relative_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
