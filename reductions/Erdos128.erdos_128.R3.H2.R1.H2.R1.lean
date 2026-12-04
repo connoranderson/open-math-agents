@@ -4,11 +4,14 @@ import OMAReductions.R_Erdos128_erdos_128_R3_H2_R1
 # A unique minimum-degree vertex in the residual sparse-half problem
 
 The first step is quantitative rounding of a half of a balanced blowup.
-The second asks for a sparse half in a graph with a unique vertex of degree
+The second asks for a sparse half at order divisible by 100, with a unique vertex of degree
 floor((2n+23)/25)+1 whose neighborhood is contained in another vertex's.
 To connect them, blow up a hypothetical counterexample and thin the edges of
 one clone, retaining its edge in a perfect matching. All unaffected clones
 retain the expansion margin. Rounding protects every half against the edit.
+
+Divisibility by 100 makes the integer edge budget for a half drop by n/25
+when one vertex is deleted and by 2n/25 when two are deleted.
 
 The induced-edge counting and robust cycle cover used here come from merged
 R3. The rounding argument for H1 originates in @iskamag's merged R2.
@@ -29,7 +32,7 @@ def H1 : Prop :=
 neighborhood is contained in that of another vertex. -/
 def H2 : Prop :=
   ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.CliqueFree 3 →
-    4 ∣ Fintype.card V → ¬G.Colorable 3 → 1000 ≤ Fintype.card V →
+    100 ∣ Fintype.card V → ¬G.Colorable 3 → 1000 ≤ Fintype.card V →
     (∃ a b : V, a ≠ b ∧ G.neighborSet a ⊆ G.neighborSet b ∧
       (G.neighborSet a).ncard = (2*Fintype.card V+23)/25+1 ∧
       ∀ u : V, u ≠ a → (G.neighborSet a).ncard < (G.neighborSet u).ncard) →
@@ -251,7 +254,7 @@ set_option maxRecDepth 4000 in
 clone, and trim only that clone to the minimum degree permitted by expansion. -/
 theorem main : H1 → H2 → OMA.R_Erdos128_erdos_128_R3_H2_R1.H2 := by
   classical
-  intro rounding sharp V _ G htf hfour hnc ⟨v₀,_⟩ _ hexp ⟨τ,hinv,hτ⟩ _
+  intro rounding sharp V _ G htf _ hnc ⟨v₀,_⟩ _ hexp ⟨τ,hinv,hτ⟩ _
   by_contra! bad
   let n := Fintype.card V
   let m := 1000*(n+1)
@@ -337,9 +340,11 @@ theorem main : H1 → H2 → OMA.R_Erdos128_erdos_128_R3_H2_R1.H2 := by
     · intro hv
       have he : σ a=v := hv ▸ hinv' v
       exact he ▸ hmK (Finset.mem_singleton_self _)
-  have hdiv : 4 ∣ Fintype.card W := by
-    rw [Fintype.card_prod,Fintype.card_fin]
-    exact dvd_mul_of_dvd_left hfour t
+  have hdiv : 100 ∣ Fintype.card W := by
+    refine ⟨20*(n+1)*n, ?_⟩
+    rw [hN]
+    dsimp only [N,t,m]
+    ring
   have hbad := edit_bad_halves rounding G m (by omega) ht bad F a (fun hu hv h => unchanged hu hv h)
   obtain ⟨S,hs,he⟩ := sharp W F hTF hdiv hncF (by omega)
     ⟨a,b,hba.symm,hdom,by rw [Fdeg,hN],hmore⟩ hE ⟨σ,hinv',hfM⟩ (robust_cycle_cover F hE)
