@@ -4,13 +4,14 @@ import OMAReductions.R_Erdos128_erdos_128_R3_H2_R1_H2_R1
 /-!
 # Erdős 128 with a unique minimum-degree vertex
 
-The sharp degree is attained at a vertex whose open neighborhood is contained
+The order is divisible by 100. The sharp degree is attained at a vertex
+whose open neighborhood is contained
 in another vertex's. Quantitative rounding is unconditional, so the second
 hypothesis of the reduction alone is equivalent to the full problem.
 
 The imported reduction module is generated from
 `reductions/Erdos128.erdos_128.R3.H2.R1.H2.R1.lean` in commit
-`1a4cb71bb1c0e38b8c3ef6c5810783e1c679b2a7` of PR #190101.
+`3cd8c112ada37ddafe1ac12e9730b6981a4588da` of PR #190101.
 -/
 
 namespace Erdos128Chromatic
