@@ -12,14 +12,14 @@ def check_one(checkout, folder, name):
            'export LEAN_PATH="$1:$LEAN_PATH"; exec lean -j1 --root="$1" -o "$1/$2.olean" "$1/$2.lean"',
            'check-wroblewski', str(folder), name]
     # The two final modules have no downstream dependencies and need no object output.
-    if name == 'Uniform14974':
+    if name in ('Uniform14974','Tail149'):
         cmd[4] = 'export LEAN_PATH="$1:$LEAN_PATH"; exec lean -j1 --root="$1" "$1/$2.lean"'
     result = subprocess.run(cmd, cwd=checkout, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if result.returncode or 'sorryAx' in result.stdout:
         raise RuntimeError(name+'\n'+result.stdout)
-    if name in ('RefAll','All599','Uniform14974'):
+    if name in ('RefAll','All599','Uniform14974','Tail149'):
         namespace = {'RefAll':'Erdos142Graded','All599':'Erdos142December',
-                     'Uniform14974':'Erdos142Lift'}[name]
+                     'Uniform14974':'Erdos142Lift','Tail149':'Erdos142Tail149'}[name]
         for theorem in ('all_sizes','one_based','uniform_erdos142'):
             line = "'"+namespace+"."+theorem+"' depends on axioms: [propext, Classical.choice, Quot.sound]"
             if line not in result.stdout.splitlines():
@@ -73,7 +73,7 @@ def main():
                 for task in wait(running,return_when=FIRST_COMPLETED)[0]:
                     task.result()
                     done.add(running.pop(task))
-    if 'Uniform14974' not in done:raise RuntimeError('Final theorem file missing')
+    if not {'Uniform14974','Tail149'} <= done:raise RuntimeError('Final theorem file missing')
     print('Fresh build complete:',len(done),'modules.',flush=True)
 
 if __name__=='__main__':main()

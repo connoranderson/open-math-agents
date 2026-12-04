@@ -63,3 +63,9 @@ Checked Window
 'Erdos142Lift.one_based' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos142Lift.uniform_erdos142' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checked Uniform14974
+Checked WeakCrop
+'Erdos142Tail149.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Tail149.one_based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142Tail149.uniform_erdos142' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked Tail149
+Fresh build complete: 58 modules.

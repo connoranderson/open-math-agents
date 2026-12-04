@@ -21,3 +21,11 @@ At exponent 149/100, two further enlarged products cover the intervals from 70,8
 The finite rows cover every n from 1 through 69,995,130,880. A row containing K points in L sites supplies a witness for n whenever n≤K and L^1000≤n^1497. The verifier checks this inequality at the first cardinality covered by each new row.
 
 For the infinite step, the energy-26 layer of eleven eight-letter alphabets supplies d=447,000,576 progression-free digits modulo M=15^11. The integer b=438,483,383 satisfies M^1000≤b^1497 and 53(d−b)≥d−1. For n>53d, put s=⌈n/d⌉. Then s<n and bs≤n≤ds. A size-s witness combined with the modular digits therefore gives at least n points in the claimed interval. Choosing any n of them completes the induction.
+
+## Independent induction check
+
+Run `python3 independent_induction.py` for a second calculation of the coefficient of degree 26 in 2^11(1+t+t³+t⁶)^11 and the least admissible integer b. The contiguous finite base required by this induction ends at 23,691,030,528. For s=⌈n/d⌉ the smallest possible n is (s−1)d+1, and its difference from bs is s(d−b)−d+1. This difference increases with s and is 12,927,847 at the first induction step s=54.
+
+Translate the height witness to [0,L−1] and write each new point as Mh+z+1, with z in the charge-26 layer. This layer uses digits from 0 to 7, so sums of two digits produce no carry in radix 15. All encoded numbers are at most (M−1)/2. A modular three-term progression therefore gives an ordinary coordinatewise progression, and constant squared Euclidean distance from the center forces all its digits to agree. Equality of the residues leaves an ordinary progression of heights. The constructed interval has at most ML sites and satisfies (ML)^1000 ≤ (bs)^1497 ≤ n^1497.
+
+To reproduce both checks from this directory, run `python3 verify.py` and then `python3 independent_induction.py` with Python 3.10 or later and assertions enabled. The former checks the explicit 219 rows as well as the induction. The latter uses multinomial enumeration and integer powers. Run `python3 check_band.py` for the separate 149/100 extension.
