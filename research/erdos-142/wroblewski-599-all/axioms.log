@@ -1,0 +1,5 @@
+'Erdos142December.Whole.height_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142December.Whole.gap_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142December.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142December.one_based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos142December.uniform_erdos142' depends on axioms: [propext, Classical.choice, Quot.sound]

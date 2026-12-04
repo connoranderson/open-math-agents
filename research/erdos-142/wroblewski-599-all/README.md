@@ -1,0 +1,19 @@
+# A uniform exponent of 599/400 for three-term progression-free sets
+
+For each positive integer n, there is a set of exactly n integers in [1, ⌊n^(599/400)⌋] with no nonconstant three-term arithmetic progression. Consequently, if k ≥ 3 and n^599 ≤ N^400, then the largest subset of [1,N] containing no k-term progression has at least n elements. The previous proof of this exponent left 786 consecutive cardinalities, from 555,337 through 556,122. One new finite set covers the entire interval. [Previous 599/400 certificate](https://github.com/connoranderson/open-math-agents/tree/5650e70a91a0e053a4da46073b6b05ad0d031622/research/erdos-142/wroblewski-599-400) · [Wróblewski’s original question](https://www.math.uni.wroc.pl/~jwr/non-ave/nrootn.htm)
+
+## The finite bridge
+
+The 13,904 heights in `WholeHeight.json` range from 0 to 1,455,701. They form a three-term-progression-free set H. The 40 digits D in `LowDigits.json` range from 0 to 204 and form a progression-free set modulo 275. The latter digit set is an affine image of W234 in Wróblewski’s database, used in the earlier certificates. The search for H began with two modular product sets of 7,502 and 6,400 points, derived from W300, W191 and W234. Reducing their separation introduced progressions. We removed points until all those progressions were broken, inserted compatible points, then cropped and translated the result. The two JSON files describe the witness in full. [Wrocław database and contributor credits](https://www.math.uni.wroc.pl/~jwr/non-ave/DATABASE.TXT)
+
+Form the set of integers 275h+d+1 for h in H and d in D. In any three-term progression the three digits must coincide modulo 275, hence agree as ordinary integers. The heights must then agree. Uniqueness of the digits gives exactly 13,904 × 40 = 556,160 distinct points. The largest is 275 × 1,455,701 + 204 + 1 = 400,317,980. The integer inequality 400,317,980^400 ≤ 555,337^599 puts these points in the required interval even at its smallest pending cardinality. Selecting any n of them covers all 786 cases.
+
+## Checking the result
+
+Run `python3 verify.py` to verify the finite bridge with the Python standard library. For each height b, the check intersects the occupied sites with the reflection of H about b and verifies that the intersection is exactly {b}. The program checks the modular digits, both cardinalities and the endpoint inequality separately.
+
+Run `python3 check_all.py FORMAL_CONJECTURES WROBLEWSKI_PROOF WROBLEWSKI_599_400 --jobs 3` in this directory to compile the combined certificates into a new temporary directory. The three path arguments are the pinned Lean project checkout, the original 3/2 proof source directory and the previous 599/400 proof source directory. The final module `All599.lean` exposes `Erdos142December.all_sizes`, `Erdos142December.one_based` and `Erdos142December.uniform_erdos142`. The checker audits all three for reliance only on Lean’s standard axioms of propositional extensionality, classical choice and quotient soundness. [Pinned Lean project](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53) · [Original proof sources](https://github.com/connoranderson/open-math-agents/tree/f463864d578dee60b0cd3e12efa3ada9f4beeca5/research/erdos-142/wroblewski-proof)
+
+## Where these rows become limiting
+
+If each of the 263 recorded finite witnesses is used at its recorded width, their best uniform exponent with the same induction is log(558,566,529)/log(693,615), between 1.49749999816327315349 and 1.49749999816327315351. The next limiting sizes are 545,035, 1,097,074 and 1,601,143. The exponent describes this finite choice of widths. Translating, cropping or modifying an individual witness may improve it. Run `python3 row_limits.py WROBLEWSKI_599_400/certificate.json` for the rational interval calculation and its ranking. The kernel theorem in this archive uses the simpler rational exponent 599/400.

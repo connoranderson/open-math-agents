@@ -1,0 +1,9 @@
+Limiting exponent for the 263 fixed rows and fixed recurrence
+  log(558566529) / log(693615), between 1.49749999816327315349 and 1.49749999816327315351.
+  n = 693,615; capacity 720,043; length 558,566,529; row 144; ratio 1.497499998163273153.
+  n = 545,035; capacity 545,082; length 389,309,946; row 124; ratio 1.497499995173883184.
+  n = 1,097,074; capacity 1,123,998; length 1,109,821,820; row 161; ratio 1.497499994199352439.
+  n = 1,601,143; capacity 1,601,164; length 1,954,942,831; row 183; ratio 1.497499992826684145.
+  n = 1,601,165; capacity 1,601,715; length 1,954,982,879; row 184; ratio 1.497499986492974455.
+  n = 828,416; capacity 839,172; length 728,747,294; row 149; ratio 1.497499976167954404.
+The ordered ratios have disjoint rational enclosures.
