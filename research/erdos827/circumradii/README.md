@@ -12,6 +12,10 @@ Every 13 general-position points on the hyperbola already contain at least 16 qu
 
 A single branch with at least 25 general-position points contains at least 3,102 qualifying five-sets. On the full hyperbola, 25 points give at least 1,904 when no quartet of distinct squared magnitudes has product one. [Counting consequences](SevenConsequences.lean)
 
+## Signed point counts
+
+On any rectangular hyperbola in general position, the certified lower bounds for 13, 15, 25, 26, 27, 33 and 34 points are 16, 49, 1,143, 1,432, 1,779, 5,489 and 6,469 qualifying fives, respectively. Every general-position set of 59 points in the plane contains at least 1,432 qualifying five-subsets, and every set of 60 contains at least 5,489. [Counting proof](MixedCounts.md) · [59-point theorem](SevenMixedAt59.lean) · [60-point theorem](SevenMixedAt60.lean)
+
 ## Multiplicity in the plane
 
 Every 59-point configuration in general position contains at least **1,222** distinct five-subsets whose ten triangles have different circumradii. At 60 points the lower bound is **4,563**. Among 25 points in general position on a nondegenerate rectangular hyperbola, the eight-parameter result and a count over choices of signed representatives give at least 800 good five-subsets. A direct count over paired representatives of 34 conic points gives at least 4,896, yielding the larger 60-point bound. [Direct conic count](Erdos827Bound/EvenConic.lean) For arbitrary configurations, the proof combines this conic count with bounds on how many triangles at one vertex can share a radius. At 59 points the near-maximal radius classes at different vertices must overlap. Counting the missing incidences class by class saves at least 1,232 pairs in the fan bound. [Combined theorems](Erdos827Bound/GPEightYield.lean) · [Conic count](Erdos827Bound/GPSignedGrowth.lean) · [59-point bound](Erdos827Bound/AggregateYield.lean)

@@ -1,3 +1,9 @@
+import SevenMixedQ15
+import SevenMixedQ25
+import SevenMixedQ27
+import SevenMixedQ34
+import SevenMixedAt59
+import SevenMixedAt60
 import SevenConsequences
 import SevenMixed13
 import TwelveObstruction
@@ -93,3 +99,12 @@ import HyperbolaPencil
 #print axioms ErdosThirtySeven.long_light_links_37
 #print axioms ErdosThirtySeven.regular_light_links_37
 #print axioms SharpHyperbola.Mixed.thirteen
+#print axioms SharpHyperbola.Mixed.quadratic13
+#print axioms SharpHyperbola.Mixed.quadratic15
+#print axioms SharpHyperbola.Mixed.quadratic25
+#print axioms SharpHyperbola.Mixed.quadratic26
+#print axioms SharpHyperbola.Mixed.quadratic27
+#print axioms SharpHyperbola.Mixed.quadratic33
+#print axioms SharpHyperbola.Mixed.quadratic34
+#print axioms SharpHyperbola.Mixed.at59
+#print axioms SharpHyperbola.Mixed.at60
