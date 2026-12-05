@@ -1,3 +1,4 @@
+import SixtyFull
 import TenObstruction
 import ConicTwentyFive
 import HyperbolaPencil
@@ -8,3 +9,6 @@ import HyperbolaPencil
 #print axioms Erdos827Bound.n_five_le_sixty_two
 #print axioms RectangularCircumradii.seven_good
 #print axioms RectangularCircumradii.twenty_five_on_hyperbola
+#print axioms CircumradiusCycles.cycleApex_count
+#print axioms ErdosSixty.rainbow_sixty
+#print axioms ErdosSixty.n_five_le_sixty
