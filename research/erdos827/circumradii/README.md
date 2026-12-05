@@ -1,7 +1,6 @@
 # Five points with distinct circumradii
 
-**The checked bounds are $13 \le n_5 \le 59$.** Every 59-point set in the Euclidean plane with no three collinear and no four concyclic contains five points whose ten triangles have pairwise distinct circumradii. The lower bound comes from twelve points on a rectangular hyperbola. [Twelve-point construction](TwelveProof.md) · [59-point theorem](FiftyNineFull.lean) · [Counting argument](FiftyNineProof.md)
-
+**The checked bounds are $13 \le n_5 \le 58$.** Every 58-point set in the Euclidean plane with no three collinear and no four concyclic contains at least 5,746 five-point subsets whose ten triangle circumradii are pairwise distinct. The corresponding counts are at least 121,765 among 59 points and 180,894 among 60. A twelve-point configuration on a rectangular hyperbola gives the lower bound. [58-point proof](fiftyeight/FiftyEightCount.md) · [Lean theorem and replay](fiftyeight/README.md) · [Twelve-point construction](TwelveProof.md)
 
 ## Five points in convex position
 

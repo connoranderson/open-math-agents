@@ -1,0 +1,7 @@
+Erdos827Bound.uncovered_charge
+ErdosFiftyEight.geometry_of_charge
+ErdosFiftyEight.five_count
+ErdosFiftyEight.count_fifty_eight
+ErdosFiftyEight.count_fifty_nine
+ErdosFiftyEight.count_sixty
+ErdosFiftyEight.n_five_le_fifty_eight
