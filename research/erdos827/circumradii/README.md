@@ -10,6 +10,8 @@ At least 1,797 rainbow five-sets occur among 57 general-position sites with at l
 
 A monochromatic five-cycle can have four opposite-site poor quartets, and this is the exact maximum. [Proof and exact polynomial identities](five-cycle-saturation/README.md)
 
+The largest-radius classes at each apex raise the 57-point guarantee to 3,790 rainbow fives when the convex hull has at least fifteen vertices. [Geometric proof, two-layer bounds and exact replay](radius-order-budget/README.md)
+
 ## Five points in convex position
 
 Among any 37 points in strictly convex position with no four concyclic, at least 49 five-point subsets have ten distinct triangle circumradii. For 38, 39 and 40 points the lower bounds are 6,610, 23,215 and 43,153. The proof counts both collision types and combines finite angular certificates with a short-chord estimate. [Proof](convex37/Proof.md) · [Independent checks and sources](convex37/README.md)
