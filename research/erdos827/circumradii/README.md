@@ -1,6 +1,10 @@
 # Five points with distinct circumradii
 
-**The checked bounds are $11 \le n_5 \le 60$.** Every 60-point set in the Euclidean plane with no three collinear and no four concyclic contains five points whose ten triangles have pairwise distinct circumradii. The ten-point example below gives the lower bound. [60-point theorem](SixtyFull.lean) · [Counting argument](SixtyProof.md)
+**The checked bounds are $11 \le n_5 \le 59$.** Every 59-point set in the Euclidean plane with no three collinear and no four concyclic contains five points whose ten triangles have pairwise distinct circumradii. The ten-point example below gives the lower bound. [59-point theorem](FiftyNineFull.lean) · [Counting argument](FiftyNineProof.md)
+
+The 59-point proof refines the 60-point count with a finite inequality on the 84 triples of a nine-point set. Both proofs use the 25-point rectangular-hyperbola theorem below to control repeated witnesses. [Finite expansion bound](Erdos827Bound/JohnsonExpansion.lean) · [60-point proof](SixtyProof.md)
+
+A deletion argument guarantees at least two distinct rainbow five-point subsets at 59 points and at least three at 60. For a fixed quadrilateral, deleting one point outside it from each rainbow five-set makes the 20-apex bound applicable to the remaining points. [Multiplicity proof](Erdos827Bound/Multiple.lean)
 
 **Ten points in general position can fail, so $n_5 \ge 11$.** The witness consists of the points `(t,1/t)` for both signs of the square roots of $10/9,3/2,3,6/5,7/2$. No three are collinear and no four are concyclic. Lean checks all 252 five-point subsets and proves the lower bound for the pinned Formal Conjectures definition in [TenObstruction.lean](TenObstruction.lean). An earlier eight-point witness gave $n_5 \ge 9$. [Sallerk’s September 22 post](https://www.erdosproblems.com/forum/thread/827#post-9156)
 
