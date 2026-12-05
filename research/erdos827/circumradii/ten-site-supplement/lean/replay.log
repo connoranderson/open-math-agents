@@ -1,0 +1,37 @@
+Checking FormalConjectures/ErdosProblems/827.lean
+Checking Erdos827Bound/Links.lean
+Checking WedgeDefs.lean
+Checking CycleGeometry.lean
+Checking SevenBoolean.lean
+Checking Hyperbola.lean
+Checking FiveBase.lean
+Checking FiveCollision.lean
+Checking SevenDefs.lean
+Checking SevenPart0.lean
+Checking SevenPart1.lean
+Checking SevenPart2.lean
+Checking SevenPart3.lean
+Checking SevenPart4.lean
+Checking SevenPart5.lean
+Checking SevenPart6.lean
+Checking SevenPart7.lean
+Checking SevenGood.lean
+Checking HyperbolaGeometry.lean
+Checking GeometryBridge.lean
+Checking ConicTwentyFive.lean
+Checking Similarity.lean
+Checking PencilBound.lean
+Checking RadiusAPI.lean
+Checking ChordDirections.lean
+Checking PhaseChord.lean
+'PhaseChord.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseChord.except_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Erdos827Bound/FourGeometry.lean
+Checking Erdos827Bound/FourWeakGeometry.lean
+Checking Erdos827Bound/FourInfiniteRadius.lean
+Checking ChordWeak.lean
+Checking PhaseCollision.lean
+'PhaseChord.one_phase_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseChord.radius_of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseChord.two_remaining_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified all five phase lemmas using the ordinary Lean kernel.

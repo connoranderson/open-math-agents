@@ -1,0 +1,31 @@
+complete n 10 nodes 250800 ends 164
+nodes 1000000 ends 577
+complete n 10 nodes 1227383 ends 686
+Valid component labelings: 44
+Valid component labelings: 44
+boundary face forced by known unit incidences Counter({(9, True): 28, (10, True): 15, (6, True): 1})
+6 8 par 3 affine relations [[0, 1, -1, -1, 1, 0], [1, 0, -1, -1, 0, 1]]
+9 18 par 3 affine relations [[0, 1, -1, -1, 1, 0, 0, 0, 0], [1, -1, 0, -1, 0, 0, 1, 0, 0], [1, 1, -2, -1, 0, 0, 0, 0, 1]]
+10 20 par 1 affine relations [[0, -1, 1, 1, -1, -1, 1, 0, 0, 0], [-1, 0, 1, 1, -1, -1, 0, 1, 0, 0], [0, 0, 1, 1, -2, -2, 0, 0, 1, 1]]
+9 18 par 0 affine relations [[0, -1, 1, 1, -1, 0, -1, 1, 0], [1, -1, 0, 0, -1, 1, -1, 0, 1]]
+Verified all 44 closed candidates are isomorphic to an enumerated template.
+0+0 disjoint 185 compatible 0
+max type 0 nodes 1 solutions 0
+1+0 disjoint 166 compatible 166
+1+1 disjoint 1863 compatible 819
+max type 1 nodes 264 solutions 0
+2+0 disjoint 111 compatible 111
+2+1 disjoint 794 compatible 157
+2+2 disjoint 36530 compatible 720
+max type 2 nodes 158 solutions 0
+3+0 disjoint 100 compatible 100
+3+1 disjoint 632 compatible 114
+3+2 disjoint 23104 compatible 464
+3+3 disjoint 8545 compatible 97
+max type 3 nodes 180 solutions 0
+4+0 disjoint 111 compatible 111
+4+1 disjoint 765 compatible 342
+4+2 disjoint 36315 compatible 5994
+4+3 disjoint 11556 compatible 2214
+4+4 disjoint 1392 compatible 498
+max type 4 nodes 7548 solutions 0
