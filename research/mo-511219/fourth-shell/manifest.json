@@ -1,0 +1,1322 @@
+{
+  "audits": [
+    "PolygonShell.Fifth.shell_five_exact",
+    "PolygonShell.Fifth.fourth_from_fourteen",
+    "PolygonShell.fourth_small_polygons",
+    "PolygonShell.Octagon.fourth_margin_attained",
+    "PolygonShell.Finite9.fourth",
+    "PolygonShell.Octagon.profile_eq",
+    "PolygonShell.Octagon.profile_population",
+    "PolygonShell.Finite10.fourth",
+    "PolygonShell.hexagon_fan_count",
+    "PolygonShell.first_four",
+    "PolygonShell.fourth_equality_iff",
+    "PolygonShell.fourth_strict_iff_occupied",
+    "PolygonShell.fourth_all",
+    "FourthArchiveAudit.fourth"
+  ],
+  "files": {
+    "AdjacentContraction.lean": "17a595bed1d43d686275d30b1f33812d124215f0b7f069674802b872225fb12a",
+    "AllFlips.lean": "99c51f18f46b27e1c68a0629ef762a810e2b1b26382dc3e96f3fa6f27550944a",
+    "BooleanDiff.lean": "55b4e65d1152ba2262dae7d8508b9521ecf5b5ae9be3a6fea645cb1f570801a3",
+    "CatalanTail.lean": "242383d2510968db816eb8c6454001775125fb4872dc1175d84014f499e8618f",
+    "CleanGeometry.lean": "9c0e09829632f538823902193f4728e3a789a672b261e866ca77e259fae58d98",
+    "CleanMoves.lean": "36807b70c3a93bd1e446bec03bf6955c976597c7ec216337e6f233db22389922",
+    "Conflict.lean": "f9b61b3fd5de8410740f07973439a0686d74a80f7fc8079244d88e17d24c142e",
+    "ConflictGround.lean": "1fff41e6b781c7b2e30bcad55e378f559c5308903bfeec84db57696b2f847fb9",
+    "ConflictPairs.lean": "7522f56647fe853894350f996d1c2953e84a0f9cbed0e5d76515ae37724e1e5a",
+    "ConflictTripleBounds.lean": "b4c47fb332853fdfd7808b5fd964d02c672c4bdf1bb1f346855acba4289c8197",
+    "ConflictWalls.lean": "bcd98648c3a6050d5dea869b9c66530dfbf2c056dbc1830f755b7e2e3b4c70e9",
+    "ConnectedModel.lean": "074fccb25b99a5fcaab49edc4c54039d0dd3b52d2d472f74c5ece153d7fffd4d",
+    "ContractionComposition.lean": "c3e27d37e27db80a43ccaa628fd1657b8f307bac119b1379d5af1c09860e5a56",
+    "CutDistance.lean": "5731e4506e4a4c885e3e1d68d24498726b9b449e1c3a821071b835034079a294",
+    "CutFix.lean": "112d27dc21ea4d11c9a15bff4629b3332e71feb1b3eed2bdab4c15611c8bf0e1",
+    "CutMaps.lean": "d82664f4a2a86fb0d652cbb97ef2922506275897d6dcab2bffa5e578efa2bd59",
+    "CutRetraction.lean": "89d41d5953ccf5eb20fd2418a0ddadfb91118575fc13166e82fd9806084231b5",
+    "DeletedDistance.lean": "523803653793dafc50ea868d9da2004479b6db1210da071c82fff25dbc68ca9f",
+    "Descent.lean": "0b8e2b1c0f6f1b04f47fd8a3089be407267ea9d4ec8df5c7d1709327960a5197",
+    "DissectionGraph.lean": "bd93087a704e30c39b0d764c3889e770694cc23dcb638c4179612aa4deb9ba0c",
+    "Distance.lean": "abfe07740c71aa538273dc717236ae775d074f990ff7b8140c4db21a7dddd8bc",
+    "DualBudget.lean": "c0a6c0fafa4af8a44448ee898727f9d87b792a681786f032c3b6b4f7c3f9f401",
+    "DualDegreeCounts.lean": "8e11d86f09b271d719e64dc4df743b6b6c1b73ec6330bd50d71c87f3246eac7a",
+    "DualFaces.lean": "4c59eec79994bde8dc04986c0d47de20d3b097923e0c95e8be77f655b0b54426",
+    "DualFlanks.lean": "f9bb2c3f8767bec34e81cd014a634128b4f46a451b85b5dda1a8412df689e8a7",
+    "DualGraph.lean": "ee08e68d5be29d4c364ccd2a7260eee547f84092dadba32a924be9e5ff1cdb26",
+    "DualLineGraph.lean": "ee913ed83498de5279533fdea48d3ebca83807f527933c1775fb59e2f1870773",
+    "DualLinked.lean": "ae9cddf09ffaf0edd8d68d1eefbb17d773b8fcb9801c888025f4bbbe2cda726a",
+    "DualTree.lean": "560af0e475c23e70d0b46b78e965c84f86014e835c106e66625988098fe94a2d",
+    "Ear.lean": "bef1c49ec118f7e8e802f0a4e049ebfb59f1d49facabbb6f2dce06d6f64655ac",
+    "Edge.lean": "b577da40ec63daf763dc554548fc9589a9529f1868ba3e3c2101599d4f2ec08c",
+    "EveryContraction.lean": "29376898bc519c0d165b2d9ad129825cc3c16909d2857bc094cdf2a3ee13519b",
+    "Exchange.lean": "1a2505af308206733446a07ba12eaf0f107e1d35542d0237ee3586a91f557adf",
+    "FaceSupport.lean": "674e415dabd04e9a7813a20336e9228f0d98d46ccadd8fb51a5bd1bbefb80cc7",
+    "Fan.lean": "7e2c7c95e9fd9dec3edf28142a6a1b819e9a9ad77773d377fc6361a97e0cac85",
+    "FanEnumeration.lean": "043724d6fa899c272d70dc7adafa7d21cf142a68c1466a3c0b6c10be123eef30",
+    "FanRecurrence.lean": "f0894234f1b55c8d05343c097c6c067eafbc1ce6513b58e741b69827785e3d50",
+    "FanSize.lean": "3e8d5caf0b92c87252ebba27fa4f7485a5f929ea32f785d67c5dde9f97697c24",
+    "FifthBipartite.lean": "1482ae51c31cd8f18b2f965c6f24100ffac0569c20310c2ed496c06609b289e2",
+    "FifthConnected.lean": "74a346697078a1cee11f56b6908ef8b141778a020d29fb2a59a7757adb6f7f68",
+    "FifthDelayExact.lean": "30227f11a690e0fd284f3763284cf881a011016b84ec01eabe48387127698c21",
+    "FifthEndpoints.lean": "375bb4f3d837afdbd1d1fa53f5394faa2c766d266efbbb4a026ee911dd5eaed4",
+    "FifthExactAssembly.lean": "3d17e60401bd97a5eb6aed9b2f18dcd3b38d84ff2562b4989dbf11b29d79968e",
+    "FifthFinal.lean": "064d1a40672b0fb0d82ed179b49edd0d2f5a42fe5e3f8a085440bfb2fc4cf479",
+    "FifthFour.lean": "0ee64ba15c8fa141dd393e28da9c41fd225350c2336ec760f876f3ce15e5726b",
+    "FifthIncidence.lean": "26280227a6ceeb2351a7c47492303c7acc19b21240c60164bfb4626c32430fb2",
+    "FifthLeafBudget.lean": "2830c31d181d59ff11b28f1e5c3ff9431d0d583ca2457c385144f0e06b954cae",
+    "FifthLow.lean": "6e0d8ae589997b820286985d1b26f4349e6b8fdc42246386db65d7edb797fb18",
+    "FifthMixed.lean": "59ad9cbe8996029a280eb72d813a256c0fc6b07d6c62e4122593411968c5abd6",
+    "FifthNonleaves.lean": "1194d2e66bd29e5b7fab84794747cb16fdd30182ae0cad8acd92dc39853d9b17",
+    "FifthShellPartition.lean": "712dce3f86d4c0b66101f446acf357515810871e2de3c730c480458434687637",
+    "FifthSplit.lean": "3dfcaeb76d0b121750fbd99ab019c307222a04969ef1d2b4023cb00684ab9f1e",
+    "FifthSumRank.lean": "d29ca388cbf8baa7b6e6a9f36dc87e241eedca204e8f35118dda334117f244a1",
+    "FifthWeights.lean": "19047692d7187c5d283e0011d5ab71e0d6ebf6a4adc1408492eeac4c255125ce",
+    "FiniteDualCode.lean": "d17cd98ce92405ebf09618765f560dd7a7890a34dc41728ca49ff2662961967c",
+    "FiniteDualCoverage.lean": "7b2a21ade6690d98ab6be5f7dd3e7d7e018d8f1f5ff755746fe10a5a0615a103",
+    "FiniteDualDecor.lean": "e90531e6e3a55839532715ded061aaf304f030a3ab82c9c0e4f93786f3a2bb1e",
+    "FiniteDualOrientation.lean": "4084657e8b23716027a1c374d282a8299206bff213e31e68fa48c0bb16226f91",
+    "FiniteDualStats.lean": "1265a965293f5c6021a685b01a7bff29f41da294095213232ab396ee321afd19",
+    "FiniteDualTransport.lean": "69156d9b81a6b57d42ba1f404cec5c174b8027311c1f37321e51581b3818502c",
+    "FirstReturn.lean": "cb26b9f1ee31612a6896152fe8b39cbc5cf59688ea508767fd9020c4329bb130",
+    "FirstShell.lean": "caee5496b2d663cedf0e6daccb1e61ae56ffc8e58d7947c90bb9459fd9d135aa",
+    "FirstThreeShells.lean": "c4fffac5b3c99137592b84bab4a6dbc0466f45e17eec64e38eba8b00444fee35",
+    "Flip10Complete.lean": "24e7eae48aa32bd2e2c6df7f4af8500a74e4400547869288df1b3f3b957b58fe",
+    "Flip10Data.lean": "3c50c3695bb28eacbd52f158ca2067138dbd9fc7e4b63fd6ee55449a26de9297",
+    "Flip10Metric.lean": "4b6e511ecaec05966e468e3ec0cfaac86f4cf0cf520056f568373371261d2e4d",
+    "Flip10MetricB0.lean": "1ecadd5b50bd4ec455a955f6f5148ab003625dde719fccb10698894ddfc8d21f",
+    "Flip10MetricB1.lean": "c5668874976149ab91123c0986b8fd2c29ce73a4febe457294112567ac53375f",
+    "Flip10MetricB10.lean": "9f8c946d94e2fdc6926427dc391b16516d96036ded5c4b43da30f65fbe9e32a5",
+    "Flip10MetricB2.lean": "973623f5b28144dd6c8a0bebb43fda1592a30dc2bc9d264789809e575bf88963",
+    "Flip10MetricB3.lean": "bcbe91c701dead3bd192bdc4f99db77a01929bfa4cde48f6f769461620f0d7c9",
+    "Flip10MetricB4.lean": "06deb9e24a67c9cc0b0c7e9336456c115468c000f561a859a153f3c493ce4768",
+    "Flip10MetricB5.lean": "5fa2e4c33119e243ee797470b6ecdf5ceb1e7b57354f5fed5a91f492b7a29eff",
+    "Flip10MetricB6.lean": "8a5acc2c7a0c0679114f988e3c95074bdd6aa4a66fe47183d165b76d3e90a7d0",
+    "Flip10MetricB7.lean": "9971209cd39b1a7a8107b0cfb4a1c397660ab27bf42791ef7ab6bdd2f5f5e286",
+    "Flip10MetricB8.lean": "28b25386e703f7facf0c814c95d7749e828814795c520573cc219faca4fb1962",
+    "Flip10MetricB9.lean": "74b3816b0c249535f42321b01014d2d0c582ba89f3f41834a04344d025f4855b",
+    "Flip10Rows.lean": "d2f22e2eb57439c4040b32d434e2873f1484b80ea37905a800580423da8bab35",
+    "Flip10RowsB0.lean": "5648e498debb571aa3ba8c9f03641b5f9de4ae3137774a7cf5e3275109489cda",
+    "Flip10RowsB1.lean": "8e2b973261cf59e565cf6f875c1f091971f461e69489a66aac5c5e296eca151c",
+    "Flip10RowsB10.lean": "759ede5c03be40e08a9b7c50834d117fb74f57071a3a429d5d07b427aca608c6",
+    "Flip10RowsB11.lean": "cf203e3fd9594fe9584c7f9a99193c078c5f0abd7465d13fe6ccaf0da6622a53",
+    "Flip10RowsB12.lean": "860262653c454368b82c93c19ec42eef2b761946e710b56f6bde1c7cc41be31a",
+    "Flip10RowsB13.lean": "e5ff86f6deca3597446719cbcfeaaecf032d3922c01d056ab37f0f3794c1754d",
+    "Flip10RowsB14.lean": "9e07e004018250546726fc06f0ac9d46c19426af283d57a702bf6344e11521c4",
+    "Flip10RowsB2.lean": "1e1069066595dce69362ffdc14961453441f7b775dbbe32c498b71f450f50c15",
+    "Flip10RowsB3.lean": "8999d6a338cd2453e4b4ee5ad20c9b0da9f122f8f6314c5d40ce099471cb1254",
+    "Flip10RowsB4.lean": "91b1a18f5993a3553e8f0505cbef89745597eb44d4294d2859c00cab17105b71",
+    "Flip10RowsB5.lean": "d4770806486120911d95ec4bb554eafa581cbe3f252653701118141788607b4c",
+    "Flip10RowsB6.lean": "816952b660648f4b5fbc5d39c9833b35f079a54f9dd615481cb0a84d6c736a85",
+    "Flip10RowsB7.lean": "24b80431a7b80b0a493638be4de9ba30dab73275dd34e51995012ecf94794b18",
+    "Flip10RowsB8.lean": "2e041e3b62ff2fca6de4d4f30c2841e8dde5aba263b83ece50dd0ed960f8f7f1",
+    "Flip10RowsB9.lean": "6b5579ff8bf4e31caf4258ab61710f6e7e2afde90a9c6a0d9eff1b394247d8e3",
+    "Flip9Complete.lean": "8ffaa45193342c8e95bca6fd31bdd629539ade536658f22c19824e834d1732ef",
+    "Flip9Data.lean": "0e7693901ece0ca0428630cdfc1572003d113f0e11488a9ddcf60a91e7c2c354",
+    "Flip9Metric.lean": "3a09274e19c75b6f5b5ec80fffa1ac8c0611f1eb1693809cd29819e3289c602e",
+    "Flip9MetricB0.lean": "838ae75020dcd3b8565aae149d492a29a6ed18babc7ef64035d5fbdf840f7473",
+    "Flip9MetricB1.lean": "1faae33d18b46ee0d5d193d24cd9de2c5180e0166a823a976f2a9e831b6a6c42",
+    "Flip9MetricB2.lean": "b8c050c5ac39d419154f22ef5ef4617cf78c002c1280217fd37282b886650e26",
+    "Flip9MetricB3.lean": "99c8e884354c5439cec57f5d0d8f9295edfe04ebef94da06758e0d6ed3f4a49f",
+    "Flip9Rows.lean": "04181f568a9cf88fdac9e10418a6fe7fbc6d22d7448b9ebe928657b4a9110705",
+    "Flip9RowsB0.lean": "e9e5c7b7b9a6e56b784f2a1447440fd96057106f40c3bae6135faf3f4d1f3fa7",
+    "Flip9RowsB1.lean": "0249b96d7ef17b4785df7243a45cd03d54f5913fafdbc96bdca3c5dce48ebb56",
+    "Flip9RowsB2.lean": "01eed33cc4cafe14924452c9573d50fec17c2deb49e768165cc0bc18aa6c695a",
+    "Flip9RowsB3.lean": "f118ec538b09545c555b63495910427c1c8b8071f45288cc428cb200f7b1806c",
+    "Flip9RowsB4.lean": "6ca643da155591c5ce602ab80c57765966ffe7862593eec7d9ca1e89b7f6e0c8",
+    "ForwardWalls.lean": "a711e57ef5d18df231ba9b11a363ea2a5bac2ed0164b2df39dc4a2e4796c2bfd",
+    "FourChordSeparator.lean": "2c49ed181c878c6acc136d02319d37178b29117397db1b5ae3dbb30a8d25cc17",
+    "FourthArchiveAudit.lean": "803cabb458ccdbb66fef2f6f5c508e5e4c040aadf19b12a5eca973c08c8d55ba",
+    "FourthBranchCenters.lean": "6a8b38f81ffabc51b981e69a29e023398c877af5fe84098fa40779846e12598c",
+    "FourthDoubleFork.lean": "1e42e160b904c400fd2d215c75f7943915f43c942a1eaff456d8d6f08a5fb493",
+    "FourthDualClass.lean": "5ed97cfad98e42180a7042808781b9cc73aa6eec0488197eee83f7f8d74a8d65",
+    "FourthEquality.lean": "04697d1fc790db376d33912dcdf4bd7e409eb24f9c8a4a940dfe22fd5b6634cc",
+    "FourthFivePaths.lean": "c3b4afe7640499b7b36a7605bd53f3b65233a09f1a14c64bd8ebe6767e64c2f5",
+    "FourthForks.lean": "1e23a02c0c93eb5d21857fb3fbddd2ae4f14c254f3e8d7fa9e0ef0165af1a1e1",
+    "FourthNativeMedium.lean": "5e37995538abd10e5e15c080a2a00e2288eb0d462668ba7aafde931deac1e12f",
+    "FourthNineScalar.lean": "d73e6276e2102cf2a9c474f51fa01fab261b6e3271ace93749a9844c36a50853",
+    "FourthParamCheck.lean": "f33b833857833a5d2acfdb21ddf29d4172eab64a435dee0783661d213e1eca23",
+    "FourthPathSupport.lean": "630cdc0ace10465c1994be6ee09d19a75d80e2d335891a341af21162e0fa52cf",
+    "FourthQuarticLower.lean": "82fc921706b40475a299d62adbf1a5b0d80b6b31f7acea5d318b59440647eebb",
+    "FourthShellAll.lean": "98f850120682934b950fc671ab9236a57e69e9c7b8aa5170accac122179493c2",
+    "FourthShellApplication.lean": "cbf0f2083bda08490d8b8a4c20f9f41020c9b77f1779abeedc7dcc1b24ec1871",
+    "FourthShellCone.lean": "150f461820006ed214eda6f34280ed5f699988f51f1049badd4de49672d14882",
+    "FourthShellInteger.lean": "18cdb136440ebb091c0925d23fe06a00f626c8c990eff6698b1f08bd91df179c",
+    "FourthShellProof.md": "73bcc23880e6ef38c6e58506e0fc2962b8c6f8d696a12910d63b314d2192558f",
+    "FourthShellScalar.lean": "8f4adb2df5b333e653dccea1112925d6bf1d71d337ddbc1c2ab6b30b87959a90",
+    "FourthShellSmall.lean": "58071d1418bfdce3d59203c2416388370f92393800a6c7a90f105b02e083ab9c",
+    "FourthSmallPolygons.lean": "c6e535101ce26e962806e8a17219d99484c3f36d60cd75f9af1b353fd0debcfe",
+    "FourthSmallRows.lean": "29ccee880a328c8755d60f25214e35856c7bc78ac8b880993b3e17068e1a5fef",
+    "FourthThirteen.lean": "bf7125acb187331a1a6472d12b6cf4ba2ca0e1b29a28d306667b715f9be98812",
+    "FourthTreeCases.lean": "ebb028e6534f16c177d860138d16164091885fe6a02b4584671883d48eecdb3b",
+    "FourthTwelve.lean": "d82bcda0ce81eb3349baa884145c7dc8683f9ac7595817b8bb0fc2aa5462f243",
+    "FrameCard.lean": "fe27e88f3a2480e19c9454e16ed21fff8bfb361253b817a29add63b54c2f028a",
+    "FrameFlips.lean": "3a0261376ad3b01a74792100a15ae1b1f9a3908e7465aec9d1359f06c8f1cbd0",
+    "Geom.lean": "9ecf1414d1d7d40a8a34088bc57c62e26412bb0b2e13bb9a689edb9852ae2302",
+    "GlobalShellSums.lean": "912bdb92e89b2e37dece7916493f6ab444ae47312ff7a59e8a2257f7422ac3a8",
+    "HeptagonChart.lean": "f28b2d7d3f00ed030ebeca5e999ec4335746de960add14d3e00d4cf62aa5f9bd",
+    "HeptagonShellTable.lean": "062948b2a55ed903b472b5176e7fd80c0a96ca18f566e79d5a72335da0a1c5da",
+    "HexagonChart.lean": "0e34f7e1d139f9a395da99fa84d7664e3549ea9383bd16e7014dabdd3fed997a",
+    "HexagonShellTable.lean": "6cfa03a877f896ea372b7528401122f7544312be9326aac629b78769b39505da",
+    "IncidentBudget.lean": "c453d86bfbb538955abb5731bb0df794919c28f9a5e5a2bd1a2ea56262963a92",
+    "InteriorSeries.lean": "eeca30bf8bd996362d82ab292b558c4a9e5217192e55b4bfd5292f7605db8ae4",
+    "IsolatedAfter.lean": "2e7f8fbcf644b48af9b60616129d0913b5718154183bfa729bc836c980021f1a",
+    "JointQuartets.lean": "2e0d5d3ca75f161342f37d6717fe3023d582f0534b3b1e719245c8d56bd6ea75",
+    "JointTriples.lean": "87146fa034498502646f517c9881f6560c8972bacdb1f51ed16dfe70356b6368",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "LabeledPieces.lean": "7964bfb2256a73aa1eb7326b51198e05188a78eb3516041df34da3513d4ef3a1",
+    "LiftedTables.lean": "f837b6e3417391353e359e36e715fc0cb571578712247937c020d80ec2c73117",
+    "LocalShellCatalog.lean": "810706b6382c8c90ba1cee6327ed9ce698f42bacb1cf1e22c9886aeba541d6fc",
+    "LocalShellCorrections.lean": "bb2b22024b69a5e08bbd0714e3d2b1380ee0f7a30cc16ee40dc54b4dd8037be7",
+    "LocalShellStats.lean": "9723d78c5f780949286e8d144894c2a51e99ec0908275977d13814d942f9a0fc",
+    "MarkedPivot.lean": "69f4753c6f3f6a5d06627b32e0ff7430c7ae085aef1f2ddfbaae025b4548ab92",
+    "MatchingSum.lean": "08e76d8969cbe29681461a856dccabf3c50c68df78c56da0b5c17e3273c7e958",
+    "MinimumProfile.lean": "8d2d30cf8897f6aa0e84077b28e74dcca2dd37afbf3d51bcad35d33331e9f331",
+    "ModelStats.lean": "0ad2159755a8d2e158c1ec60cc66916b15352a5a325dfa620e0a71f96b757058",
+    "Moves.lean": "3a26ffccabae58ce8a81f615fc867e14c099e3f3e98fb28ed982c2505809eb3e",
+    "NativeShellBounds.lean": "d1e2654fd54f0f882d214a40567b4c3d68a56e2ba208201818691891c239ddd6",
+    "NativeThirdAll.lean": "9c519c2937578a7763d8caaa80e4a96550945f7cddd9e4ff08bc64a4a95cdcf3",
+    "OMAReductions/R_mo_511219_R1.lean": "323ee06c5746d0eb964727d81d802a77f7a81b07940b41d742ac6ba5e048a4ab",
+    "OMAStatements/S_mo_511219.lean": "80245511a3500a30e001831f89fefc9fc99668bdd98e1bf94810c8c738a87014",
+    "OctagonBlocks.lean": "5816410c3aeef056323ba042bcdad75ad60a83d2932b26b9035b99121fd54422",
+    "OctagonCatalog.lean": "0db7763d07d275624ca885092b14f988b5435ef6eb49235b9b95560d9baade83",
+    "OctagonClasses.lean": "ce44f7e51333a6cd194a52d2131188812b129160f82219816e3922e2f40d2e63",
+    "OctagonCountCheck.lean": "c876eb120795f82fae50f6bb08924272bab3c8a2d227f7c70c50383da2235848",
+    "OctagonData.lean": "e24c7dba15b7fe6f2359765669c4191b8e481bb0e8cf0cc01fa9a7ed694e0ed3",
+    "OctagonDifferences.lean": "fc1a268dd02f0a8d46616d0e4f46d533be4d40fad35d792cd2c9e008d4bc12f2",
+    "OctagonMetric.lean": "10bfbfdf5c210849511e49b3810f81c9f6379c2ff5e251fdd31897dbce3c14f9",
+    "OctagonMetricBlock0.lean": "35e9bc5c289db2f95693f8cc69951ad4e68eb4265ff0a07f4a0f31abedd3fab6",
+    "OctagonMetricBlock1.lean": "a052e2f84105ed1c19f8a67804e685bf6180889592ae9c709181732d14882d70",
+    "OctagonMetricBlock10.lean": "0ad0ca98c23acd3ff0a6a44c6c91511879ffc84075ec34ff4182b3f647860e01",
+    "OctagonMetricBlock2.lean": "d45d2089b2090cca7486b01d0265f274941be6a3aa17693dce5b753de13b4158",
+    "OctagonMetricBlock3.lean": "ae1d0661ccf195c8da43eac31e7d7f1d2162eb79122d50adc3c4598ed3c35864",
+    "OctagonMetricBlock4.lean": "b3dd717d36a971a18bbb7cdf16cc65d5e21750f2b5e2269e0b2fae4521149e79",
+    "OctagonMetricBlock5.lean": "02e51955a2a68cdd99a3287c14e907fae0f141c914da1647b803b0cd579aedda",
+    "OctagonMetricBlock6.lean": "7693e7fda60866384fee6742a2751ce288b96cc454dff268f66678ab71a61f65",
+    "OctagonMetricBlock7.lean": "eb75df77877f397875fd483182beb2fba6c9fd18f48985cfd87f8cb7552b1fb2",
+    "OctagonMetricBlock8.lean": "3cd613feb7d83ee817e43ff41c1e3b0371917a7db7baa8eab082c7cd89c7ed61",
+    "OctagonMetricBlock9.lean": "b5085f70e60db5532e1f6270edbe3e018435b3a9785d6bc55801324cf277295b",
+    "OctagonMetricTest.lean": "253709d28e32d99798d377ed061da72328e419cd98f532423b6cf1bab9411a45",
+    "OctagonMinimum.lean": "f7d2233229b2ab3e9bb27a3afb5de6603ec83bfdfa35f91c2f1fbde9f6ad79ae",
+    "OctagonNeighbors.lean": "baa7cd887729ab15853c566fa538a5852cfbaa6de7ca40f27bf7d70a60eae9cb",
+    "OctagonProfileCheck.lean": "8473fd54c0434c19537d34ca63420247d35aea7cb9391334c3029f41dae6ae34",
+    "OctagonProfiles.lean": "0f4265fa6d70fceccda6242d7b4df93c19cb7cadaf6a31aa8300ef6f82874972",
+    "OctagonTransfer.lean": "03f19f8136b6382a9bb5475501cc4b08b741dda44385f6238d65460551d13474",
+    "OctagonWeightCheck.lean": "3e4431277c295c7674882667cf4cd869b8b039243a869da69984212ccc4f927b",
+    "OrderedFlips.lean": "f00b49cb8e32b23958b43ea1e7a8c06c6a28a54d243e80b7f4c51a1a67f3d079",
+    "OrdinalFactor.lean": "73cf9c693ca240318b23305eb55a7387b13941cc5ec8d50f42e5dc22f0fbc371",
+    "PairFibers.lean": "9951ce5e2108adb175445635bc2b0372e78cd1b1ff2994956e72baffd794a4f8",
+    "Pivot.lean": "1dcee04b22ea292fc5069e23d7a247d679e22d59910601cc1992b456190111db",
+    "PolygonCut.lean": "7b0b4b85ecaa8b166f6d1360eadec78d34d88f71552c9f03ddb516782e4733aa",
+    "PolygonFrame.lean": "6ec2957faf0465fb89c07f23d40dc4db0c7e468d14ca94b8a2fa320c84991add",
+    "ProductSplit.lean": "3406de44a6510670e141654d13a56cd5f68d37609f9958cecf1f8de40e46b92f",
+    "ProjectedFlip.lean": "4c25bf704a017188694ce63dd260725385790f47018a8192cc8737c817f6a493",
+    "Quad.lean": "70ee886489e7e3563601b6aa420a6aa77ea57f61017b73ed31f3c89a1e1c6ad3",
+    "README.md": "04f3c590662f130e3ae744fbdb6c986e5ccf89eb442470357ddb2b8b3ba973b0",
+    "RankFourProfile.lean": "22f742e0447d30c46f1993e62b3f246c0c82326437f87948a890c48cd8b748df",
+    "RankThreeIncidence.lean": "79a95c3768bb3bd66c87b7e40986d43035af3319e0987d3e2ee4cb237aff7b23",
+    "ResidualConvolution.lean": "54dbbf0a15d1b60b15bb06dce1d2e0d0f49f2afe149763a73e634664256216da",
+    "ResidualPieces.lean": "39ede5b2c67830617313c43f922bea735d74922c6966c57df1e8acde829befed",
+    "RootTriangle.lean": "6509b704c04dc4cf4c9c4bf7564b7fe274e2cb177877cd63c29adefc33acee6d",
+    "SecondShellAll.lean": "27c92afb5e1433a9e9ddae4c1f4862600a357650c6d33d7bbac05fa6c8babefc",
+    "SecondShellScalar.lean": "343adf8391beb6cdc7445ddaef1dbf03d2aa28fd2ce1b220ff095a72d54ab374",
+    "SecondShellStrictScalar.lean": "1387baa04e26cc85be70e27d37ac578da8e1152101721ce1f994490f1657aa12",
+    "SeparatedCorrections.lean": "9960ce3ab9d0c6a62fb1365069e6e4380166b4e0d5d5380af66cc05b167097b0",
+    "SeparatedStats.lean": "0e42c391b353c5586223b0c1ea7642243793da2f887da9fe2400cbe1a19263d8",
+    "Shape.lean": "ff31e4eb311335c28616a11d9da6a25c6cdc55909870256d06f5bf4cbf31a65c",
+    "ShapeCompression.lean": "55818a2e65d13928526e75d7cbc9fc8542364f54162b0ad40a1b79b50f9e451c",
+    "ShapeLookup.lean": "cdec7e47842997a3b5a44d272f521ecef59fb4b499c41fd6a179e0d5ee3dff3a",
+    "ShapeLookupDefs.lean": "cd8ecb01de448c209609d4a598887f52c76bccfe5f1eda3f6b3d614c093d7510",
+    "ShapeRelabel.lean": "32e5609973e0f2caf3ca9c26777257dc490341f011160ebf18210cc61df211b9",
+    "ShapeReverse.lean": "40b555b4da893ff0e748da6bfc9bb248e7924c71671c8e7c2df1679dfe1baeac",
+    "ShapeTableCoverage.lean": "b20b467f43504d3a84352e545b72c047106fbf72e439bfa16127fd3680b46879",
+    "ShapeTableData.lean": "7f4b6ac9a1c8ba23f5c5ab458dbb4b99fda5f04eed63591b2aa438b350b0e090",
+    "ShapeTableJoins1.lean": "0e22c9a4ffed0156083f61c525f7cf038d084c42a8fed126b0366a975cdd7c9c",
+    "ShapeTableJoins10.lean": "1ec285f839105c0386dec560166afe9d0a518908f46b0820e42b300335bfc5f5",
+    "ShapeTableJoins2.lean": "d8f3d0e19ab1312b87daa0d72d0f9ea356de266ed83df8cf9d6bebb3c4fef515",
+    "ShapeTableJoins3.lean": "10e0a99e6a27d5684e838ef1f0d94667b46cf5a5f6e2eb4b9bde391716cf234c",
+    "ShapeTableJoins4.lean": "99288c00689a9771aff296ed164aac3e2ffaf90efa81e5760fed2e5b22f5a770",
+    "ShapeTableJoins5.lean": "553b3b3626ddfc557862cd727861f0e68643efb8b415712cd02ec1a3596830eb",
+    "ShapeTableJoins6.lean": "c216068e4601626ee31fda438727d5fc932c045d4488b9cb1a309d72aa7b2284",
+    "ShapeTableJoins7.lean": "3f028cd7b9b4fdaa127c86e34d61b4e3d585cca8c44d67079a36e11b014b3123",
+    "ShapeTableJoins8.lean": "67a27c79f78c86aa0f614a3b09840ae821fef6bb0c64116a65fc18c7d4c43e6c",
+    "ShapeTableJoins9.lean": "f4db680a6a408208636bebf82d211dd6de2fd7c2af648bbd8c850860820ed9e5",
+    "ShapeTableRank8.lean": "694736fd374aa5ef1fc9ce93e964eea079adc7b90806f3ccbdcc91a64100e259",
+    "ShapeTableSafe9B0.lean": "e91d4e29cc36291fb695b91b9035201fea46bf47c51f4c71900a4d6963dbb1f3",
+    "ShapeTableSafe9B1.lean": "bc2ebf5a0c7f3388d37f80b71fefd62e7bafaaecf794b022c0d377c383a3c8f0",
+    "ShapeTableSafe9B10.lean": "3ddc78ef9f799e8f472458bba5bff3c0cc4f4a79de0cd1b76f5372c1d79c8bf4",
+    "ShapeTableSafe9B11.lean": "545ccfe1358cc62041b47b3205aad1f70b7e0a1998d296053dad3107dba0ddf2",
+    "ShapeTableSafe9B12.lean": "60406df4f975815241af7767510cf1e7a89c7b0d07abce894629883acf1ca471",
+    "ShapeTableSafe9B2.lean": "ff43be5f7616145c51d92a034c9ab28829036c77ebac0c86b183b1d56c0763fd",
+    "ShapeTableSafe9B3.lean": "e54c09397378fc9252db328f4dcb2cbfb1e9defc0e98414073e3a87f7a999c95",
+    "ShapeTableSafe9B4.lean": "3187bfe71f665858c4d47ea424091afbbbe9fd8f11bc1dcdc101e7601aa54594",
+    "ShapeTableSafe9B5.lean": "4f1b00b4ea4f24ab21b242e2dfec24dc35f6a479fce2426cf4bb7844647116c7",
+    "ShapeTableSafe9B6.lean": "a3a6182b70e0ba4ac54918b1d9da60b26971deebbb38778623a136286f487f0b",
+    "ShapeTableSafe9B7.lean": "2a35433acc1e03501669de77ce688d41caa9e3380d175f45de22f46f292532c8",
+    "ShapeTableSafe9B8.lean": "0c2e22380edb67ebde962cd23dbec51802d3139b23ee89d0cdca56a1d9baa641",
+    "ShapeTableSafe9B9.lean": "18fb083a77902cb6d1a45e4d6690887b099ec3687de8b08d692ba42a791675f4",
+    "ShellFibers.lean": "b1ae01380833d41f417922d7510f3b63ed643eb8b5cc409fcf25c81a0ea25af7",
+    "SmallFaceTable.lean": "c5cabdd5c21ac15d73dd2279f50d927a13bda93583a43bd3f891a14a5d6edb01",
+    "SmallFlipCheck.lean": "60c4b21f7580ed4c20657bc42b5117b2037eaf033c939545b20ce344c4719b4b",
+    "SmallFlipMetric.lean": "4020d4fb3c2c1ac911566b835611bd0b7c164c25265024de52251bb6d9f9ae76",
+    "SmallPolygonShells.lean": "98a57350e4f6531f3ad794fbe387d2d94378e002a3f42ba8a8d1ddccdb5deb66",
+    "SmallShellProfiles.lean": "8f89fc2a3dfba216812d5e61fba70570d2bfae2cc02ad722ead077d5f8bdd654",
+    "SplitSupport.lean": "e8064411276e3111daa6a25be01fafe6b72043188f2e6b1fc395c4b521edd953",
+    "StrictSecondShell.lean": "305e4bc44601e92a0eba54855fd0c554460f2d731f67efab7a2147d32e8a8b84",
+    "SubcubicCounts.lean": "bd62115d0a1dfa8eee66a7a2173c62242a481625414cb89e8b5ab8479d7a467e",
+    "SubcubicPaths.lean": "34a7e83af9599dd9a7034c2830e5bd7b27f43f8985fb2865449e85559b9f37f2",
+    "SupportCompression.lean": "0e29ad17df460963d053efa098a602eb767164999d1c275bb8d597f4f0c57213",
+    "SwapFree.lean": "b669ca5fd06d694e3f30ca087b5c96ebfa63922ad3e3607860f277ce3a14f43f",
+    "ThirdIsolated.lean": "f1115b13268666939feef070c8ddfa29ac471a970b79a881b7bd2c3f891ed7be",
+    "ThirdNative.lean": "adc89a6c86e9073c700de21ee61c19ba5fbf59f535fc78b181f900eb6cce9a16",
+    "ThirdShellAll.lean": "99c492c52c6bb9a13bd0babe1723b546eb513e7bd8bcc0b75ada8e7cf49f9f0d",
+    "ThirdShellInteger.lean": "c9e82d4eebc8c08e400befd73cdf3b1db2101c7098a62041ddd53138e79f6377",
+    "ThirdShellScalar.lean": "5d5710998b3eb74ffb3baa783e0f5b4ab4852deff0ac9193039337c69c461179",
+    "ThirdShellSmall.lean": "ca515cd60b836db9d3b06b3a3d84f49b4baff91f806fce2a7e5f7d1b8d855438",
+    "ThreeOrders.lean": "1ff63415960b18b0b3aa35bd3b9d3f518b49089801af4734ac5be4b98e6496bf",
+    "ThreeOrdersBound.lean": "8865360474d252741c25de94a21ea1e0716d8a8a0c370ecc81538bae99312e9f",
+    "TreeBudgets.lean": "ffc62f9f1651ec53682bb8d7fbb77fa2d6da049bb992d6b1eebc572ebdad0f3b",
+    "TreeConcretePaths.lean": "0337f185ee74581e02a1ea325e6e5131519b839bd203a0617cda5ef2e834874b",
+    "TreeLayers.lean": "656e4b5a5f2bf6bd6fbe4129371066806b4423664bca031db416ee295039cd60",
+    "TreePathFibers.lean": "7a89fbb3d4dc8de3a8d7d89c1df5e7267ec30dbb291bb5b5117113442ee18bb7",
+    "TreeShapeCounts.lean": "b0cc7adabce86e91aa4d25a8712ab71ebf8b37aac6843186f7afb6066ac20494",
+    "TreeShapeTransport.lean": "39c14d5ff2b169c7045ac988369cff2e8ceb59df298a78be12d71181da785205",
+    "TreeStarPairs.lean": "89b55524fb0316596a91cd2d32ef51f1ef154bb6a7baffd280a48c568d657941",
+    "TreeThreeStars.lean": "d4977694b6be37dd53a7aeb3150221bcbf41980c254a25178f78dfbf9b2db51d",
+    "TreeVertexPaths.lean": "d65cb62c628c8dbba1ca257148088b1ac62b7619a8a7e06e11d533de0c414ecb",
+    "TriangleFrame.lean": "da83cb6947344183e232c17f4f03052c702bfe043a65d364ab2711f3d20ddefe",
+    "TriangleParts.lean": "e850c7b4b272d7102cf08ce5fe3d346f22b7bebe250b81faef3c97ff9a0ad054",
+    "TripleIndex.lean": "1421f98ea2ac688b0eaea3473578b606cc5cc4b1161abe0090a9f554219020ea",
+    "TripleLocal.lean": "b738f63843a55c4d1da0b32f7efe069e6dc7f5e6b1842d783312ff1ecc0e73c4",
+    "TripleSums.lean": "9535609f5f5cc794fa69a7059d8fc3883aa531e4ee5c6f264dd351e9a06ce65c",
+    "TwoDeleted.lean": "1c332f5454ae6e32861c433dea1725da03861b49f6f35cef1dfc2f7432869b14",
+    "fourth-small-polygons.log": "8160790f2bdfb1fa695c18b1a0c362951772cb9d0c6b87e79254340436c37a3c",
+    "fourth_small_polygons.cpp": "985e753bff60efb2d256190de1c077995b2490721a271fbe6ea9e38423b1f999",
+    "modules.txt": "a358aa0e0faf26c1572956f54a68f330ee41cc07aea02f562b63531307c68336",
+    "replay.py": "1b8bbd4865cb7617e10ef5d000fe767f49610c1502c608ff6577d6e1b75ccb91"
+  },
+  "final": [
+    "FourthShellAll",
+    "PolygonShell.fourth_all"
+  ],
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "AdjacentContraction": [
+      "CleanGeometry"
+    ],
+    "AllFlips": [
+      "MarkedPivot",
+      "FanSize"
+    ],
+    "BooleanDiff": [],
+    "CatalanTail": [
+      "InteriorSeries",
+      "Edge"
+    ],
+    "CleanGeometry": [
+      "AllFlips",
+      "PolygonFrame"
+    ],
+    "CleanMoves": [
+      "CleanGeometry",
+      "Conflict",
+      "DeletedDistance"
+    ],
+    "Conflict": [
+      "Quad"
+    ],
+    "ConflictGround": [
+      "ConflictPairs"
+    ],
+    "ConflictPairs": [
+      "CleanGeometry"
+    ],
+    "ConflictTripleBounds": [
+      "ConflictPairs",
+      "Conflict",
+      "TripleLocal",
+      "IsolatedAfter",
+      "ThreeOrdersBound"
+    ],
+    "ConflictWalls": [
+      "CleanGeometry"
+    ],
+    "ConnectedModel": [
+      "LabeledPieces"
+    ],
+    "ContractionComposition": [
+      "AdjacentContraction"
+    ],
+    "CutDistance": [
+      "EveryContraction",
+      "CutRetraction"
+    ],
+    "CutFix": [
+      "CutMaps",
+      "FrameCard"
+    ],
+    "CutMaps": [
+      "PolygonCut"
+    ],
+    "CutRetraction": [
+      "CutFix",
+      "DissectionGraph",
+      "ProjectedFlip"
+    ],
+    "DeletedDistance": [
+      "FanSize"
+    ],
+    "Descent": [
+      "Geom"
+    ],
+    "DissectionGraph": [
+      "FrameCard"
+    ],
+    "Distance": [],
+    "DualBudget": [
+      "DualLinked",
+      "TreeBudgets",
+      "NativeThirdAll"
+    ],
+    "DualDegreeCounts": [
+      "DualLinked",
+      "TreeThreeStars"
+    ],
+    "DualFaces": [
+      "ConflictWalls",
+      "ShellFibers",
+      "RootTriangle"
+    ],
+    "DualFlanks": [
+      "DualFaces"
+    ],
+    "DualGraph": [
+      "DualFlanks"
+    ],
+    "DualLineGraph": [
+      "DualTree",
+      "LocalShellStats",
+      "LabeledPieces"
+    ],
+    "DualLinked": [
+      "DualLineGraph",
+      "TripleSums"
+    ],
+    "DualTree": [
+      "DualGraph"
+    ],
+    "Ear": [
+      "OMAReductions.R_mo_511219_R1"
+    ],
+    "Edge": [
+      "Fan"
+    ],
+    "EveryContraction": [
+      "OrdinalFactor",
+      "ContractionComposition"
+    ],
+    "Exchange": [
+      "Geom"
+    ],
+    "FaceSupport": [
+      "DissectionGraph"
+    ],
+    "Fan": [],
+    "FanEnumeration": [
+      "TriangleParts"
+    ],
+    "FanRecurrence": [
+      "FanSize",
+      "FirstReturn"
+    ],
+    "FanSize": [
+      "Moves"
+    ],
+    "FifthBipartite": [
+      "FifthEndpoints"
+    ],
+    "FifthConnected": [
+      "FourthQuarticLower",
+      "FifthSplit",
+      "FifthFour",
+      "OctagonTransfer",
+      "FourthFivePaths",
+      "FourthDoubleFork",
+      "FourthForks"
+    ],
+    "FifthDelayExact": [
+      "FifthFour",
+      "FifthSplit",
+      "FourthQuarticLower"
+    ],
+    "FifthEndpoints": [
+      "FourthFivePaths"
+    ],
+    "FifthExactAssembly": [
+      "FifthFinal",
+      "FifthDelayExact"
+    ],
+    "FifthFinal": [
+      "FifthSumRank",
+      "FifthConnected",
+      "FifthMixed",
+      "FifthShellPartition",
+      "FourthShellApplication"
+    ],
+    "FifthFour": [
+      "FifthLow"
+    ],
+    "FifthIncidence": [
+      "FifthLow",
+      "ConflictTripleBounds"
+    ],
+    "FifthLeafBudget": [
+      "FifthNonleaves"
+    ],
+    "FifthLow": [
+      "FifthWeights"
+    ],
+    "FifthMixed": [
+      "FifthIncidence"
+    ],
+    "FifthNonleaves": [
+      "FourthNativeMedium"
+    ],
+    "FifthShellPartition": [
+      "FifthFour"
+    ],
+    "FifthSplit": [
+      "FifthLow"
+    ],
+    "FifthSumRank": [
+      "FifthFour"
+    ],
+    "FifthWeights": [
+      "BooleanDiff",
+      "NativeShellBounds"
+    ],
+    "FiniteDualCode": [],
+    "FiniteDualCoverage": [
+      "FiniteDualOrientation",
+      "DualTree",
+      "DualLinked"
+    ],
+    "FiniteDualDecor": [
+      "FiniteDualCode"
+    ],
+    "FiniteDualOrientation": [
+      "FiniteDualDecor",
+      "TreeLayers"
+    ],
+    "FiniteDualStats": [
+      "FiniteDualCode"
+    ],
+    "FiniteDualTransport": [
+      "FiniteDualCoverage",
+      "FiniteDualStats",
+      "FourthFivePaths"
+    ],
+    "FirstReturn": [
+      "CatalanTail"
+    ],
+    "FirstShell": [
+      "AllFlips"
+    ],
+    "FirstThreeShells": [
+      "ThirdShellAll",
+      "StrictSecondShell"
+    ],
+    "Flip10Complete": [
+      "Flip10Rows",
+      "Flip10Metric"
+    ],
+    "Flip10Data": [
+      "SmallFlipCheck"
+    ],
+    "Flip10Metric": [
+      "Flip10MetricB0",
+      "Flip10MetricB1",
+      "Flip10MetricB2",
+      "Flip10MetricB3",
+      "Flip10MetricB4",
+      "Flip10MetricB5",
+      "Flip10MetricB6",
+      "Flip10MetricB7",
+      "Flip10MetricB8",
+      "Flip10MetricB9",
+      "Flip10MetricB10",
+      "Flip10Data"
+    ],
+    "Flip10MetricB0": [
+      "Flip10Data"
+    ],
+    "Flip10MetricB1": [
+      "Flip10Data"
+    ],
+    "Flip10MetricB10": [
+      "Flip10Data"
+    ],
+    "Flip10MetricB2": [
+      "Flip10Data"
+    ],
+    "Flip10MetricB3": [
+      "Flip10Data"
+    ],
+    "Flip10MetricB4": [
+      "Flip10Data"
+    ],
+    "Flip10MetricB5": [
+      "Flip10Data"
+    ],
+    "Flip10MetricB6": [
+      "Flip10Data"
+    ],
+    "Flip10MetricB7": [
+      "Flip10Data"
+    ],
+    "Flip10MetricB8": [
+      "Flip10Data"
+    ],
+    "Flip10MetricB9": [
+      "Flip10Data"
+    ],
+    "Flip10Rows": [
+      "Flip10RowsB0",
+      "Flip10RowsB1",
+      "Flip10RowsB2",
+      "Flip10RowsB3",
+      "Flip10RowsB4",
+      "Flip10RowsB5",
+      "Flip10RowsB6",
+      "Flip10RowsB7",
+      "Flip10RowsB8",
+      "Flip10RowsB9",
+      "Flip10RowsB10",
+      "Flip10RowsB11",
+      "Flip10RowsB12",
+      "Flip10RowsB13",
+      "Flip10RowsB14",
+      "Flip10Data"
+    ],
+    "Flip10RowsB0": [
+      "Flip10Data"
+    ],
+    "Flip10RowsB1": [
+      "Flip10Data"
+    ],
+    "Flip10RowsB10": [
+      "Flip10Data"
+    ],
+    "Flip10RowsB11": [
+      "Flip10Data"
+    ],
+    "Flip10RowsB12": [
+      "Flip10Data"
+    ],
+    "Flip10RowsB13": [
+      "Flip10Data"
+    ],
+    "Flip10RowsB14": [
+      "Flip10Data"
+    ],
+    "Flip10RowsB2": [
+      "Flip10Data"
+    ],
+    "Flip10RowsB3": [
+      "Flip10Data"
+    ],
+    "Flip10RowsB4": [
+      "Flip10Data"
+    ],
+    "Flip10RowsB5": [
+      "Flip10Data"
+    ],
+    "Flip10RowsB6": [
+      "Flip10Data"
+    ],
+    "Flip10RowsB7": [
+      "Flip10Data"
+    ],
+    "Flip10RowsB8": [
+      "Flip10Data"
+    ],
+    "Flip10RowsB9": [
+      "Flip10Data"
+    ],
+    "Flip9Complete": [
+      "Flip9Rows",
+      "Flip9Metric"
+    ],
+    "Flip9Data": [
+      "SmallFlipCheck"
+    ],
+    "Flip9Metric": [
+      "Flip9MetricB0",
+      "Flip9MetricB1",
+      "Flip9MetricB2",
+      "Flip9MetricB3",
+      "Flip9Data"
+    ],
+    "Flip9MetricB0": [
+      "Flip9Data"
+    ],
+    "Flip9MetricB1": [
+      "Flip9Data"
+    ],
+    "Flip9MetricB2": [
+      "Flip9Data"
+    ],
+    "Flip9MetricB3": [
+      "Flip9Data"
+    ],
+    "Flip9Rows": [
+      "Flip9RowsB0",
+      "Flip9RowsB1",
+      "Flip9RowsB2",
+      "Flip9RowsB3",
+      "Flip9RowsB4",
+      "Flip9Data"
+    ],
+    "Flip9RowsB0": [
+      "Flip9Data"
+    ],
+    "Flip9RowsB1": [
+      "Flip9Data"
+    ],
+    "Flip9RowsB2": [
+      "Flip9Data"
+    ],
+    "Flip9RowsB3": [
+      "Flip9Data"
+    ],
+    "Flip9RowsB4": [
+      "Flip9Data"
+    ],
+    "ForwardWalls": [
+      "ConflictWalls"
+    ],
+    "FourChordSeparator": [
+      "AllFlips"
+    ],
+    "FourthArchiveAudit": [
+      "FifthExactAssembly",
+      "FourthNativeMedium",
+      "FourthSmallPolygons",
+      "Flip9Complete",
+      "OctagonProfiles",
+      "Flip10Complete",
+      "FourthEquality",
+      "FourthShellAll"
+    ],
+    "FourthBranchCenters": [
+      "FourthDualClass",
+      "ModelStats"
+    ],
+    "FourthDoubleFork": [
+      "FourthBranchCenters"
+    ],
+    "FourthDualClass": [
+      "DualDegreeCounts",
+      "FifthWeights"
+    ],
+    "FourthEquality": [
+      "FourthSmallPolygons",
+      "SecondShellAll"
+    ],
+    "FourthFivePaths": [
+      "FourthPathSupport",
+      "TreeShapeCounts"
+    ],
+    "FourthForks": [
+      "FourthBranchCenters"
+    ],
+    "FourthNativeMedium": [
+      "FifthEndpoints",
+      "FifthFinal",
+      "FourthParamCheck"
+    ],
+    "FourthNineScalar": [
+      "FourthParamCheck"
+    ],
+    "FourthParamCheck": [
+      "FourthShellSmall",
+      "FiniteDualStats"
+    ],
+    "FourthPathSupport": [
+      "FourthBranchCenters",
+      "TreePathFibers"
+    ],
+    "FourthQuarticLower": [
+      "FourthDualClass",
+      "JointQuartets"
+    ],
+    "FourthShellAll": [
+      "FourthTwelve",
+      "FourthTreeCases",
+      "Flip9Complete",
+      "Flip10Complete",
+      "FourthEquality",
+      "FirstThreeShells"
+    ],
+    "FourthShellApplication": [
+      "FourthShellInteger",
+      "FourthQuarticLower",
+      "FourthForks",
+      "ThirdShellAll"
+    ],
+    "FourthShellCone": [
+      "ThirdShellScalar"
+    ],
+    "FourthShellInteger": [
+      "FourthShellScalar",
+      "FourthShellSmall"
+    ],
+    "FourthShellScalar": [
+      "FourthShellCone"
+    ],
+    "FourthShellSmall": [
+      "ThirdShellSmall"
+    ],
+    "FourthSmallPolygons": [
+      "FourthSmallRows",
+      "OctagonTransfer"
+    ],
+    "FourthSmallRows": [
+      "SmallPolygonShells",
+      "OctagonData"
+    ],
+    "FourthThirteen": [
+      "FifthNonleaves"
+    ],
+    "FourthTreeCases": [
+      "ShapeTableRank8",
+      "FourthNativeMedium",
+      "FiniteDualTransport"
+    ],
+    "FourthTwelve": [
+      "FourthThirteen",
+      "FifthLeafBudget",
+      "FifthBipartite",
+      "FifthExactAssembly",
+      "FourthNineScalar"
+    ],
+    "FrameCard": [
+      "PolygonFrame",
+      "Geom"
+    ],
+    "FrameFlips": [
+      "OrderedFlips",
+      "DissectionGraph"
+    ],
+    "Geom": [
+      "OMAReductions.R_mo_511219_R1",
+      "Distance"
+    ],
+    "GlobalShellSums": [
+      "ShellFibers",
+      "RankFourProfile",
+      "LocalShellCorrections",
+      "RankThreeIncidence"
+    ],
+    "HeptagonChart": [
+      "LocalShellStats"
+    ],
+    "HeptagonShellTable": [
+      "HeptagonChart"
+    ],
+    "HexagonChart": [
+      "LocalShellStats"
+    ],
+    "HexagonShellTable": [
+      "HexagonChart"
+    ],
+    "IncidentBudget": [
+      "ForwardWalls",
+      "ConflictPairs"
+    ],
+    "InteriorSeries": [
+      "Fan"
+    ],
+    "IsolatedAfter": [
+      "ConflictWalls",
+      "OrderedFlips"
+    ],
+    "JointQuartets": [
+      "SeparatedCorrections",
+      "LocalShellCorrections"
+    ],
+    "JointTriples": [
+      "MinimumProfile",
+      "ProductSplit",
+      "LiftedTables",
+      "TripleIndex"
+    ],
+    "LabeledPieces": [
+      "ResidualPieces",
+      "FrameFlips"
+    ],
+    "LiftedTables": [
+      "ModelStats",
+      "HexagonShellTable",
+      "HeptagonShellTable",
+      "SmallShellProfiles"
+    ],
+    "LocalShellCatalog": [
+      "FanEnumeration",
+      "ShellFibers",
+      "RankThreeIncidence"
+    ],
+    "LocalShellCorrections": [
+      "HexagonShellTable",
+      "HeptagonShellTable"
+    ],
+    "LocalShellStats": [
+      "LocalShellCatalog",
+      "ResidualConvolution"
+    ],
+    "MarkedPivot": [
+      "Moves"
+    ],
+    "MatchingSum": [
+      "GlobalShellSums"
+    ],
+    "MinimumProfile": [
+      "GlobalShellSums"
+    ],
+    "ModelStats": [
+      "ConnectedModel",
+      "LocalShellStats"
+    ],
+    "Moves": [
+      "SwapFree",
+      "Pivot",
+      "Descent",
+      "Ear"
+    ],
+    "NativeShellBounds": [
+      "TripleSums",
+      "JointQuartets"
+    ],
+    "NativeThirdAll": [
+      "ThirdNative",
+      "ThirdShellSmall"
+    ],
+    "OMAReductions.R_mo_511219_R1": [
+      "OMAStatements.S_mo_511219"
+    ],
+    "OMAStatements.S_mo_511219": [],
+    "OctagonBlocks": [
+      "OctagonData"
+    ],
+    "OctagonCatalog": [
+      "LocalShellCatalog"
+    ],
+    "OctagonClasses": [
+      "OctagonMinimum"
+    ],
+    "OctagonCountCheck": [
+      "OctagonMinimum"
+    ],
+    "OctagonData": [
+      "OctagonCatalog"
+    ],
+    "OctagonDifferences": [
+      "OctagonBlocks"
+    ],
+    "OctagonMetric": [
+      "OctagonMetricBlock0",
+      "OctagonMetricBlock1",
+      "OctagonMetricBlock2",
+      "OctagonMetricBlock3",
+      "OctagonMetricBlock4",
+      "OctagonMetricBlock5",
+      "OctagonMetricBlock6",
+      "OctagonMetricBlock7",
+      "OctagonMetricBlock8",
+      "OctagonMetricBlock9",
+      "OctagonMetricBlock10"
+    ],
+    "OctagonMetricBlock0": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock1": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock10": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock2": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock3": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock4": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock5": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock6": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock7": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock8": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock9": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricTest": [
+      "OctagonBlocks"
+    ],
+    "OctagonMinimum": [
+      "OctagonBlocks",
+      "BooleanDiff"
+    ],
+    "OctagonNeighbors": [
+      "OctagonBlocks"
+    ],
+    "OctagonProfileCheck": [
+      "OctagonClasses"
+    ],
+    "OctagonProfiles": [
+      "OctagonProfileCheck",
+      "OctagonTransfer"
+    ],
+    "OctagonTransfer": [
+      "OctagonDifferences",
+      "OctagonNeighbors",
+      "OctagonMetric",
+      "OctagonCountCheck",
+      "OctagonWeightCheck",
+      "FifthLow"
+    ],
+    "OctagonWeightCheck": [
+      "OctagonMinimum"
+    ],
+    "OrderedFlips": [
+      "CleanMoves"
+    ],
+    "OrdinalFactor": [],
+    "PairFibers": [
+      "OrderedFlips",
+      "TwoDeleted",
+      "ConflictPairs"
+    ],
+    "Pivot": [
+      "Shape"
+    ],
+    "PolygonCut": [
+      "PolygonFrame"
+    ],
+    "PolygonFrame": [
+      "OMAReductions.R_mo_511219_R1"
+    ],
+    "ProductSplit": [
+      "ModelStats"
+    ],
+    "ProjectedFlip": [
+      "CleanGeometry"
+    ],
+    "Quad": [
+      "Shape"
+    ],
+    "RankFourProfile": [
+      "ResidualPieces",
+      "HexagonShellTable",
+      "HeptagonShellTable",
+      "SmallShellProfiles"
+    ],
+    "RankThreeIncidence": [
+      "SecondShellScalar"
+    ],
+    "ResidualConvolution": [
+      "CutDistance",
+      "FaceSupport"
+    ],
+    "ResidualPieces": [
+      "ResidualConvolution",
+      "SplitSupport"
+    ],
+    "RootTriangle": [
+      "Geom"
+    ],
+    "SecondShellAll": [
+      "TripleIndex",
+      "ConflictTripleBounds",
+      "FirstShell",
+      "IncidentBudget"
+    ],
+    "SecondShellScalar": [],
+    "SecondShellStrictScalar": [],
+    "SeparatedCorrections": [
+      "SeparatedStats"
+    ],
+    "SeparatedStats": [
+      "JointTriples",
+      "MatchingSum",
+      "ConflictGround"
+    ],
+    "Shape": [
+      "Exchange"
+    ],
+    "ShapeCompression": [
+      "SupportCompression",
+      "ShapeLookup"
+    ],
+    "ShapeLookup": [
+      "ShapeReverse"
+    ],
+    "ShapeLookupDefs": [],
+    "ShapeRelabel": [
+      "ShapeLookupDefs"
+    ],
+    "ShapeReverse": [
+      "ShapeRelabel"
+    ],
+    "ShapeTableCoverage": [
+      "ShapeTableJoins1",
+      "ShapeTableJoins2",
+      "ShapeTableJoins3",
+      "ShapeTableJoins4",
+      "ShapeTableJoins5",
+      "ShapeTableJoins6",
+      "ShapeTableJoins7",
+      "ShapeTableJoins8",
+      "ShapeTableJoins9",
+      "ShapeTableJoins10"
+    ],
+    "ShapeTableData": [
+      "FourthParamCheck"
+    ],
+    "ShapeTableJoins1": [
+      "ShapeTableData"
+    ],
+    "ShapeTableJoins10": [
+      "ShapeTableData"
+    ],
+    "ShapeTableJoins2": [
+      "ShapeTableData"
+    ],
+    "ShapeTableJoins3": [
+      "ShapeTableData"
+    ],
+    "ShapeTableJoins4": [
+      "ShapeTableData"
+    ],
+    "ShapeTableJoins5": [
+      "ShapeTableData"
+    ],
+    "ShapeTableJoins6": [
+      "ShapeTableData"
+    ],
+    "ShapeTableJoins7": [
+      "ShapeTableData"
+    ],
+    "ShapeTableJoins8": [
+      "ShapeTableData"
+    ],
+    "ShapeTableJoins9": [
+      "ShapeTableData"
+    ],
+    "ShapeTableRank8": [
+      "ShapeTableCoverage",
+      "ShapeTableSafe9B0",
+      "ShapeTableSafe9B1",
+      "ShapeTableSafe9B2",
+      "ShapeTableSafe9B3",
+      "ShapeTableSafe9B4",
+      "ShapeTableSafe9B5",
+      "ShapeTableSafe9B6",
+      "ShapeTableSafe9B7",
+      "ShapeTableSafe9B8",
+      "ShapeTableSafe9B9",
+      "ShapeTableSafe9B10",
+      "ShapeTableSafe9B11",
+      "ShapeTableSafe9B12"
+    ],
+    "ShapeTableSafe9B0": [
+      "ShapeTableData",
+      "SmallFlipCheck"
+    ],
+    "ShapeTableSafe9B1": [
+      "ShapeTableData",
+      "SmallFlipCheck"
+    ],
+    "ShapeTableSafe9B10": [
+      "ShapeTableData",
+      "SmallFlipCheck"
+    ],
+    "ShapeTableSafe9B11": [
+      "ShapeTableData",
+      "SmallFlipCheck"
+    ],
+    "ShapeTableSafe9B12": [
+      "ShapeTableData",
+      "SmallFlipCheck"
+    ],
+    "ShapeTableSafe9B2": [
+      "ShapeTableData",
+      "SmallFlipCheck"
+    ],
+    "ShapeTableSafe9B3": [
+      "ShapeTableData",
+      "SmallFlipCheck"
+    ],
+    "ShapeTableSafe9B4": [
+      "ShapeTableData",
+      "SmallFlipCheck"
+    ],
+    "ShapeTableSafe9B5": [
+      "ShapeTableData",
+      "SmallFlipCheck"
+    ],
+    "ShapeTableSafe9B6": [
+      "ShapeTableData",
+      "SmallFlipCheck"
+    ],
+    "ShapeTableSafe9B7": [
+      "ShapeTableData",
+      "SmallFlipCheck"
+    ],
+    "ShapeTableSafe9B8": [
+      "ShapeTableData",
+      "SmallFlipCheck"
+    ],
+    "ShapeTableSafe9B9": [
+      "ShapeTableData",
+      "SmallFlipCheck"
+    ],
+    "ShellFibers": [
+      "PairFibers"
+    ],
+    "SmallFaceTable": [
+      "FanEnumeration"
+    ],
+    "SmallFlipCheck": [
+      "SmallFlipMetric"
+    ],
+    "SmallFlipMetric": [
+      "LocalShellCatalog",
+      "AllFlips"
+    ],
+    "SmallPolygonShells": [
+      "HexagonShellTable",
+      "HeptagonShellTable"
+    ],
+    "SmallShellProfiles": [
+      "SmallFaceTable",
+      "ResidualConvolution",
+      "TwoDeleted"
+    ],
+    "SplitSupport": [
+      "FaceSupport"
+    ],
+    "StrictSecondShell": [
+      "SecondShellAll",
+      "SecondShellStrictScalar"
+    ],
+    "SubcubicCounts": [],
+    "SubcubicPaths": [
+      "SubcubicCounts"
+    ],
+    "SupportCompression": [
+      "ShapeRelabel"
+    ],
+    "SwapFree": [
+      "Quad"
+    ],
+    "ThirdIsolated": [],
+    "ThirdNative": [
+      "NativeShellBounds",
+      "ThirdShellInteger"
+    ],
+    "ThirdShellAll": [
+      "DualBudget",
+      "DualDegreeCounts",
+      "TreeShapeCounts"
+    ],
+    "ThirdShellInteger": [
+      "ThirdShellScalar"
+    ],
+    "ThirdShellScalar": [],
+    "ThirdShellSmall": [
+      "ThirdShellInteger"
+    ],
+    "ThreeOrders": [
+      "OrderedFlips",
+      "TwoDeleted"
+    ],
+    "ThreeOrdersBound": [
+      "OrderedFlips",
+      "ThirdIsolated"
+    ],
+    "TreeBudgets": [
+      "TreeLayers"
+    ],
+    "TreeConcretePaths": [
+      "TreeVertexPaths",
+      "ShapeLookupDefs"
+    ],
+    "TreeLayers": [
+      "SubcubicPaths"
+    ],
+    "TreePathFibers": [
+      "TreeBudgets"
+    ],
+    "TreeShapeCounts": [
+      "ShapeCompression",
+      "TreeConcretePaths",
+      "TreeShapeTransport"
+    ],
+    "TreeShapeTransport": [
+      "ShapeRelabel",
+      "TreeVertexPaths",
+      "DualLinked"
+    ],
+    "TreeStarPairs": [
+      "DualLineGraph",
+      "SubcubicCounts"
+    ],
+    "TreeThreeStars": [
+      "TreeStarPairs"
+    ],
+    "TreeVertexPaths": [
+      "TreePathFibers"
+    ],
+    "TriangleFrame": [
+      "PolygonFrame",
+      "RootTriangle"
+    ],
+    "TriangleParts": [
+      "TriangleFrame",
+      "FrameCard",
+      "FanRecurrence"
+    ],
+    "TripleIndex": [
+      "ShellFibers",
+      "RankThreeIncidence",
+      "ThreeOrders"
+    ],
+    "TripleLocal": [
+      "RankThreeIncidence"
+    ],
+    "TripleSums": [
+      "JointTriples",
+      "MatchingSum",
+      "ConflictGround"
+    ],
+    "TwoDeleted": [
+      "FourChordSeparator",
+      "DeletedDistance"
+    ]
+  },
+  "parent": "d67742eb544797fd3c7474dd84e2fdfd8ff37c79",
+  "pins": {
+    "lake-manifest.json": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "schema": 1
+}
