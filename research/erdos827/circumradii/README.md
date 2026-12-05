@@ -2,6 +2,8 @@
 
 **The checked bounds are $13 \le n_5 \le 58$.** Every 58-point set in the Euclidean plane with no three collinear and no four concyclic contains at least 5,746 five-point subsets whose ten triangle circumradii are pairwise distinct. The corresponding counts are at least 121,765 among 59 points and 180,894 among 60. A twelve-point configuration on a rectangular hyperbola gives the lower bound. [58-point proof](fiftyeight/FiftyEightCount.md) · [Lean theorem and replay](fiftyeight/README.md) · [Twelve-point construction](TwelveProof.md)
 
+The twelve-point lower example can also have a unique closest pair, with five sites on each side of its line. Even the five same-side witnesses can satisfy both local circumradius constraints of the closest-pair reduction. [Anchored example and Lean replay](closest-anchor/README.md)
+
 ## Five points in convex position
 
 Among any 37 points in strictly convex position with no four concyclic, at least 49 five-point subsets have ten distinct triangle circumradii. For 38, 39 and 40 points the lower bounds are 6,610, 23,215 and 43,153. The proof counts both collision types and combines finite angular certificates with a short-chord estimate. [Proof](convex37/Proof.md) · [Independent checks and sources](convex37/README.md)
