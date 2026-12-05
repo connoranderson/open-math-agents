@@ -1,0 +1,2 @@
+Radius 1/56, one-site logarithmic bound 1/31, scale 64.
+Strict log-concavity follows throughout 1024k ≤ n−3.
