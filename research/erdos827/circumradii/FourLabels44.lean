@@ -1,0 +1,102 @@
+import FourChoiceCore
+
+/-! Relabelings of the seven vertices. -/
+namespace SevenDirections.Certified
+
+variable {G : Type*} [AddCommGroup G]
+
+def p4805 : I → I := ![6,4,0,1,5,3,2]
+theorem i4805 : Function.Injective p4805 := by decide
+abbrev r4805 (m : Model G) := m.relabel p4805 i4805
+def p4807 : I → I := ![6,4,0,2,1,5,3]
+theorem i4807 : Function.Injective p4807 := by decide
+abbrev r4807 (m : Model G) := m.relabel p4807 i4807
+def p4809 : I → I := ![6,4,0,2,3,5,1]
+theorem i4809 : Function.Injective p4809 := by decide
+abbrev r4809 (m : Model G) := m.relabel p4809 i4809
+def p4812 : I → I := ![6,4,0,3,1,2,5]
+theorem i4812 : Function.Injective p4812 := by decide
+abbrev r4812 (m : Model G) := m.relabel p4812 i4812
+def p4813 : I → I := ![6,4,0,3,1,5,2]
+theorem i4813 : Function.Injective p4813 := by decide
+abbrev r4813 (m : Model G) := m.relabel p4813 i4813
+def p4815 : I → I := ![6,4,0,3,2,5,1]
+theorem i4815 : Function.Injective p4815 := by decide
+abbrev r4815 (m : Model G) := m.relabel p4815 i4815
+def p4817 : I → I := ![6,4,0,3,5,2,1]
+theorem i4817 : Function.Injective p4817 := by decide
+abbrev r4817 (m : Model G) := m.relabel p4817 i4817
+def p4821 : I → I := ![6,4,0,5,2,3,1]
+theorem i4821 : Function.Injective p4821 := by decide
+abbrev r4821 (m : Model G) := m.relabel p4821 i4821
+def p4822 : I → I := ![6,4,0,5,3,1,2]
+theorem i4822 : Function.Injective p4822 := by decide
+abbrev r4822 (m : Model G) := m.relabel p4822 i4822
+def p4825 : I → I := ![6,4,1,0,2,5,3]
+theorem i4825 : Function.Injective p4825 := by decide
+abbrev r4825 (m : Model G) := m.relabel p4825 i4825
+def p4827 : I → I := ![6,4,1,0,3,5,2]
+theorem i4827 : Function.Injective p4827 := by decide
+abbrev r4827 (m : Model G) := m.relabel p4827 i4827
+def p4831 : I → I := ![6,4,1,2,0,5,3]
+theorem i4831 : Function.Injective p4831 := by decide
+abbrev r4831 (m : Model G) := m.relabel p4831 i4831
+def p4851 : I → I := ![6,4,2,0,3,5,1]
+theorem i4851 : Function.Injective p4851 := by decide
+abbrev r4851 (m : Model G) := m.relabel p4851 i4851
+def p4853 : I → I := ![6,4,2,0,5,3,1]
+theorem i4853 : Function.Injective p4853 := by decide
+abbrev r4853 (m : Model G) := m.relabel p4853 i4853
+def p4855 : I → I := ![6,4,2,1,0,5,3]
+theorem i4855 : Function.Injective p4855 := by decide
+abbrev r4855 (m : Model G) := m.relabel p4855 i4855
+def p4860 : I → I := ![6,4,2,3,0,1,5]
+theorem i4860 : Function.Injective p4860 := by decide
+abbrev r4860 (m : Model G) := m.relabel p4860 i4860
+def p4862 : I → I := ![6,4,2,3,1,0,5]
+theorem i4862 : Function.Injective p4862 := by decide
+abbrev r4862 (m : Model G) := m.relabel p4862 i4862
+def p4873 : I → I := ![6,4,3,0,1,5,2]
+theorem i4873 : Function.Injective p4873 := by decide
+abbrev r4873 (m : Model G) := m.relabel p4873 i4873
+def p4881 : I → I := ![6,4,3,1,2,5,0]
+theorem i4881 : Function.Injective p4881 := by decide
+abbrev r4881 (m : Model G) := m.relabel p4881 i4881
+def p4885 : I → I := ![6,4,3,2,0,5,1]
+theorem i4885 : Function.Injective p4885 := by decide
+abbrev r4885 (m : Model G) := m.relabel p4885 i4885
+def p4887 : I → I := ![6,4,3,2,1,5,0]
+theorem i4887 : Function.Injective p4887 := by decide
+abbrev r4887 (m : Model G) := m.relabel p4887 i4887
+def p4913 : I → I := ![6,4,5,2,3,1,0]
+theorem i4913 : Function.Injective p4913 := by decide
+abbrev r4913 (m : Model G) := m.relabel p4913 i4913
+def p4920 : I → I := ![6,5,0,1,2,3,4]
+theorem i4920 : Function.Injective p4920 := by decide
+abbrev r4920 (m : Model G) := m.relabel p4920 i4920
+def p4937 : I → I := ![6,5,0,3,4,2,1]
+theorem i4937 : Function.Injective p4937 := by decide
+abbrev r4937 (m : Model G) := m.relabel p4937 i4937
+def p4949 : I → I := ![6,5,1,0,4,3,2]
+theorem i4949 : Function.Injective p4949 := by decide
+abbrev r4949 (m : Model G) := m.relabel p4949 i4949
+def p4957 : I → I := ![6,5,1,3,0,4,2]
+theorem i4957 : Function.Injective p4957 := by decide
+abbrev r4957 (m : Model G) := m.relabel p4957 i4957
+def p4963 : I → I := ![6,5,1,4,0,3,2]
+theorem i4963 : Function.Injective p4963 := by decide
+abbrev r4963 (m : Model G) := m.relabel p4963 i4963
+def p4968 : I → I := ![6,5,2,0,1,3,4]
+theorem i4968 : Function.Injective p4968 := by decide
+abbrev r4968 (m : Model G) := m.relabel p4968 i4968
+def p4981 : I → I := ![6,5,2,3,0,4,1]
+theorem i4981 : Function.Injective p4981 := by decide
+abbrev r4981 (m : Model G) := m.relabel p4981 i4981
+def p5004 : I → I := ![6,5,3,2,0,1,4]
+theorem i5004 : Function.Injective p5004 := by decide
+abbrev r5004 (m : Model G) := m.relabel p5004 i5004
+def p5039 : I → I := ![6,5,4,3,2,1,0]
+theorem i5039 : Function.Injective p5039 := by decide
+abbrev r5039 (m : Model G) := m.relabel p5039 i5039
+
+end SevenDirections.Certified

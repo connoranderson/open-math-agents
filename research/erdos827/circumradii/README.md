@@ -2,6 +2,12 @@
 
 **The checked bounds are $13 \le n_5 \le 59$.** Every 59-point set in the Euclidean plane with no three collinear and no four concyclic contains five points whose ten triangles have pairwise distinct circumradii. The lower bound comes from twelve points on a rectangular hyperbola. [Twelve-point construction](TwelveProof.md) · [59-point theorem](FiftyNineFull.lean) · [Counting argument](FiftyNineProof.md)
 
+## Four-point threshold with infinite circumradius
+
+Under the convention allowing three collinear points and assigning their triangle an infinite radius, the exact threshold for four points is seven. Six can fail, and every seven contain a quartet with four different circumradii. This also recovers the known seven-point threshold under the original general-position assumptions. [Proof and prior results](FourDirections.md) · [Threshold theorems](FourComplete.lean) · [Independent finite verifier](verify_four.py)
+
+Independent finite certificates give at least three rainbow quartets among seven planar points. For rectangular hyperbolas the minimum can be calculated exactly for every set size. [Quartet counts and proof](QuartetCounts.md)
+
 ## Sharp threshold on a rectangular hyperbola
 
 On a rectangular hyperbola, **17 points suffice and 16 can fail**. For each τ in {2+√5, 3, 1, √5−2}, take both x=τ+√(1+τ²) and its reciprocal, then take (t,1/t) for t=±√x. Each of the 4,368 five-subsets of these 16 points repeats a triangle circumradius. Nine distinct squared parameters always contain a good five, and the eight squared parameters in this example attain the lower bound. Lean proves both least-threshold statements. [Thresholds](SharpThreshold.lean) · [Example](Counterexample.md) · [Nine-parameter proof](NineProof.md) · [Independent exact check](verify_sixteen.py)

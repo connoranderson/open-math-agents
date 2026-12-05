@@ -1,3 +1,6 @@
+import QuartetRigidity
+import QuartetSimilarities
+import FourComplete
 import SevenMixedQ15
 import SevenMixedQ25
 import SevenMixedQ27
@@ -108,3 +111,13 @@ import HyperbolaPencil
 #print axioms SharpHyperbola.Mixed.quadratic34
 #print axioms SharpHyperbola.Mixed.at59
 #print axioms SharpHyperbola.Mixed.at60
+#print axioms SevenDirections.Certified.excluded
+#print axioms SevenDirections.n_four_exact
+#print axioms SevenDirections.weak_n_four_exact
+
+#print axioms HyperbolaQuartets.minimum_normalized
+#print axioms HyperbolaQuartets.minimum_quadratic
+
+#print axioms HyperbolaQuartets.optimizer_iff
+#print axioms HyperbolaQuartets.second_minimum
+#print axioms HyperbolaQuartets.seven_second
