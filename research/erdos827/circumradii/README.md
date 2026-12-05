@@ -6,7 +6,11 @@
 
 On a rectangular hyperbola, **17 points suffice and 16 can fail**. For each τ in {2+√5, 3, 1, √5−2}, take both x=τ+√(1+τ²) and its reciprocal, then take (t,1/t) for t=±√x. Each of the 4,368 five-subsets of these 16 points repeats a triangle circumradius. Nine distinct squared parameters always contain a good five, and the eight squared parameters in this example attain the lower bound. Lean proves both least-threshold statements. [Thresholds](SharpThreshold.lean) · [Example](Counterexample.md) · [Nine-parameter proof](NineProof.md) · [Independent exact check](verify_sixteen.py)
 
-In general position, **eight distinct squared parameters suffice**. A putative obstruction among eight forces three reciprocal pairs in specified index positions. Their unit quartet products impose incompatible signs on the signed parameters. This gives the geometric result even when some quartets of squares have product one. Every 15-point set on the hyperbola has at least eight distinct squares. [Sign argument](SignedEight.md) · [Lean theorem](GPEightTransfer.lean)
+In general position, **13 points suffice and 12 can fail**. Among 13 signed parameters, seven lie on one branch. Their squared parameters are distinct, and general position excludes a four-term product of one. Seven squares with this property always contain five with ten different triangle radii. Six can fail. The earlier eight-square theorem also covers unit quartet products under the signed general-position conditions. [Proof and certificate](SevenProof.md) · [Sharp thresholds](SharpGeneralPosition.lean) · [Twelve-point construction](TwelveProof.md) · [Eight-square sign argument](SignedEight.md)
+
+Every 13 general-position points on the hyperbola already contain at least 16 qualifying five-sets. [Signed count](SevenMixed13.lean)
+
+A single branch with at least 25 general-position points contains at least 3,102 qualifying five-sets. On the full hyperbola, 25 points give at least 1,904 when no quartet of distinct squared magnitudes has product one. [Counting consequences](SevenConsequences.lean)
 
 ## Multiplicity in the plane
 

@@ -1,3 +1,5 @@
+import SevenConsequences
+import SevenMixed13
 import TwelveObstruction
 import Erdos827Bound.EvenConic
 import Erdos827Bound.HeavyDeficiency
@@ -81,3 +83,13 @@ import HyperbolaPencil
 #print axioms ErdosThirtySeven.heavy_saturation_tradeoff
 #print axioms ErdosThirtySeven.extremal_fifty_seven
 #print axioms FanStability.at_59_aggregate
+#print axioms RectangularCircumradii.Signed.SevenMix.magnitude_seven
+#print axioms RectangularCircumradii.Signed.SevenMix.hyperbola_thirteen
+#print axioms SharpHyperbola.least_general_position_threshold
+#print axioms SharpHyperbola.least_nonunit_magnitude_threshold
+#print axioms SharpHyperbola.OneSide.nonunit_twenty_five
+#print axioms SharpHyperbola.OneSide.one_branch_twenty_five
+#print axioms ErdosThirtySeven.repeated_quartets_37
+#print axioms ErdosThirtySeven.long_light_links_37
+#print axioms ErdosThirtySeven.regular_light_links_37
+#print axioms SharpHyperbola.Mixed.thirteen
