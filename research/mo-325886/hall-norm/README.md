@@ -14,7 +14,11 @@ These modules use the Lean 4.33.1 toolchain at the project’s [pinned formal-co
 | HallNorm | Power-sum multiplicity weights, their generating function and the ordinary partition coefficients of its square. |
 | EulerProduct, Quartic | Euler’s partition series at every real interior point and the passage from the fourth-power coefficient identity to a summable series with the correct fourth root. |
 
-The Schur-basis identification linking these modules is proved in the manuscript. An end-to-end Lean proof of the original determinant limit remains open in the project.
+The complete scalar proof is now in [ScalarEulerProduct.lean](ScalarEulerProduct.lean). It includes the finite Cauchy determinant, the two-alphabet Hall isometry, the identification of every pivot minor, the Frobenius reindexing, the Gaussian cycle expansion and the convergence argument. Two independent replays of the project’s official checker accepted its exact bytes. The site assigned receipt #32240. [Signed scalar submission](https://lefttosolve.com/api/submissions/49a266c42c19498d9c11d442)
+
+The project’s first complete Lean proof of the original determinant theorem, submitted by `tmarkovich`, merged on December 4, 2026 at 23:56 UTC. That proof specializes universal orthogonal characters and uses Mehler’s formula. This directory records the independent Hall-norm proof of the scalar step in saphitv’s reduction. [Earlier merged proof](https://github.com/lefttosolve2/open-math-agents/pull/168974)
+
+[OriginalMatrixLimit.lean](OriginalMatrixLimit.lean) proves the full original limit from its sole statement import. It includes the half-integer gamma identity and the exact finite Gram expansion used to identify the squared minor sum. Earlier separate project receipts for those two steps belong to `saphitv` and `Cameron-Lyons`. Run `bash /path/to/hall-norm/run_native.sh` from the pinned checkout to replay both complete files and print their axioms. The placeholder in the archived problem statement is the project’s original target. Both proofs’ axiom reports contain only `propext`, `Classical.choice`, and `Quot.sound`.
 
 ## Exact arithmetic cross-check
 

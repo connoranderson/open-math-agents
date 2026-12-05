@@ -7,6 +7,8 @@ For every real \(0<q<1\) the leading truncations of Alfred Hucht’s matrix sati
 \]
 This proves identity (1) in the 2019 question. The argument computes formal power series first and justifies evaluation and the limit in the last step. [Hucht’s question](https://mathoverflow.net/questions/325886) · [Hucht, *The square lattice Ising model on the rectangle II*, §V.A](https://arxiv.org/abs/1701.08722)
 
+The first complete Lean proof merged by the project is due to `tmarkovich`. It uses universal orthogonal characters and Mehler’s formula. The following Hall-norm derivation independently solves the project’s scalar step. [Earlier merged proof](https://github.com/lefttosolve2/open-math-agents/pull/168974) · [Checked scalar proof](https://lefttosolve.com/api/submissions/49a266c42c19498d9c11d442)
+
 ## The finite minors
 
 Use zero-based indices and set
