@@ -2,6 +2,11 @@
 
 **The checked bounds are $13 \le n_5 \le 59$.** Every 59-point set in the Euclidean plane with no three collinear and no four concyclic contains five points whose ten triangles have pairwise distinct circumradii. The lower bound comes from twelve points on a rectangular hyperbola. [Twelve-point construction](TwelveProof.md) · [59-point theorem](FiftyNineFull.lean) · [Counting argument](FiftyNineProof.md)
 
+
+## Five points in convex position
+
+Among any 49 points in strictly convex position with no four concyclic, at least 22,693 five-point subsets have ten distinct triangle circumradii. The geometric proof includes the chord and circle counts. Five Lean modules verify components of the argument, and a rational example identifies a missing case in a published proof of the unrestricted 37-point bound. [Written proof](convex49/Proof.md) · [Verification and credits](convex49/README.md)
+
 ## Four-point threshold with infinite circumradius
 
 Under the convention allowing three collinear points and assigning their triangle an infinite radius, the exact threshold for four points is seven. Six can fail, and every seven contain a quartet with four different circumradii. This also recovers the known seven-point threshold under the original general-position assumptions. [Proof and prior results](FourDirections.md) · [Threshold theorems](FourComplete.lean) · [Independent finite verifier](verify_four.py)

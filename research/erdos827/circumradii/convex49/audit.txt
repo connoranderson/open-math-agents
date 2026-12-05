@@ -1,0 +1,21 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'HullWindows.interior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HullWindows.hull_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HullWindows.diameter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskLevels.weighted_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskLevels.triangle_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskLevels.cyclic_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleStrips.equal_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleStrips.strip_status' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Convex49Count.deletion_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Convex49Count.numerator_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Convex49Count.aggregate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Convex49Count.palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Convex49Count.chord_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Convex49Count.rainbow' depends on axioms: [propext, Quot.sound]
+'SharedEdgeGap.pair_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedEdgeGap.sole_shared_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedEdgeGap.quartets' depends on axioms: [propext, Classical.choice, Quot.sound]
+17 declarations passed the axiom audit.
+Convex 49: E <= 20580; L <= 1084315; rainbow fives >= 22693.
+Gap example: all ten triangles nondegenerate; no four concyclic; sole repeat ABC/ABD, R²=5.
