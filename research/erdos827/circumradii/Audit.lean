@@ -1,3 +1,9 @@
+import Erdos827Bound.Frontier37
+import Erdos827Bound.HeavyTail
+import ConicCap16
+import ConicCap14
+import OneHeavy37
+import RainbowAmplification
 import Erdos827Bound.Multiple
 import SixtyFull
 import TenObstruction
@@ -20,3 +26,15 @@ import HyperbolaPencil
 #print axioms ErdosFiftyNine.n_five_le_fifty_nine
 #print axioms ErdosFiftyNine.at_least_two_rainbows
 #print axioms ErdosFiftyNine.at_least_three_rainbows
+#print axioms RectangularCircumradii.High.seven_good
+#print axioms RectangularCircumradii.twenty_one_on_hyperbola
+#print axioms ConicNineteen.nineteen_on_hyperbola
+#print axioms CircumradiusCycles.cycleApex_count14
+#print axioms ErdosThirtySeven.low_excess
+#print axioms ErdosThirtySeven.rainbow_of_one_heavy
+#print axioms ManyOnConic.fifteen_at_59
+#print axioms ManyOnConic.seventeen_at_60
+#print axioms ManyOnConic.rainbow_density
+#print axioms ErdosThirtySeven.frontier_of_no_rainbow
+#print axioms ErdosThirtySeven.heavy_of_no_rainbow
+#print axioms ErdosThirtySeven.tail_of_no_rainbow
