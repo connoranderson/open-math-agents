@@ -1,0 +1,19 @@
+# Every strictly convex pentagon in general position has a rainbow quartet
+
+Let five sites in strictly convex position be labeled counterclockwise from 0 through 4. Suppose no four sites lie on a circle. Some four of these sites have four pairwise distinct circumradii.
+
+Choose increasing real arguments θ₁ < ⋯ < θ₄ for the rays from site 0, with θ₄−θ₁ < π. For i < j let αᵢⱼ be the direction of the vector from i to j. Use α₀ⱼ = θⱼ. For 0 < i < j, the vector from i to j is a positive linear combination of the unit ray of angle θⱼ and the unit ray of angle θᵢ + π. It has a unique argument strictly between these two angles. Set αⱼᵢ = αᵢⱼ.
+
+For every triple i < j < k these lifts satisfy αᵢⱼ < αᵢₖ < αⱼₖ < αᵢⱼ + π. Indeed, the first two directions belong to a common interval of width π based at θᵢ when i is positive and to the initial angular interval otherwise. Their order follows from counterclockwise orientation. The final two directions lie between θₖ and θⱼ+π, allowing equality at the lower endpoint when i=0. Their order follows in the same way. Finally all the directions lie in one common interval of width less than 2π, and the sine of the positive difference αⱼₖ−αᵢⱼ is positive. That difference is less than π.
+
+For a < b and c different from both, put Δᶜ = αᵦ𝒸−αₐ𝒸. The inequalities just established give 0 < Δᶜ < π for every possible position of c in the order. By the sine rule the circumradius of abc is |ab|/(2 sin Δᶜ). If the circumradii of abc and abd agree, the two positive angles are equal or supplementary. Equality would make (b−c)(a−d)/((a−c)(b−d)) real, in complex coordinates, placing a,b,c,d on a common circle. Thus every repeated circumradius is a linear equation Δᶜ+Δᵈ=π with separation Δᶜ≠Δᵈ.
+
+If each quartet were poor, select one shared chord in each quartet. Five quartets and six possible chords give 7,776 assignments. The exact finite exclusion uses the ten ordered-pair directions and π as eleven real coordinates. Each leaf either expresses a forbidden zero separation as a rational linear combination of selected equations, or expresses a positive linear combination of the strict order inequalities as a linear combination of selected equations. All coefficients in the certificate have been cleared to integers.
+
+Run `python3 convex_proof.py` in this directory. The dependency-free verifier checks all 491 leaf identities coordinate by coordinate and checks coverage of every assignment. `ConvexFiveDirections.lean` independently proves `ConvexFiveDirections.good_quartet` in the real inequality model. The model-to-pentagon argument is the written argument above. The Python routines using SciPy discovered the identities. Replay and the Lean theorem use exact arithmetic.
+
+## Consequence for fixed observers
+
+Fix two sites b,c of any strictly convex polygon. As another site x runs around the boundary, the unoriented line bx has increasing angle modulo π. Starting just after b, all vectors bx have directions in the interior cone of angle less than π at b, and consecutive rays have positive turn. The omitted jump at b has positive size π minus the interior cone angle. The same holds for cx. On the cyclically ordered sites other than b,c, the sum of these two lifted directions strictly increases by 2π per circuit.
+
+For a fixed a distinct from b,c, any x≠a completing a repeated radius R(axb)=R(axc) satisfies αᵦₓ+α𝒸ₓ ≡ αᵦₐ+α𝒸ₐ modulo π by the chord reflection identity. Each level modulo π has at most two preimages on the polygon, one already a. Distinct matched chords for this fixed observer pair therefore have four endpoints strictly interleaved in cyclic order, because their level increments are both π. In particular the three ways in which a triangle participates in a poor quartet and the three ways in which it does not participate contribute at most six poor extensions in all.

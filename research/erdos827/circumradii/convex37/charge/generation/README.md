@@ -1,0 +1,1 @@
+To regenerate, copy the three generators to a scratch copy of the parent directory. Run make_convex_cert.py 0, make_convex_cert.py 1, make_convex_six_cert.py and make_lean.py in that order. The shipped certificates can be replayed without SciPy.

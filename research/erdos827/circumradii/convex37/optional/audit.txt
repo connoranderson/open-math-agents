@@ -1,0 +1,10 @@
+$FC/FormalConjectures/ErdosProblems/827.lean:68:4: warning: declaration uses `sorry`
+$FC/FormalConjectures/ErdosProblems/827.lean:81:8: warning: declaration uses `sorry`
+$FC/FormalConjectures/ErdosProblems/827.lean:93:8: warning: declaration uses `sorry`
+$FC/FormalConjectures/ErdosProblems/827.lean:101:8: warning: declaration uses `sorry`
+$FC/FormalConjectures/ErdosProblems/827.lean:108:8: warning: declaration uses `sorry`
+$SUPPLEMENT/optional/Hyperbola.lean:39:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'RectangularCircumradii.no_three_on_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RectangularCircumradii.no_three_on_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
