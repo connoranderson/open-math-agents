@@ -6,6 +6,8 @@ The twelve-point lower example can also have a unique closest pair, with five si
 
 Every ten sites in general position contain at least forty rainbow quartets. [Geometric argument, exact searches and Lean lemmas](ten-site-supplement/README.md)
 
+At least 1,797 rainbow five-sets occur among 57 general-position sites with at least fifteen vertices on the convex hull. A separate necessary condition constrains radius-link cycles in any unrestricted counterexample on 57 sites. [Hull and link-component proofs](hull57/README.md)
+
 ## Five points in convex position
 
 Among any 37 points in strictly convex position with no four concyclic, at least 49 five-point subsets have ten distinct triangle circumradii. For 38, 39 and 40 points the lower bounds are 6,610, 23,215 and 43,153. The proof counts both collision types and combines finite angular certificates with a short-chord estimate. [Proof](convex37/Proof.md) · [Independent checks and sources](convex37/README.md)
