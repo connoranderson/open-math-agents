@@ -1,0 +1,1848 @@
+{
+  "audits": [
+    "SignedNewtonAudit.fifth_large",
+    "PolygonShell.NewtonFootprints.native_sixth_signed",
+    "PolygonShell.NewtonFootprints.signed",
+    "PolygonShell.NewtonFootprints.moment_rank",
+    "PolygonShell.NewtonFootprints.contribution_unlinked",
+    "PolygonShell.ClusterSizes.short_populations",
+    "PolygonShell.FifthBernstein33.fifth_strict"
+  ],
+  "base_commit": "61fb246f41b878a523ef0dc3b192bdadb9b081a4",
+  "base_manifest_sha256": "83d3791f8cf9fad54a6e5c0169708167d56bf1f78ff0bd89b134b8a3fe893a1b",
+  "family": "signed-newton",
+  "files": {
+    "AdjacentContraction.lean": "17a595bed1d43d686275d30b1f33812d124215f0b7f069674802b872225fb12a",
+    "AllFlips.lean": "99c51f18f46b27e1c68a0629ef762a810e2b1b26382dc3e96f3fa6f27550944a",
+    "BooleanDiff.lean": "55b4e65d1152ba2262dae7d8508b9521ecf5b5ae9be3a6fea645cb1f570801a3",
+    "CatalanTail.lean": "242383d2510968db816eb8c6454001775125fb4872dc1175d84014f499e8618f",
+    "CleanGeometry.lean": "9c0e09829632f538823902193f4728e3a789a672b261e866ca77e259fae58d98",
+    "CleanMoves.lean": "36807b70c3a93bd1e446bec03bf6955c976597c7ec216337e6f233db22389922",
+    "ClusterSizes.lean": "c5e6c7f324671de68b4c7d3dee0cc81bbb6e0dd0178b77eba9ca4ec8e257fb37",
+    "Conflict.lean": "f9b61b3fd5de8410740f07973439a0686d74a80f7fc8079244d88e17d24c142e",
+    "ConflictGround.lean": "1fff41e6b781c7b2e30bcad55e378f559c5308903bfeec84db57696b2f847fb9",
+    "ConflictPairs.lean": "7522f56647fe853894350f996d1c2953e84a0f9cbed0e5d76515ae37724e1e5a",
+    "ConflictTripleBounds.lean": "b4c47fb332853fdfd7808b5fd964d02c672c4bdf1bb1f346855acba4289c8197",
+    "ConflictWalls.lean": "bcd98648c3a6050d5dea869b9c66530dfbf2c056dbc1830f755b7e2e3b4c70e9",
+    "ConnectedModel.lean": "074fccb25b99a5fcaab49edc4c54039d0dd3b52d2d472f74c5ece153d7fffd4d",
+    "ContractionComposition.lean": "c3e27d37e27db80a43ccaa628fd1657b8f307bac119b1379d5af1c09860e5a56",
+    "CutDistance.lean": "5731e4506e4a4c885e3e1d68d24498726b9b449e1c3a821071b835034079a294",
+    "CutFix.lean": "112d27dc21ea4d11c9a15bff4629b3332e71feb1b3eed2bdab4c15611c8bf0e1",
+    "CutMaps.lean": "d82664f4a2a86fb0d652cbb97ef2922506275897d6dcab2bffa5e578efa2bd59",
+    "CutRetraction.lean": "89d41d5953ccf5eb20fd2418a0ddadfb91118575fc13166e82fd9806084231b5",
+    "DeletedDistance.lean": "523803653793dafc50ea868d9da2004479b6db1210da071c82fff25dbc68ca9f",
+    "Descent.lean": "0b8e2b1c0f6f1b04f47fd8a3089be407267ea9d4ec8df5c7d1709327960a5197",
+    "DissectionGraph.lean": "bd93087a704e30c39b0d764c3889e770694cc23dcb638c4179612aa4deb9ba0c",
+    "Distance.lean": "abfe07740c71aa538273dc717236ae775d074f990ff7b8140c4db21a7dddd8bc",
+    "DualBudget.lean": "c0a6c0fafa4af8a44448ee898727f9d87b792a681786f032c3b6b4f7c3f9f401",
+    "DualDegreeCounts.lean": "8e11d86f09b271d719e64dc4df743b6b6c1b73ec6330bd50d71c87f3246eac7a",
+    "DualFaces.lean": "4c59eec79994bde8dc04986c0d47de20d3b097923e0c95e8be77f655b0b54426",
+    "DualFlanks.lean": "f9bb2c3f8767bec34e81cd014a634128b4f46a451b85b5dda1a8412df689e8a7",
+    "DualGraph.lean": "ee08e68d5be29d4c364ccd2a7260eee547f84092dadba32a924be9e5ff1cdb26",
+    "DualLineGraph.lean": "ee913ed83498de5279533fdea48d3ebca83807f527933c1775fb59e2f1870773",
+    "DualLinked.lean": "ae9cddf09ffaf0edd8d68d1eefbb17d773b8fcb9801c888025f4bbbe2cda726a",
+    "DualTree.lean": "560af0e475c23e70d0b46b78e965c84f86014e835c106e66625988098fe94a2d",
+    "Ear.lean": "bef1c49ec118f7e8e802f0a4e049ebfb59f1d49facabbb6f2dce06d6f64655ac",
+    "Edge.lean": "b577da40ec63daf763dc554548fc9589a9529f1868ba3e3c2101599d4f2ec08c",
+    "EveryContraction.lean": "29376898bc519c0d165b2d9ad129825cc3c16909d2857bc094cdf2a3ee13519b",
+    "Exchange.lean": "1a2505af308206733446a07ba12eaf0f107e1d35542d0237ee3586a91f557adf",
+    "FaceSupport.lean": "674e415dabd04e9a7813a20336e9228f0d98d46ccadd8fb51a5bd1bbefb80cc7",
+    "Fan.lean": "7e2c7c95e9fd9dec3edf28142a6a1b819e9a9ad77773d377fc6361a97e0cac85",
+    "FanEnumeration.lean": "043724d6fa899c272d70dc7adafa7d21cf142a68c1466a3c0b6c10be123eef30",
+    "FanRecurrence.lean": "f0894234f1b55c8d05343c097c6c067eafbc1ce6513b58e741b69827785e3d50",
+    "FanSize.lean": "3e8d5caf0b92c87252ebba27fa4f7485a5f929ea32f785d67c5dde9f97697c24",
+    "FifthAdmissible33.lean": "aa506b1386b2d66ddecff4a9a680ec5716fb7a80575d1e2c2555fc9f83e971e0",
+    "FifthBellBudget.lean": "c8ddcad3752c3ca5af8b78099b77f9b4c92d09fb08a9915a5b3d728f10eb6a5e",
+    "FifthBellFifth.lean": "d3d2c14aebb907d87b8686ce459618583697ca67f3732c2e423e43f647134a85",
+    "FifthBellLocal.lean": "758ec0e2316e113f8fdba477a80cf22a7352751f728b0a6b935dd5ecc19f82f0",
+    "FifthBellRankFive.lean": "f94d548421bd8dd0431c25b3295d4d62160b6b364214c2020fea9a8d5b9277d0",
+    "FifthBernstein33.lean": "adb7c9b147ac6e0a87100d2ec6ff633550253689210c3c7f59b177f7eddf382b",
+    "FifthBernstein33B0.lean": "592df74b8913ae2d64db04bfe272bfce4179c368134f77a4ebba938a587ae46f",
+    "FifthBernstein33B1.lean": "4930023f7944d8d393f51f96707ce611a4deb9884dfcc7895b607c3602796792",
+    "FifthBernstein33B2.lean": "2e4883704541f8dcb452f8ddaa77d47573068b92e323ca5cc7c0ee6e9ddf0fe9",
+    "FifthBernstein33B3.lean": "9c020afa96171dbe99619de82388ced30665d3a5ffd0bf47cacf9f021c1e6c4d",
+    "FifthBernstein33B4.lean": "0f413472fb09726a9305d5ae82d601bc2aeb7073255cc5da0e464d8c233253cd",
+    "FifthBernstein33B5.lean": "a67335f0135b3acf1d934e86ea7ed306fe3719a77082cc73636d666111f41091",
+    "FifthConnected.lean": "74a346697078a1cee11f56b6908ef8b141778a020d29fb2a59a7757adb6f7f68",
+    "FifthDelayExact.lean": "30227f11a690e0fd284f3763284cf881a011016b84ec01eabe48387127698c21",
+    "FifthExactAssembly.lean": "3d17e60401bd97a5eb6aed9b2f18dcd3b38d84ff2562b4989dbf11b29d79968e",
+    "FifthFinal.lean": "064d1a40672b0fb0d82ed179b49edd0d2f5a42fe5e3f8a085440bfb2fc4cf479",
+    "FifthFour.lean": "0ee64ba15c8fa141dd393e28da9c41fd225350c2336ec760f876f3ce15e5726b",
+    "FifthIncidence.lean": "26280227a6ceeb2351a7c47492303c7acc19b21240c60164bfb4626c32430fb2",
+    "FifthLow.lean": "6e0d8ae589997b820286985d1b26f4349e6b8fdc42246386db65d7edb797fb18",
+    "FifthMixed.lean": "59ad9cbe8996029a280eb72d813a256c0fc6b07d6c62e4122593411968c5abd6",
+    "FifthResolved33.lean": "e91a3dc2848c673b951fcee22a255e68a609085f115ca8c37ecb31e1f732a7c8",
+    "FifthShellPartition.lean": "712dce3f86d4c0b66101f446acf357515810871e2de3c730c480458434687637",
+    "FifthSplit.lean": "3dfcaeb76d0b121750fbd99ab019c307222a04969ef1d2b4023cb00684ab9f1e",
+    "FifthSumRank.lean": "d29ca388cbf8baa7b6e6a9f36dc87e241eedca204e8f35118dda334117f244a1",
+    "FifthWeights.lean": "19047692d7187c5d283e0011d5ab71e0d6ebf6a4adc1408492eeac4c255125ce",
+    "FirstReturn.lean": "cb26b9f1ee31612a6896152fe8b39cbc5cf59688ea508767fd9020c4329bb130",
+    "Flip9Complete.lean": "8ffaa45193342c8e95bca6fd31bdd629539ade536658f22c19824e834d1732ef",
+    "Flip9Data.lean": "0e7693901ece0ca0428630cdfc1572003d113f0e11488a9ddcf60a91e7c2c354",
+    "Flip9Metric.lean": "3a09274e19c75b6f5b5ec80fffa1ac8c0611f1eb1693809cd29819e3289c602e",
+    "Flip9MetricB0.lean": "838ae75020dcd3b8565aae149d492a29a6ed18babc7ef64035d5fbdf840f7473",
+    "Flip9MetricB1.lean": "1faae33d18b46ee0d5d193d24cd9de2c5180e0166a823a976f2a9e831b6a6c42",
+    "Flip9MetricB2.lean": "b8c050c5ac39d419154f22ef5ef4617cf78c002c1280217fd37282b886650e26",
+    "Flip9MetricB3.lean": "99c8e884354c5439cec57f5d0d8f9295edfe04ebef94da06758e0d6ed3f4a49f",
+    "Flip9Rows.lean": "04181f568a9cf88fdac9e10418a6fe7fbc6d22d7448b9ebe928657b4a9110705",
+    "Flip9RowsB0.lean": "e9e5c7b7b9a6e56b784f2a1447440fd96057106f40c3bae6135faf3f4d1f3fa7",
+    "Flip9RowsB1.lean": "0249b96d7ef17b4785df7243a45cd03d54f5913fafdbc96bdca3c5dce48ebb56",
+    "Flip9RowsB2.lean": "01eed33cc4cafe14924452c9573d50fec17c2deb49e768165cc0bc18aa6c695a",
+    "Flip9RowsB3.lean": "f118ec538b09545c555b63495910427c1c8b8071f45288cc428cb200f7b1806c",
+    "Flip9RowsB4.lean": "6ca643da155591c5ce602ab80c57765966ffe7862593eec7d9ca1e89b7f6e0c8",
+    "ForwardWalls.lean": "a711e57ef5d18df231ba9b11a363ea2a5bac2ed0164b2df39dc4a2e4796c2bfd",
+    "FourChordSeparator.lean": "2c49ed181c878c6acc136d02319d37178b29117397db1b5ae3dbb30a8d25cc17",
+    "FourthBranchCenters.lean": "6a8b38f81ffabc51b981e69a29e023398c877af5fe84098fa40779846e12598c",
+    "FourthDoubleFork.lean": "1e42e160b904c400fd2d215c75f7943915f43c942a1eaff456d8d6f08a5fb493",
+    "FourthDualClass.lean": "5ed97cfad98e42180a7042808781b9cc73aa6eec0488197eee83f7f8d74a8d65",
+    "FourthFivePaths.lean": "c3b4afe7640499b7b36a7605bd53f3b65233a09f1a14c64bd8ebe6767e64c2f5",
+    "FourthForks.lean": "1e23a02c0c93eb5d21857fb3fbddd2ae4f14c254f3e8d7fa9e0ef0165af1a1e1",
+    "FourthPathSupport.lean": "630cdc0ace10465c1994be6ee09d19a75d80e2d335891a341af21162e0fa52cf",
+    "FourthQuarticLower.lean": "82fc921706b40475a299d62adbf1a5b0d80b6b31f7acea5d318b59440647eebb",
+    "FourthShellApplication.lean": "cbf0f2083bda08490d8b8a4c20f9f41020c9b77f1779abeedc7dcc1b24ec1871",
+    "FourthShellCone.lean": "150f461820006ed214eda6f34280ed5f699988f51f1049badd4de49672d14882",
+    "FourthShellInteger.lean": "18cdb136440ebb091c0925d23fe06a00f626c8c990eff6698b1f08bd91df179c",
+    "FourthShellScalar.lean": "8f4adb2df5b333e653dccea1112925d6bf1d71d337ddbc1c2ab6b30b87959a90",
+    "FourthShellSmall.lean": "58071d1418bfdce3d59203c2416388370f92393800a6c7a90f105b02e083ab9c",
+    "FrameCard.lean": "fe27e88f3a2480e19c9454e16ed21fff8bfb361253b817a29add63b54c2f028a",
+    "FrameFlips.lean": "3a0261376ad3b01a74792100a15ae1b1f9a3908e7465aec9d1359f06c8f1cbd0",
+    "Geom.lean": "9ecf1414d1d7d40a8a34088bc57c62e26412bb0b2e13bb9a689edb9852ae2302",
+    "GlobalShellSums.lean": "912bdb92e89b2e37dece7916493f6ab444ae47312ff7a59e8a2257f7422ac3a8",
+    "HeptagonChart.lean": "f28b2d7d3f00ed030ebeca5e999ec4335746de960add14d3e00d4cf62aa5f9bd",
+    "HeptagonShellTable.lean": "062948b2a55ed903b472b5176e7fd80c0a96ca18f566e79d5a72335da0a1c5da",
+    "HexagonChart.lean": "0e34f7e1d139f9a395da99fa84d7664e3549ea9383bd16e7014dabdd3fed997a",
+    "HexagonShellTable.lean": "6cfa03a877f896ea372b7528401122f7544312be9326aac629b78769b39505da",
+    "IncidentBudget.lean": "c453d86bfbb538955abb5731bb0df794919c28f9a5e5a2bd1a2ea56262963a92",
+    "InteriorSeries.lean": "eeca30bf8bd996362d82ab292b558c4a9e5217192e55b4bfd5292f7605db8ae4",
+    "IsolatedAfter.lean": "2e7f8fbcf644b48af9b60616129d0913b5718154183bfa729bc836c980021f1a",
+    "JointQuartets.lean": "2e0d5d3ca75f161342f37d6717fe3023d582f0534b3b1e719245c8d56bd6ea75",
+    "JointTriples.lean": "87146fa034498502646f517c9881f6560c8972bacdb1f51ed16dfe70356b6368",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "LabeledPieces.lean": "7964bfb2256a73aa1eb7326b51198e05188a78eb3516041df34da3513d4ef3a1",
+    "LiftedTables.lean": "f837b6e3417391353e359e36e715fc0cb571578712247937c020d80ec2c73117",
+    "LinearLogDerivative.lean": "c8e236b960c509790b04d9b1957e38f667db9b502e130519d23c0c43ee017849",
+    "LinearNewton.lean": "f573c4383264318a1f164d2a798c1eec49e73b7b54f2a1cf741b6e056e736b3a",
+    "LinearSeriesMass.lean": "fc522eb8a8aee9d81e590500a314feac6330f0a6af8d29b01e97827234176201",
+    "LinearShellCoefficients.lean": "b97b06fc462f86153c501eb3494bdf6af45ccaacff0f17208914ceea96b55e6c",
+    "LinearShellRatios.lean": "ef6f172eabe4a288c3f8a744a698da1a07ca2dac2405ae6fbd4606bb41946748",
+    "LocalNewtonTransport.lean": "7cd251ef88fa0a39bbf38bedc61852d14a7e2ba5c11a941c328997a7943a35d2",
+    "LocalShellCatalog.lean": "810706b6382c8c90ba1cee6327ed9ce698f42bacb1cf1e22c9886aeba541d6fc",
+    "LocalShellCorrections.lean": "bb2b22024b69a5e08bbd0714e3d2b1380ee0f7a30cc16ee40dc54b4dd8037be7",
+    "LocalShellStats.lean": "9723d78c5f780949286e8d144894c2a51e99ec0908275977d13814d942f9a0fc",
+    "MarkedPivot.lean": "69f4753c6f3f6a5d06627b32e0ff7430c7ae085aef1f2ddfbaae025b4548ab92",
+    "MatchingSum.lean": "08e76d8969cbe29681461a856dccabf3c50c68df78c56da0b5c17e3273c7e958",
+    "MinimumProfile.lean": "8d2d30cf8897f6aa0e84077b28e74dcca2dd37afbf3d51bcad35d33331e9f331",
+    "ModelStats.lean": "0ad2159755a8d2e158c1ec60cc66916b15352a5a325dfa620e0a71f96b757058",
+    "Moves.lean": "3a26ffccabae58ce8a81f615fc867e14c099e3f3e98fb28ed982c2505809eb3e",
+    "NativeShellBounds.lean": "d1e2654fd54f0f882d214a40567b4c3d68a56e2ba208201818691891c239ddd6",
+    "NativeThirdAll.lean": "9c519c2937578a7763d8caaa80e4a96550945f7cddd9e4ff08bc64a4a95cdcf3",
+    "Newton75.lean": "681a8ac93ef711c0e34e20358e11437bd004d6d84d2c566322d75d6c93f925a6",
+    "NewtonChart.lean": "de43c5577832f8028c1d81f07e3baf5dd1ed228e6de0df072a98033dee01ef5f",
+    "NewtonConnected.lean": "52b29483d7335972f6c6681ab919f2d71c8c9af2e90427f7df0619808e282fae",
+    "NewtonFootprints.lean": "96831746cebf30a2a8cd6c54d1e3a1c79de886b6c19be23f6d9617f756b9f99d",
+    "NewtonPacked8.lean": "d8729c585ff11a617ed4780d242dfe53b627de8ad8b648e58f5ae3b295402ad4",
+    "NewtonPacked8B0.lean": "5d47c7e26e7c40ff445f8290811ad70c12adf79900a636cc5f466a4ba74b6e90",
+    "NewtonPacked8B1.lean": "3e8eeaac4b3272f58a183dba11739910547fcf73ed4614e60dead2587c73990d",
+    "NewtonPacked8B10.lean": "7ff1095d2d2e7563506e029d90333d22eb3cc307487fba350e7323072656fbcb",
+    "NewtonPacked8B11.lean": "8b3d1d2269226c37746e2f83bacedc850581c282302c2c5e5c1324f0bbef5434",
+    "NewtonPacked8B12.lean": "2fe0c997b86c35d8c968e986c77c162dfe1cbd6bf461f77d26639bebae7a0642",
+    "NewtonPacked8B13.lean": "36d214081c5102314d111a9ec9f46ced25b1a796c9e421275e74de7a96882168",
+    "NewtonPacked8B14.lean": "301365ee7299bf45efc81b9a3a2cd43c9b71fbc1bc83d5c210278fdf23536753",
+    "NewtonPacked8B15.lean": "0226d04bd0a7dbfe4bd29836a40998d027acb236a9bc0d7adf7351205f00ce84",
+    "NewtonPacked8B16.lean": "8fcaf7a2dda50e8e3bf0eef299f0ba675fa13af5c3982d86e90be80c5a43e29b",
+    "NewtonPacked8B17.lean": "903d3bb2f66708c0c16f0f5641f8d02d3681e767cd59d6897646643cca645922",
+    "NewtonPacked8B18.lean": "1b3533781581fb1ccd580cbc765f132cf4eb3868e7d1ffa1ad807240f21c7e0a",
+    "NewtonPacked8B19.lean": "52ab4e9994d2c55b04bdf0025171f427919d3f6d9e596a499ad9aa448a096baa",
+    "NewtonPacked8B2.lean": "d99d8fceaa0b97edd0fa3f3e5c4b306879c1e6a1a44fb7d6153d85d42dbd341e",
+    "NewtonPacked8B20.lean": "11889fcc2c176e3763acf861fc96fe5dc13e62e74d36d49d392fb548a4e4bb07",
+    "NewtonPacked8B21.lean": "5dbc3df8117e655d688ebadf105f0b091691c79b5bee503e99f6818884e1262d",
+    "NewtonPacked8B22.lean": "7da1cfc0fd382c6023f9217bf5042470954116c4ca888aaeeb26f5f86c1eecca",
+    "NewtonPacked8B23.lean": "d8a3f79b5abba91c7ae113ac3b2db402158f22f6d4d4eb862f7e0c32d13828d0",
+    "NewtonPacked8B24.lean": "3519503fc0ebd7c2245cfa376ae334c6743d1058ec665c7e2e9c144c0b406ebc",
+    "NewtonPacked8B25.lean": "500c07590b907203885e13b11fa4812a9765507e2432a9cca961b11ee53b30fb",
+    "NewtonPacked8B26.lean": "2b0bfe55e0b1e37c59aa0eaa003140d878e7b46e8b90e8eec4e4146a15966a19",
+    "NewtonPacked8B27.lean": "cd38b5e5b460c7f5a4f8104a8eeeaaa3dfec618d16aee740dd43a7924ecaac1d",
+    "NewtonPacked8B28.lean": "a5126a815f5d54f9ed8d95d9318c1615f51e355ca0dc7b71f9e11e1d89e8df4f",
+    "NewtonPacked8B29.lean": "54decccd977f5631b8b832b0f335d96c0ead9cef50624791d7f288b9337b3e54",
+    "NewtonPacked8B3.lean": "b03b3e2f3ba2178c9d7a65e6330fc75fd4d5ed9b7850dce55b377f93301e8b86",
+    "NewtonPacked8B30.lean": "69d5139a525cab734c74113d4195ac28207f1574b68afd052f41e659f490b5c0",
+    "NewtonPacked8B31.lean": "0b444f031e3d49685f71c0823bd497f6e1b66c1d6629111344394d34e80c016f",
+    "NewtonPacked8B32.lean": "3b3cc0ccb680b28f7ba7e2dc592919ba1f8447303f38da6c8741192bc8e9b001",
+    "NewtonPacked8B4.lean": "36829ece683d4e7fe489241ec2e8773a631ee5e4e8aa61d7248490349928c34d",
+    "NewtonPacked8B5.lean": "f773cb1da6935b5090150aeafc5dd58863dd35bbd4bb69bf8e374d003512a3e2",
+    "NewtonPacked8B6.lean": "33c13c8d8e0c9b371b684d13b9f9a1be6c852ed805559a81bd55d72671de1d6f",
+    "NewtonPacked8B7.lean": "a008631be543cba4beb37bf3a546eed5eafcae689300d5b8ea2620ae810925b3",
+    "NewtonPacked8B8.lean": "daa8e151f7719c141a2a036b5ef6f9e7d42fc622e5f9f1986db40a3685698c6e",
+    "NewtonPacked8B9.lean": "e2d8b11c4d214bb8663050b26ee2bd11eca8160eac5abb1e44762c21fdaeadb2",
+    "NewtonPacked8Checked.lean": "f158388c02d46007284e5ac994168bece8d8b9fe46f453b604e087c677196b1c",
+    "NewtonPacked8Final.lean": "2e49855f6ed4b74f7dc02ede305882e6b38592b347151af4eb1a12f6b5262971",
+    "NewtonPacked8Transfer.lean": "bf4d8560ae9c14673a49da1760a1b79984d8bd22ce7fa5a041f3ff4159eb6125",
+    "NewtonPacked8UB0.lean": "aaef08add751dd3bfa93748e0943f03ec69f8673161c27de37c0100af2c87631",
+    "NewtonPacked8UB1.lean": "d41de87ec52796ef5e251e0b667c01fd1e2e172b4125d50f86001e35ad0a053b",
+    "NewtonPacked8UB10.lean": "1d3d1902bf59298e231ad02c332df1b42eb816edca6a4badf6673e9f6fa88f32",
+    "NewtonPacked8UB2.lean": "7ee1051fdf87dc7209fb397928dbe6d44c52200ce86033b750b5b508c79aee2a",
+    "NewtonPacked8UB3.lean": "a3b51f7e533eec10c3b2d0f0321d73e4a18d24d040cdc4b747790b26bc9ce141",
+    "NewtonPacked8UB4.lean": "4befb6517afab605acc087c7e2257767606288e094778539d018174a8fc76f81",
+    "NewtonPacked8UB5.lean": "0cc31e5acc178bcda82a073e1c1bfd12e40c2851c0474a027b9341484947adfe",
+    "NewtonPacked8UB6.lean": "559994f52ddaf19275ea81a551540731b72eaabee8093e5d20e2669eadcabaa5",
+    "NewtonPacked8UB7.lean": "be089b92f441feea688293adb8894cbcf4906f18482f6256e3d2d91ce11278ed",
+    "NewtonPacked8UB8.lean": "a81010a37379dc5225a81620aa7a26cd7947f1359273f83ca246ae9a4954f568",
+    "NewtonPacked8UB9.lean": "621f719149e41d7822a15b4d4081869cd97edf3ded418454f0d1aceb0532da17",
+    "NewtonPacked8UpChecked.lean": "26397df54e906fc0cd5696aa271508296bedddf88a12f80c8daae01f3acbc4fc",
+    "NewtonPacked8Upper.lean": "ccea0679119c69f8abfb63c925fe2f070b70d948827e91ff5d529d3e114830a9",
+    "NewtonPacked9.lean": "38e8fed48344939a7ae5560777561eb233594842c2624098ad804f66e895a02e",
+    "NewtonPacked9B0.lean": "6045c3d5b22a5d9db2daf7244aa99610d8746a79baea4033e9ec91612e74e248",
+    "NewtonPacked9B1.lean": "9b303a43318878cbb90927aeef71d8301dca1f7b132a54b0fb2b863b974d1c93",
+    "NewtonPacked9B10.lean": "a09365e9ef864b4e19a446cc235ffaa176c6e5bd666498125d997d6696e164b5",
+    "NewtonPacked9B11.lean": "ca10c2b4143aed78248bc388ded30ef9f0723f45dafc5ecb05a3b16b57d2fdac",
+    "NewtonPacked9B12.lean": "ec4fb2f5979a462f9779fe3c13567d7acef189397e69325607a61bc3b808f4fe",
+    "NewtonPacked9B13.lean": "734594acf296f3abf79d964ad23dfd080de273a6785879ceb66ef60c8fd7d9e5",
+    "NewtonPacked9B14.lean": "64bcef047ba0fdbf04d009b2e1c7e8ff8f60c7e997a7f1dff6de0c02b5303397",
+    "NewtonPacked9B15.lean": "a36d392019bf97e974955440de765de7eeeddb2b64dce17c49835bef845e578d",
+    "NewtonPacked9B16.lean": "ab4c0366577b0fa31e891db9eebfa74f0518b5a9704fe105c9f18023bdd28688",
+    "NewtonPacked9B17.lean": "19ba3446593e0286a53dd3330e4306127e2385b800a8c5f83f3e4fea6ebdc9e4",
+    "NewtonPacked9B18.lean": "24946d3ff2d5774f8e3239b773571f06a7db03ec72fafc89e3e7c1007539a948",
+    "NewtonPacked9B19.lean": "51f91f7e7643ccec1ff57f76f64a7aef1d27a0f2bd541dacb82999951da4197d",
+    "NewtonPacked9B2.lean": "98d14babd36964cf17dd6ac375bbc7efc2e270c5d6f26f6da776e09e105a1f0f",
+    "NewtonPacked9B20.lean": "5bf439a7e270bd3178e1cc147a7a4b1ccf7d012d39ba0f6e34b00d790d51f841",
+    "NewtonPacked9B21.lean": "255ceb204e9654781f9005b1135a73a5a0601aea1d57656f33b949992b08adb3",
+    "NewtonPacked9B22.lean": "3b0134e7dcdce7eee62c77e9738748e0f27381220fe553d9e55a9762a2270f65",
+    "NewtonPacked9B23.lean": "411c81075a973b0898818ae96e0f8fa26c71d959cb98bf929b28dae312e544c2",
+    "NewtonPacked9B24.lean": "4f42b4bd506b342b46159304b362b94ae88a389bec3c0c1e6692099f9ce19f6f",
+    "NewtonPacked9B25.lean": "2b8fae95bd9a9e4c1576366f37622d16dea813c6e1306956661361889385e4cf",
+    "NewtonPacked9B26.lean": "4ed53964d7320e8efe7a1a14e310234ba108db2ba748abee9a138c8f92a747ba",
+    "NewtonPacked9B3.lean": "aa80d1e56096a5ab27133922d7e4c1b091036394dacc9d24bcb6005f6ebe2f61",
+    "NewtonPacked9B4.lean": "92848a77cbec0211bfefd7f7e9da989dad3c6c53fb9cbffe3b5fc31cac35baa9",
+    "NewtonPacked9B5.lean": "6f9183432e7c1a0717d40863eb40dc30683749c5895874845743d02357a211bd",
+    "NewtonPacked9B6.lean": "54946b9febf2a373e7764464729ec0b80e24f29e45272ffca3be66870cd81558",
+    "NewtonPacked9B7.lean": "e1dfa53ed8ea3a3c63314fdbd1ecb1e724fb3530dd18dcacc4120c4759620113",
+    "NewtonPacked9B8.lean": "9d76199402a93462495a9d750c70b1f8098719a4dbffe3ddba1e171b0f2dc471",
+    "NewtonPacked9B9.lean": "9f54aebbb52bc2fd8c9eefee455a19b5000802f2e8b6b36776785b7fe750aa36",
+    "NewtonPacked9Checked.lean": "6a0346abebb88308ff59fb9273f28005da816550471355953aa774cb05779174",
+    "NewtonPacked9Final.lean": "8ee1c4754f8d6619c64cd73cadaaef939141f84539ac19ac8d0f6726f590c45c",
+    "NewtonPacked9Transfer.lean": "46fa9c53df2af79a164c4be46720c44276dd4e228916fcfa98180edb0bb3cb45",
+    "NewtonPacked9UB0.lean": "97b958ce5aeef1f394e74ead727d922f50ff2ac16b2455068a7d902b44b8fba9",
+    "NewtonPacked9UB1.lean": "f838a6101c52949da6be20fa42cd6e3dd1235578eaa2ca069282ce59ecb570d9",
+    "NewtonPacked9UB2.lean": "7489a437d78b9c2b7efafa2af24e39bf6715ec045106a0703166c784d595028a",
+    "NewtonPacked9UpChecked.lean": "5e4ba1066104a71e1bf33242c6278346e287bb4e98e1ed1ad3ab7b39b89edf5e",
+    "NewtonPacked9Upper.lean": "50ec83afde14050f376bcff955abdea19677089817c189c01479166f592f79d5",
+    "NewtonPathBudget.lean": "9ac5b09e3c02ddade5ce945bd044be3683f00cd09ee7acc200e2f4717ae69868",
+    "NewtonRange.lean": "ad21bdbcbb85af3c405f6adddb7f8866039eb86c971b5c9a97bbfcab7a562bdf",
+    "NewtonRankTotals.lean": "03d02e4c98e8f5e92bd66ef0c538d225c33960be7a2fb377ba86a047a04573a5",
+    "NewtonSignedSixth.lean": "7ba0cef66dfb7fa4ab316912a73307ab910ed91dcc48af6334b6e885250d0423",
+    "NewtonSize4Batch0.lean": "87202cd50d7b532170e29a9cf5eb09c72e824695d319677eefacac5dcac0e017",
+    "NewtonSize4Data.lean": "378e855a0ab9c210995eda369e0954e10226fe6cb8fc60116a5f0e32fe8fce9a",
+    "NewtonSize4Final.lean": "9c8809c679153741499edb461934c99f1cb22c70681fde9e6001f8578e69663a",
+    "NewtonSize5Batch0.lean": "b746ece6c91daf06d65883310fd04b9585aebbd8f1766df0d548d6827b23da86",
+    "NewtonSize5Data.lean": "49a2ad8b52b8686a774a5a515d5fed419b39b21564cdcdb9d5dd2a347fcec83a",
+    "NewtonSize5Final.lean": "23a6a4f15db706464ac8efbdfeac5ca5db9213a002417069997e049f1b7a9d60",
+    "NewtonSize6Batch0.lean": "2d19790f98aee820c0d557ebfec01eea9ca98cbe9a882a103cbde22b57218cc0",
+    "NewtonSize6Batch1.lean": "1d4e0c1312c83b2cb8ad26ba5ce0c32efe3ddd922c38d3f772d89192e4c0bd30",
+    "NewtonSize6Final.lean": "f02d7e51e2bd387071917f314d5e0b0546b4386d2ab76c97afeb5a45ecaa353e",
+    "NewtonSize7Batch0.lean": "5991d2f60e208eb92fbf5fba0acb882714093ef5fe848b8510c449668212d8bb",
+    "NewtonSize7Batch1.lean": "ef78bc474ad6b60395343a7c4c6363c2f9c05cee9cb3fb9a7f46aa48df63b4aa",
+    "NewtonSize7Batch2.lean": "863974ebe55829748ee22a340fa8223f765b4aa1d45269d37c098c0cb7a334b3",
+    "NewtonSize7Batch3.lean": "aac5bfdd9d35d4e79fbf1e8f5360a1e333bc5d4d244ac0329a88f3c564bb1777",
+    "NewtonSize7Batch4.lean": "90999cc69343966d97ad7f6ed87950ba8e86302e7d82e69ae66e45bcedb7ec7f",
+    "NewtonSize7Batch5.lean": "05784b98b5b2a8eca1abdbaf410ff83c1fb800b788864f0f8790a9d932000f00",
+    "NewtonSize7Final.lean": "fd694bc39cffc5e1f52ec5a1ab576f82ebca785682cd9f48419b35503781e95b",
+    "NewtonUpperRange.lean": "82cd79999fe817a57a514c3d145f8180106249c335d0e53efb39d61071531ce5",
+    "NonagonSixCheck0.lean": "9973865ec3f1c7a96ea689d62199182878307dd0baf0a130bc34b135ec4681b0",
+    "NonagonSixCheck1.lean": "30761a672b54e1dad3a0d7edfe4e9b735050c862c556196e80a18c2b8b60e816",
+    "NonagonSixCheck10.lean": "0eadbc0b323853104fd1d5e7a58520e35a4a5605f465c6f50711bda8c2173b61",
+    "NonagonSixCheck11.lean": "d222912a71a1a5ec152d641ff4d451241f38823e07c8595d9ca32e689072303d",
+    "NonagonSixCheck12.lean": "076956d33065fc9a255cc0db80db6c33f2470dd56439411332d51be72d641729",
+    "NonagonSixCheck13.lean": "4f9f22322dd22be01b112af58b898e0e923ab7a310895850db3c3b25aa6eb936",
+    "NonagonSixCheck14.lean": "1ae4e572da12ffb0f24c49ce244001cf99bce13cbbb5d6999ee5b09036d44a6b",
+    "NonagonSixCheck15.lean": "0df83952cdb6e542c0d215654dc09a0fe1e3d3de21275afda034779c06f39fb7",
+    "NonagonSixCheck16.lean": "07c0c2908a6a5f081f7c62be6af78fada5a24ca214d984a7acc1783995c6b898",
+    "NonagonSixCheck17.lean": "11a76a921b23ee6408e9f92d3965d908a06fafa71834455766668a228c23a995",
+    "NonagonSixCheck18.lean": "63dd3c6b9e67b7cba1957915464a794c2e6142f774f0e11170260f436117c23b",
+    "NonagonSixCheck19.lean": "5105ea622b944c412fc7decb07748518943702cbf932a0d3e551e6456c924c78",
+    "NonagonSixCheck2.lean": "dae63412a4508f062d5a893db42c53f8b878d93c4248b4fffaa67d2f3ee4d22a",
+    "NonagonSixCheck20.lean": "330c5864db76f4d74b6b7ab09b5965d6f2440a194e6f0698cb86b52e76d55a42",
+    "NonagonSixCheck21.lean": "2a9598ff84f7d3c1fbde84e5a4bc99be2e27d990ac130ca26f48e986a301b279",
+    "NonagonSixCheck22.lean": "7a7db6c06554ca4e7a6afd6dbddb7beb6bfddc0eaf55b2f47aa49afc77435776",
+    "NonagonSixCheck23.lean": "b6d2eb911a8b8485f2f37f30a2b7d917193e3f9e6c7546ec34086426e26ea007",
+    "NonagonSixCheck24.lean": "38f887bffec3d0ff08781c7d1968414e64752856dde817346330d0c6bcca353f",
+    "NonagonSixCheck25.lean": "4ad03ba4c74bf7f4507e7bcedd2e2eceb810245d531d284118bb6e8c7303f0ab",
+    "NonagonSixCheck26.lean": "b6f0941d691f4adf3a0dafbc63fb8dbcdb63c4350f1f534a15a766be92df76c3",
+    "NonagonSixCheck3.lean": "212479a09b3e59101fa53b7db52aef5fce1edb0942a495cae378776b4a6e972b",
+    "NonagonSixCheck4.lean": "599f0e03ff2d94bb00a4228a9546e08c774024ae6ab1ad7294cbc48f4f7ad857",
+    "NonagonSixCheck5.lean": "5854eab884794f96ef44cabdb46c3e5b7c49bab71516c3dd4a3306f0ff623fd2",
+    "NonagonSixCheck6.lean": "7861ae4e2536e2fda2a70a600a47812387bb4497cc2dbc889d3acb8ade2fbbf4",
+    "NonagonSixCheck7.lean": "a3df050c6230f3f27dc668d297f524c9849015f949ff19ca01a89afa59b8afaa",
+    "NonagonSixCheck8.lean": "01333e6576cf2e33a93e386bb05143f327ab8eaf745f5a98869d931db43d354d",
+    "NonagonSixCheck9.lean": "90221be9845519913193f6897a7185f50298ba1dadad06b9e3f0da4bb286b0ac",
+    "NonagonSixChecks.lean": "3b15035554c068f33201d4cc0438c39a8b6c7aa12c346edfbf4e0da5779b851f",
+    "NonagonSixData.lean": "4a90f2ea7de1d98b80d3dced3e1459458fcfc4823459226178f034a70ea8c0a7",
+    "NonagonSixFinal.lean": "63d9e820624671bc782c46e95a0ebd5bde6f5d07ef8f3762ae23f1898acf7643",
+    "NonagonSixIsometries.lean": "7a2e920a5b67e1bfbdba500088249a6eb8a25e56ee529099799d12a16a96136d",
+    "NonagonSixOutcome.lean": "805b132bca546feeedbcb997abd6d98490bc6b1b2ea3069f8bbd20bead01667b",
+    "NonagonSixTransfer.lean": "1e8c72660e96db4da1c57942f34e041de1b1b6eee82dbab2749f959068dd2662",
+    "OMAReductions/R_mo_511219_R1.lean": "323ee06c5746d0eb964727d81d802a77f7a81b07940b41d742ac6ba5e048a4ab",
+    "OMAStatements/S_mo_511219.lean": "80245511a3500a30e001831f89fefc9fc99668bdd98e1bf94810c8c738a87014",
+    "OctagonBlocks.lean": "5816410c3aeef056323ba042bcdad75ad60a83d2932b26b9035b99121fd54422",
+    "OctagonCatalog.lean": "0db7763d07d275624ca885092b14f988b5435ef6eb49235b9b95560d9baade83",
+    "OctagonClasses.lean": "ce44f7e51333a6cd194a52d2131188812b129160f82219816e3922e2f40d2e63",
+    "OctagonCountCheck.lean": "c876eb120795f82fae50f6bb08924272bab3c8a2d227f7c70c50383da2235848",
+    "OctagonData.lean": "e24c7dba15b7fe6f2359765669c4191b8e481bb0e8cf0cc01fa9a7ed694e0ed3",
+    "OctagonDifferences.lean": "fc1a268dd02f0a8d46616d0e4f46d533be4d40fad35d792cd2c9e008d4bc12f2",
+    "OctagonMetric.lean": "10bfbfdf5c210849511e49b3810f81c9f6379c2ff5e251fdd31897dbce3c14f9",
+    "OctagonMetricBlock0.lean": "35e9bc5c289db2f95693f8cc69951ad4e68eb4265ff0a07f4a0f31abedd3fab6",
+    "OctagonMetricBlock1.lean": "a052e2f84105ed1c19f8a67804e685bf6180889592ae9c709181732d14882d70",
+    "OctagonMetricBlock10.lean": "0ad0ca98c23acd3ff0a6a44c6c91511879ffc84075ec34ff4182b3f647860e01",
+    "OctagonMetricBlock2.lean": "d45d2089b2090cca7486b01d0265f274941be6a3aa17693dce5b753de13b4158",
+    "OctagonMetricBlock3.lean": "ae1d0661ccf195c8da43eac31e7d7f1d2162eb79122d50adc3c4598ed3c35864",
+    "OctagonMetricBlock4.lean": "b3dd717d36a971a18bbb7cdf16cc65d5e21750f2b5e2269e0b2fae4521149e79",
+    "OctagonMetricBlock5.lean": "02e51955a2a68cdd99a3287c14e907fae0f141c914da1647b803b0cd579aedda",
+    "OctagonMetricBlock6.lean": "7693e7fda60866384fee6742a2751ce288b96cc454dff268f66678ab71a61f65",
+    "OctagonMetricBlock7.lean": "eb75df77877f397875fd483182beb2fba6c9fd18f48985cfd87f8cb7552b1fb2",
+    "OctagonMetricBlock8.lean": "3cd613feb7d83ee817e43ff41c1e3b0371917a7db7baa8eab082c7cd89c7ed61",
+    "OctagonMetricBlock9.lean": "b5085f70e60db5532e1f6270edbe3e018435b3a9785d6bc55801324cf277295b",
+    "OctagonMetricTest.lean": "253709d28e32d99798d377ed061da72328e419cd98f532423b6cf1bab9411a45",
+    "OctagonMinimum.lean": "f7d2233229b2ab3e9bb27a3afb5de6603ec83bfdfa35f91c2f1fbde9f6ad79ae",
+    "OctagonNeighbors.lean": "baa7cd887729ab15853c566fa538a5852cfbaa6de7ca40f27bf7d70a60eae9cb",
+    "OctagonProfileCheck.lean": "8473fd54c0434c19537d34ca63420247d35aea7cb9391334c3029f41dae6ae34",
+    "OctagonProfiles.lean": "0f4265fa6d70fceccda6242d7b4df93c19cb7cadaf6a31aa8300ef6f82874972",
+    "OctagonSixBlock0.lean": "1d90fea6e8fe7f7d6e0af8b220a9c011196d2b52fa0d48fb35e70990b4eb8201",
+    "OctagonSixBlock1.lean": "e46092fd42b97eac5072ae456745668c66cb54f7076642444b6661dae70fa759",
+    "OctagonSixBlock10.lean": "61982f5b2919da18a46973780823fa2c024b952c1f24fb347b8bd2cb1857b398",
+    "OctagonSixBlock2.lean": "19a48e84ad813bab6316b582c10c3ca4377ef16b1bbe6b3c1deab08b10bda93d",
+    "OctagonSixBlock3.lean": "6f8937a537ff158b9c151995b5839c64f4a9f4a41dc39cc6e01009be348d2880",
+    "OctagonSixBlock4.lean": "b02ff823d3521af63232cf44246c2b2a50c0e48a185433d2a73767eb5095310a",
+    "OctagonSixBlock5.lean": "575385875775e36ccf47204321534c411193cd50bcc87ef913d4385dbb1ff142",
+    "OctagonSixBlock6.lean": "80c7296abe2eff7328b545aaa86a80c3b1aa4b7b80dbd99667fed458bd5e125d",
+    "OctagonSixBlock7.lean": "5efbf9bee9f702f80b8e211286b1e4df3a7dc4cabe35e9f71626a273a25677e7",
+    "OctagonSixBlock8.lean": "b14325d64567aa4ab0fcd440107a8903ce6df0025a8b1bfa8bb71979b1259864",
+    "OctagonSixBlock9.lean": "24bdd6be335a51b10d9f8ac8634992e4f06f48bc22a440e12f866859a07bd5af",
+    "OctagonSixChecks.lean": "20d273f6584b7aecffeedfa879788e6d5254627ae45c78de50fd7f3901ade9c5",
+    "OctagonSixData.lean": "d6d6dac4de0054d6dcb89a4020cec8ffb475ed7e0b1d4a81845f225623a5c92b",
+    "OctagonSixFinal.lean": "71458edc3242012f588d08ad3a0a927dbccc6d8819ec766b711a8f09d57f4359",
+    "OctagonSixTransfer.lean": "4ae2e284e208303f6e14168343717b96b8ddaa0a059b14fd6b775788ec44d4b3",
+    "OctagonTransfer.lean": "03f19f8136b6382a9bb5475501cc4b08b741dda44385f6238d65460551d13474",
+    "OctagonWeightCheck.lean": "3e4431277c295c7674882667cf4cd869b8b039243a869da69984212ccc4f927b",
+    "OrderedFlips.lean": "f00b49cb8e32b23958b43ea1e7a8c06c6a28a54d243e80b7f4c51a1a67f3d079",
+    "OrdinalFactor.lean": "73cf9c693ca240318b23305eb55a7387b13941cc5ec8d50f42e5dc22f0fbc371",
+    "PackedChart.lean": "63391763c831f4098a51ebee4b5245ead291ab95d94e3701968376785bbd3967",
+    "PackedNewtonTransfer.lean": "b6b9f82a8d7a17e784738a2e053c431bd530c59e4dba5b34417d6b8819d5dc93",
+    "PairFibers.lean": "9951ce5e2108adb175445635bc2b0372e78cd1b1ff2994956e72baffd794a4f8",
+    "Pivot.lean": "1dcee04b22ea292fc5069e23d7a247d679e22d59910601cc1992b456190111db",
+    "PolygonCut.lean": "7b0b4b85ecaa8b166f6d1360eadec78d34d88f71552c9f03ddb516782e4733aa",
+    "PolygonFrame.lean": "6ec2957faf0465fb89c07f23d40dc4db0c7e468d14ca94b8a2fa320c84991add",
+    "PolymerActivity.lean": "5671ce44c9adb2d570c97e49dbb869660cccb19e6136d0a16009dc54489f48a3",
+    "PolymerComponents.lean": "9b48380ea1d282a5a423f1e4e54802664475834b304340de25218efa11d8c4af",
+    "PolymerDeletion.lean": "8f85506d1a1c8fbd51fad04c545fb1eaff26fdba4a396cffca452e4fac696aa8",
+    "PolymerFactorization.lean": "cffbc48fea03ac495366af09a4a2b1a9f90f6ce2ed16799879298abb8ddbddf8",
+    "PolymerGeometry.lean": "0a8537b889358496005f0e2261e45b8e07c596222b64277be5beb3be05254066",
+    "PolymerGrowth.lean": "906173e355036c0aa79a88472468ff6baa18aeb6e6e68fc39d9e37906defe1b9",
+    "PolymerInitial.lean": "93ef6855cc4f1e2cbec00ec7259efc0cbb4794998515bfc1de66f1f5bdbd0616",
+    "PolymerTraces.lean": "620c9d4ff132ca981c9ae8b6fcadf667136ab14f3638fba9b9ccaac4fbdc7e4c",
+    "PolymerUnits.lean": "51f26e5bd5d9c6694adc3a6f9d7a433180c75fbca7969fca1a853f87e590f8be",
+    "PolymerWeighted.lean": "8ead0738d6f96e6a588346a8c2073631c447671d90671b215bde873ea819c48c",
+    "ProductSplit.lean": "3406de44a6510670e141654d13a56cd5f68d37609f9958cecf1f8de40e46b92f",
+    "ProjectedFlip.lean": "4c25bf704a017188694ce63dd260725385790f47018a8192cc8737c817f6a493",
+    "Quad.lean": "70ee886489e7e3563601b6aa420a6aa77ea57f61017b73ed31f3c89a1e1c6ad3",
+    "README.md": "f6ad50b1b19f2e4080860d308e033e0dbdd32f64f3643d9642db0b70a2310c71",
+    "RankFourProfile.lean": "22f742e0447d30c46f1993e62b3f246c0c82326437f87948a890c48cd8b748df",
+    "RankThreeIncidence.lean": "79a95c3768bb3bd66c87b7e40986d43035af3319e0987d3e2ee4cb237aff7b23",
+    "ResidualConvolution.lean": "54dbbf0a15d1b60b15bb06dce1d2e0d0f49f2afe149763a73e634664256216da",
+    "ResidualPieces.lean": "39ede5b2c67830617313c43f922bea735d74922c6966c57df1e8acde829befed",
+    "RootTriangle.lean": "6509b704c04dc4cf4c9c4bf7564b7fe274e2cb177877cd63c29adefc33acee6d",
+    "SecondShellScalar.lean": "343adf8391beb6cdc7445ddaef1dbf03d2aa28fd2ce1b220ff095a72d54ab374",
+    "SeparatedCorrections.lean": "9960ce3ab9d0c6a62fb1365069e6e4380166b4e0d5d5380af66cc05b167097b0",
+    "SeparatedStats.lean": "0e42c391b353c5586223b0c1ea7642243793da2f887da9fe2400cbe1a19263d8",
+    "Shape.lean": "ff31e4eb311335c28616a11d9da6a25c6cdc55909870256d06f5bf4cbf31a65c",
+    "ShapeCompression.lean": "55818a2e65d13928526e75d7cbc9fc8542364f54162b0ad40a1b79b50f9e451c",
+    "ShapeLookup.lean": "cdec7e47842997a3b5a44d272f521ecef59fb4b499c41fd6a179e0d5ee3dff3a",
+    "ShapeLookupDefs.lean": "cd8ecb01de448c209609d4a598887f52c76bccfe5f1eda3f6b3d614c093d7510",
+    "ShapeRelabel.lean": "32e5609973e0f2caf3ca9c26777257dc490341f011160ebf18210cc61df211b9",
+    "ShapeReverse.lean": "40b555b4da893ff0e748da6bfc9bb248e7924c71671c8e7c2df1679dfe1baeac",
+    "ShellFibers.lean": "b1ae01380833d41f417922d7510f3b63ed643eb8b5cc409fcf25c81a0ea25af7",
+    "SignedNewton.lean": "0d158693a68e6fa630c864359931ec68fc35c1666c70993ba15c7c7627b5c41d",
+    "SignedNewtonAudit.lean": "75149414ac7b7f96903d16eb7b3d311f2b4d63206883ca52d98ebd894f2e8dc8",
+    "SixthCumulants.lean": "f7613a8efa89706a4cb6514b8d35fb865f2707c59e7cfe030bc4c3b2e80a30de",
+    "SixthGeometryTransport.lean": "b66a436cee7391e56d0b258d56237a94c1aee5352939d9ceb6a80383db228ff4",
+    "SixthRankExpansion.lean": "a2ca665172fd9ed4547ed81bab691a7865537da47c00a9b6fe89af929616bb53",
+    "SmallFaceTable.lean": "c5cabdd5c21ac15d73dd2279f50d927a13bda93583a43bd3f891a14a5d6edb01",
+    "SmallFlipCheck.lean": "60c4b21f7580ed4c20657bc42b5117b2037eaf033c939545b20ce344c4719b4b",
+    "SmallFlipMetric.lean": "4020d4fb3c2c1ac911566b835611bd0b7c164c25265024de52251bb6d9f9ae76",
+    "SmallShellProfiles.lean": "8f89fc2a3dfba216812d5e61fba70570d2bfae2cc02ad722ead077d5f8bdd654",
+    "SplitSupport.lean": "e8064411276e3111daa6a25be01fafe6b72043188f2e6b1fc395c4b521edd953",
+    "SubcubicCounts.lean": "bd62115d0a1dfa8eee66a7a2173c62242a481625414cb89e8b5ab8479d7a467e",
+    "SubcubicPaths.lean": "34a7e83af9599dd9a7034c2830e5bd7b27f43f8985fb2865449e85559b9f37f2",
+    "SupportCompression.lean": "0e29ad17df460963d053efa098a602eb767164999d1c275bb8d597f4f0c57213",
+    "SwapFree.lean": "b669ca5fd06d694e3f30ca087b5c96ebfa63922ad3e3607860f277ce3a14f43f",
+    "ThirdIsolated.lean": "f1115b13268666939feef070c8ddfa29ac471a970b79a881b7bd2c3f891ed7be",
+    "ThirdNative.lean": "adc89a6c86e9073c700de21ee61c19ba5fbf59f535fc78b181f900eb6cce9a16",
+    "ThirdShellAll.lean": "99c492c52c6bb9a13bd0babe1723b546eb513e7bd8bcc0b75ada8e7cf49f9f0d",
+    "ThirdShellInteger.lean": "c9e82d4eebc8c08e400befd73cdf3b1db2101c7098a62041ddd53138e79f6377",
+    "ThirdShellScalar.lean": "5d5710998b3eb74ffb3baa783e0f5b4ab4852deff0ac9193039337c69c461179",
+    "ThirdShellSmall.lean": "ca515cd60b836db9d3b06b3a3d84f49b4baff91f806fce2a7e5f7d1b8d855438",
+    "ThreeOrders.lean": "1ff63415960b18b0b3aa35bd3b9d3f518b49089801af4734ac5be4b98e6496bf",
+    "ThreeOrdersBound.lean": "8865360474d252741c25de94a21ea1e0716d8a8a0c370ecc81538bae99312e9f",
+    "TreeBudgets.lean": "ffc62f9f1651ec53682bb8d7fbb77fa2d6da049bb992d6b1eebc572ebdad0f3b",
+    "TreeConcretePaths.lean": "0337f185ee74581e02a1ea325e6e5131519b839bd203a0617cda5ef2e834874b",
+    "TreeLayers.lean": "656e4b5a5f2bf6bd6fbe4129371066806b4423664bca031db416ee295039cd60",
+    "TreePathFibers.lean": "7a89fbb3d4dc8de3a8d7d89c1df5e7267ec30dbb291bb5b5117113442ee18bb7",
+    "TreeShapeCounts.lean": "b0cc7adabce86e91aa4d25a8712ab71ebf8b37aac6843186f7afb6066ac20494",
+    "TreeShapeTransport.lean": "39c14d5ff2b169c7045ac988369cff2e8ceb59df298a78be12d71181da785205",
+    "TreeStarPairs.lean": "89b55524fb0316596a91cd2d32ef51f1ef154bb6a7baffd280a48c568d657941",
+    "TreeThreeStars.lean": "d4977694b6be37dd53a7aeb3150221bcbf41980c254a25178f78dfbf9b2db51d",
+    "TreeVertexPaths.lean": "d65cb62c628c8dbba1ca257148088b1ac62b7619a8a7e06e11d533de0c414ecb",
+    "TriangleFrame.lean": "da83cb6947344183e232c17f4f03052c702bfe043a65d364ab2711f3d20ddefe",
+    "TriangleParts.lean": "e850c7b4b272d7102cf08ce5fe3d346f22b7bebe250b81faef3c97ff9a0ad054",
+    "TripleIndex.lean": "1421f98ea2ac688b0eaea3473578b606cc5cc4b1161abe0090a9f554219020ea",
+    "TripleLocal.lean": "b738f63843a55c4d1da0b32f7efe069e6dc7f5e6b1842d783312ff1ecc0e73c4",
+    "TripleSums.lean": "9535609f5f5cc794fa69a7059d8fc3883aa531e4ee5c6f264dd351e9a06ce65c",
+    "TwoDeleted.lean": "1c332f5454ae6e32861c433dea1725da03861b49f6f35cef1dfc2f7432869b14",
+    "UnionWeights.lean": "56f820b805a359d387ff3a539d718cb46dbab41cecabca7217f262f3d6414a77",
+    "arithmetic.txt": "8bf6b6275526ee68216f6aabc2260066f6a0313ec5f95bdef3d61a04b73d09e9",
+    "modules.txt": "1dbacbb2e43f9d3695653ab574a03fbf58424577e026b646d83517d6f6d77924",
+    "replay.py": "f2ad59f656a4790fb155139ee824637ef9825552908fb95c278924dcf1da0b56",
+    "verify_signed_newton.py": "3580a7de7639833b5da7a932027e350f1782d4c54863819134fc11f0a85e8b09"
+  },
+  "final": true,
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "fourth_commit": "080c2085055692d29aff309c9e9fd987752e02e6",
+  "fourth_manifest_sha256": "b8356565b2db8261aa0463345e0cf546cb20edffbe05c230b6cbf580d1b29b73",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "AdjacentContraction": [
+      "CleanGeometry"
+    ],
+    "AllFlips": [
+      "MarkedPivot",
+      "FanSize"
+    ],
+    "BooleanDiff": [],
+    "CatalanTail": [
+      "InteriorSeries",
+      "Edge"
+    ],
+    "CleanGeometry": [
+      "AllFlips",
+      "PolygonFrame"
+    ],
+    "CleanMoves": [
+      "CleanGeometry",
+      "Conflict",
+      "DeletedDistance"
+    ],
+    "ClusterSizes": [
+      "PolymerGrowth"
+    ],
+    "Conflict": [
+      "Quad"
+    ],
+    "ConflictGround": [
+      "ConflictPairs"
+    ],
+    "ConflictPairs": [
+      "CleanGeometry"
+    ],
+    "ConflictTripleBounds": [
+      "ConflictPairs",
+      "Conflict",
+      "TripleLocal",
+      "IsolatedAfter",
+      "ThreeOrdersBound"
+    ],
+    "ConflictWalls": [
+      "CleanGeometry"
+    ],
+    "ConnectedModel": [
+      "LabeledPieces"
+    ],
+    "ContractionComposition": [
+      "AdjacentContraction"
+    ],
+    "CutDistance": [
+      "EveryContraction",
+      "CutRetraction"
+    ],
+    "CutFix": [
+      "CutMaps",
+      "FrameCard"
+    ],
+    "CutMaps": [
+      "PolygonCut"
+    ],
+    "CutRetraction": [
+      "CutFix",
+      "DissectionGraph",
+      "ProjectedFlip"
+    ],
+    "DeletedDistance": [
+      "FanSize"
+    ],
+    "Descent": [
+      "Geom"
+    ],
+    "DissectionGraph": [
+      "FrameCard"
+    ],
+    "Distance": [],
+    "DualBudget": [
+      "DualLinked",
+      "TreeBudgets",
+      "NativeThirdAll"
+    ],
+    "DualDegreeCounts": [
+      "DualLinked",
+      "TreeThreeStars"
+    ],
+    "DualFaces": [
+      "ConflictWalls",
+      "ShellFibers",
+      "RootTriangle"
+    ],
+    "DualFlanks": [
+      "DualFaces"
+    ],
+    "DualGraph": [
+      "DualFlanks"
+    ],
+    "DualLineGraph": [
+      "DualTree",
+      "LocalShellStats",
+      "LabeledPieces"
+    ],
+    "DualLinked": [
+      "DualLineGraph",
+      "TripleSums"
+    ],
+    "DualTree": [
+      "DualGraph"
+    ],
+    "Ear": [
+      "OMAReductions.R_mo_511219_R1"
+    ],
+    "Edge": [
+      "Fan"
+    ],
+    "EveryContraction": [
+      "OrdinalFactor",
+      "ContractionComposition"
+    ],
+    "Exchange": [
+      "Geom"
+    ],
+    "FaceSupport": [
+      "DissectionGraph"
+    ],
+    "Fan": [],
+    "FanEnumeration": [
+      "TriangleParts"
+    ],
+    "FanRecurrence": [
+      "FanSize",
+      "FirstReturn"
+    ],
+    "FanSize": [
+      "Moves"
+    ],
+    "FifthAdmissible33": [
+      "FifthBernstein33",
+      "SignedNewton"
+    ],
+    "FifthBellBudget": [
+      "LinearShellCoefficients"
+    ],
+    "FifthBellFifth": [
+      "FifthBellRankFive",
+      "FifthBellLocal"
+    ],
+    "FifthBellLocal": [
+      "ThirdShellAll",
+      "FourthQuarticLower",
+      "FourthForks",
+      "PolymerUnits",
+      "LinearNewton"
+    ],
+    "FifthBellRankFive": [
+      "FifthExactAssembly",
+      "OctagonProfiles",
+      "PolymerTraces"
+    ],
+    "FifthBernstein33": [
+      "FifthBernstein33B0",
+      "FifthBernstein33B1",
+      "FifthBernstein33B2",
+      "FifthBernstein33B3",
+      "FifthBernstein33B4",
+      "FifthBernstein33B5"
+    ],
+    "FifthBernstein33B0": [
+      "FifthBellBudget"
+    ],
+    "FifthBernstein33B1": [
+      "FifthBellBudget"
+    ],
+    "FifthBernstein33B2": [
+      "FifthBellBudget"
+    ],
+    "FifthBernstein33B3": [
+      "FifthBellBudget"
+    ],
+    "FifthBernstein33B4": [
+      "FifthBellBudget"
+    ],
+    "FifthBernstein33B5": [
+      "FifthBellBudget"
+    ],
+    "FifthConnected": [
+      "FourthQuarticLower",
+      "FifthSplit",
+      "FifthFour",
+      "OctagonTransfer",
+      "FourthFivePaths",
+      "FourthDoubleFork",
+      "FourthForks"
+    ],
+    "FifthDelayExact": [
+      "FifthFour",
+      "FifthSplit",
+      "FourthQuarticLower"
+    ],
+    "FifthExactAssembly": [
+      "FifthFinal",
+      "FifthDelayExact"
+    ],
+    "FifthFinal": [
+      "FifthSumRank",
+      "FifthConnected",
+      "FifthMixed",
+      "FifthShellPartition",
+      "FourthShellApplication"
+    ],
+    "FifthFour": [
+      "FifthLow"
+    ],
+    "FifthIncidence": [
+      "FifthLow",
+      "ConflictTripleBounds"
+    ],
+    "FifthLow": [
+      "FifthWeights"
+    ],
+    "FifthMixed": [
+      "FifthIncidence"
+    ],
+    "FifthResolved33": [
+      "FifthAdmissible33",
+      "NewtonSignedSixth"
+    ],
+    "FifthShellPartition": [
+      "FifthFour"
+    ],
+    "FifthSplit": [
+      "FifthLow"
+    ],
+    "FifthSumRank": [
+      "FifthFour"
+    ],
+    "FifthWeights": [
+      "BooleanDiff",
+      "NativeShellBounds"
+    ],
+    "FirstReturn": [
+      "CatalanTail"
+    ],
+    "Flip9Complete": [
+      "Flip9Rows",
+      "Flip9Metric"
+    ],
+    "Flip9Data": [
+      "SmallFlipCheck"
+    ],
+    "Flip9Metric": [
+      "Flip9MetricB0",
+      "Flip9MetricB1",
+      "Flip9MetricB2",
+      "Flip9MetricB3",
+      "Flip9Data"
+    ],
+    "Flip9MetricB0": [
+      "Flip9Data"
+    ],
+    "Flip9MetricB1": [
+      "Flip9Data"
+    ],
+    "Flip9MetricB2": [
+      "Flip9Data"
+    ],
+    "Flip9MetricB3": [
+      "Flip9Data"
+    ],
+    "Flip9Rows": [
+      "Flip9RowsB0",
+      "Flip9RowsB1",
+      "Flip9RowsB2",
+      "Flip9RowsB3",
+      "Flip9RowsB4",
+      "Flip9Data"
+    ],
+    "Flip9RowsB0": [
+      "Flip9Data"
+    ],
+    "Flip9RowsB1": [
+      "Flip9Data"
+    ],
+    "Flip9RowsB2": [
+      "Flip9Data"
+    ],
+    "Flip9RowsB3": [
+      "Flip9Data"
+    ],
+    "Flip9RowsB4": [
+      "Flip9Data"
+    ],
+    "ForwardWalls": [
+      "ConflictWalls"
+    ],
+    "FourChordSeparator": [
+      "AllFlips"
+    ],
+    "FourthBranchCenters": [
+      "FourthDualClass",
+      "ModelStats"
+    ],
+    "FourthDoubleFork": [
+      "FourthBranchCenters"
+    ],
+    "FourthDualClass": [
+      "DualDegreeCounts",
+      "FifthWeights"
+    ],
+    "FourthFivePaths": [
+      "FourthPathSupport",
+      "TreeShapeCounts"
+    ],
+    "FourthForks": [
+      "FourthBranchCenters"
+    ],
+    "FourthPathSupport": [
+      "FourthBranchCenters",
+      "TreePathFibers"
+    ],
+    "FourthQuarticLower": [
+      "FourthDualClass",
+      "JointQuartets"
+    ],
+    "FourthShellApplication": [
+      "FourthShellInteger",
+      "FourthQuarticLower",
+      "FourthForks",
+      "ThirdShellAll"
+    ],
+    "FourthShellCone": [
+      "ThirdShellScalar"
+    ],
+    "FourthShellInteger": [
+      "FourthShellScalar",
+      "FourthShellSmall"
+    ],
+    "FourthShellScalar": [
+      "FourthShellCone"
+    ],
+    "FourthShellSmall": [
+      "ThirdShellSmall"
+    ],
+    "FrameCard": [
+      "PolygonFrame",
+      "Geom"
+    ],
+    "FrameFlips": [
+      "OrderedFlips",
+      "DissectionGraph"
+    ],
+    "Geom": [
+      "OMAReductions.R_mo_511219_R1",
+      "Distance"
+    ],
+    "GlobalShellSums": [
+      "ShellFibers",
+      "RankFourProfile",
+      "LocalShellCorrections",
+      "RankThreeIncidence"
+    ],
+    "HeptagonChart": [
+      "LocalShellStats"
+    ],
+    "HeptagonShellTable": [
+      "HeptagonChart"
+    ],
+    "HexagonChart": [
+      "LocalShellStats"
+    ],
+    "HexagonShellTable": [
+      "HexagonChart"
+    ],
+    "IncidentBudget": [
+      "ForwardWalls",
+      "ConflictPairs"
+    ],
+    "InteriorSeries": [
+      "Fan"
+    ],
+    "IsolatedAfter": [
+      "ConflictWalls",
+      "OrderedFlips"
+    ],
+    "JointQuartets": [
+      "SeparatedCorrections",
+      "LocalShellCorrections"
+    ],
+    "JointTriples": [
+      "MinimumProfile",
+      "ProductSplit",
+      "LiftedTables",
+      "TripleIndex"
+    ],
+    "LabeledPieces": [
+      "ResidualPieces",
+      "FrameFlips"
+    ],
+    "LiftedTables": [
+      "ModelStats",
+      "HexagonShellTable",
+      "HeptagonShellTable",
+      "SmallShellProfiles"
+    ],
+    "LinearLogDerivative": [
+      "LinearSeriesMass"
+    ],
+    "LinearNewton": [
+      "LinearShellCoefficients",
+      "LinearLogDerivative"
+    ],
+    "LinearSeriesMass": [],
+    "LinearShellCoefficients": [
+      "LinearShellRatios"
+    ],
+    "LinearShellRatios": [],
+    "LocalNewtonTransport": [
+      "NewtonConnected",
+      "SixthGeometryTransport",
+      "PackedChart"
+    ],
+    "LocalShellCatalog": [
+      "FanEnumeration",
+      "ShellFibers",
+      "RankThreeIncidence"
+    ],
+    "LocalShellCorrections": [
+      "HexagonShellTable",
+      "HeptagonShellTable"
+    ],
+    "LocalShellStats": [
+      "LocalShellCatalog",
+      "ResidualConvolution"
+    ],
+    "MarkedPivot": [
+      "Moves"
+    ],
+    "MatchingSum": [
+      "GlobalShellSums"
+    ],
+    "MinimumProfile": [
+      "GlobalShellSums"
+    ],
+    "ModelStats": [
+      "ConnectedModel",
+      "LocalShellStats"
+    ],
+    "Moves": [
+      "SwapFree",
+      "Pivot",
+      "Descent",
+      "Ear"
+    ],
+    "NativeShellBounds": [
+      "TripleSums",
+      "JointQuartets"
+    ],
+    "NativeThirdAll": [
+      "ThirdNative",
+      "ThirdShellSmall"
+    ],
+    "Newton75": [
+      "NewtonRange",
+      "NewtonSize4Final",
+      "NewtonSize5Final",
+      "NewtonSize6Final",
+      "NewtonSize7Final",
+      "NewtonPacked8Final",
+      "NewtonPacked9Final"
+    ],
+    "NewtonChart": [
+      "LocalNewtonTransport"
+    ],
+    "NewtonConnected": [
+      "NewtonFootprints",
+      "FourthQuarticLower",
+      "PolymerFactorization"
+    ],
+    "NewtonFootprints": [
+      "UnionWeights",
+      "PolymerUnits",
+      "LinearNewton"
+    ],
+    "NewtonPacked8": [
+      "PackedNewtonTransfer",
+      "OctagonSixFinal"
+    ],
+    "NewtonPacked8B0": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B1": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B10": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B11": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B12": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B13": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B14": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B15": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B16": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B17": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B18": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B19": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B2": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B20": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B21": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B22": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B23": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B24": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B25": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B26": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B27": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B28": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B29": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B3": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B30": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B31": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B32": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B4": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B5": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B6": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B7": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B8": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8B9": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8Checked": [
+      "NewtonPacked8B0",
+      "NewtonPacked8B1",
+      "NewtonPacked8B2",
+      "NewtonPacked8B3",
+      "NewtonPacked8B4",
+      "NewtonPacked8B5",
+      "NewtonPacked8B6",
+      "NewtonPacked8B7",
+      "NewtonPacked8B8",
+      "NewtonPacked8B9",
+      "NewtonPacked8B10",
+      "NewtonPacked8B11",
+      "NewtonPacked8B12",
+      "NewtonPacked8B13",
+      "NewtonPacked8B14",
+      "NewtonPacked8B15",
+      "NewtonPacked8B16",
+      "NewtonPacked8B17",
+      "NewtonPacked8B18",
+      "NewtonPacked8B19",
+      "NewtonPacked8B20",
+      "NewtonPacked8B21",
+      "NewtonPacked8B22",
+      "NewtonPacked8B23",
+      "NewtonPacked8B24",
+      "NewtonPacked8B25",
+      "NewtonPacked8B26",
+      "NewtonPacked8B27",
+      "NewtonPacked8B28",
+      "NewtonPacked8B29",
+      "NewtonPacked8B30",
+      "NewtonPacked8B31",
+      "NewtonPacked8B32"
+    ],
+    "NewtonPacked8Final": [
+      "NewtonPacked8Transfer",
+      "NewtonPacked8Checked"
+    ],
+    "NewtonPacked8Transfer": [
+      "NewtonPacked8"
+    ],
+    "NewtonPacked8UB0": [
+      "NewtonPacked8Upper"
+    ],
+    "NewtonPacked8UB1": [
+      "NewtonPacked8Upper"
+    ],
+    "NewtonPacked8UB10": [
+      "NewtonPacked8Upper"
+    ],
+    "NewtonPacked8UB2": [
+      "NewtonPacked8Upper"
+    ],
+    "NewtonPacked8UB3": [
+      "NewtonPacked8Upper"
+    ],
+    "NewtonPacked8UB4": [
+      "NewtonPacked8Upper"
+    ],
+    "NewtonPacked8UB5": [
+      "NewtonPacked8Upper"
+    ],
+    "NewtonPacked8UB6": [
+      "NewtonPacked8Upper"
+    ],
+    "NewtonPacked8UB7": [
+      "NewtonPacked8Upper"
+    ],
+    "NewtonPacked8UB8": [
+      "NewtonPacked8Upper"
+    ],
+    "NewtonPacked8UB9": [
+      "NewtonPacked8Upper"
+    ],
+    "NewtonPacked8UpChecked": [
+      "NewtonPacked8UB0",
+      "NewtonPacked8UB1",
+      "NewtonPacked8UB2",
+      "NewtonPacked8UB3",
+      "NewtonPacked8UB4",
+      "NewtonPacked8UB5",
+      "NewtonPacked8UB6",
+      "NewtonPacked8UB7",
+      "NewtonPacked8UB8",
+      "NewtonPacked8UB9",
+      "NewtonPacked8UB10"
+    ],
+    "NewtonPacked8Upper": [
+      "NewtonPacked8Transfer"
+    ],
+    "NewtonPacked9": [
+      "PackedNewtonTransfer",
+      "NonagonSixFinal"
+    ],
+    "NewtonPacked9B0": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B1": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B10": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B11": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B12": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B13": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B14": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B15": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B16": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B17": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B18": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B19": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B2": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B20": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B21": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B22": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B23": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B24": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B25": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B26": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B3": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B4": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B5": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B6": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B7": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B8": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9B9": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9Checked": [
+      "NewtonPacked9B0",
+      "NewtonPacked9B1",
+      "NewtonPacked9B2",
+      "NewtonPacked9B3",
+      "NewtonPacked9B4",
+      "NewtonPacked9B5",
+      "NewtonPacked9B6",
+      "NewtonPacked9B7",
+      "NewtonPacked9B8",
+      "NewtonPacked9B9",
+      "NewtonPacked9B10",
+      "NewtonPacked9B11",
+      "NewtonPacked9B12",
+      "NewtonPacked9B13",
+      "NewtonPacked9B14",
+      "NewtonPacked9B15",
+      "NewtonPacked9B16",
+      "NewtonPacked9B17",
+      "NewtonPacked9B18",
+      "NewtonPacked9B19",
+      "NewtonPacked9B20",
+      "NewtonPacked9B21",
+      "NewtonPacked9B22",
+      "NewtonPacked9B23",
+      "NewtonPacked9B24",
+      "NewtonPacked9B25",
+      "NewtonPacked9B26"
+    ],
+    "NewtonPacked9Final": [
+      "NewtonPacked9Transfer",
+      "NewtonPacked9Checked"
+    ],
+    "NewtonPacked9Transfer": [
+      "NewtonPacked9"
+    ],
+    "NewtonPacked9UB0": [
+      "NewtonPacked9Upper"
+    ],
+    "NewtonPacked9UB1": [
+      "NewtonPacked9Upper"
+    ],
+    "NewtonPacked9UB2": [
+      "NewtonPacked9Upper"
+    ],
+    "NewtonPacked9UpChecked": [
+      "NewtonPacked9UB0",
+      "NewtonPacked9UB1",
+      "NewtonPacked9UB2"
+    ],
+    "NewtonPacked9Upper": [
+      "NewtonPacked9Transfer"
+    ],
+    "NewtonPathBudget": [
+      "FourthFivePaths",
+      "ClusterSizes",
+      "FourthForks",
+      "ThirdShellAll"
+    ],
+    "NewtonRange": [
+      "LocalNewtonTransport",
+      "ClusterSizes",
+      "FifthBellFifth"
+    ],
+    "NewtonRankTotals": [
+      "NewtonRange"
+    ],
+    "NewtonSignedSixth": [
+      "Newton75",
+      "NewtonUpperRange",
+      "NewtonPacked8UpChecked",
+      "NewtonPacked9UpChecked"
+    ],
+    "NewtonSize4Batch0": [
+      "NewtonChart",
+      "NewtonSize4Data"
+    ],
+    "NewtonSize4Data": [
+      "NewtonChart"
+    ],
+    "NewtonSize4Final": [
+      "NewtonSize4Batch0"
+    ],
+    "NewtonSize5Batch0": [
+      "NewtonChart",
+      "NewtonSize5Data"
+    ],
+    "NewtonSize5Data": [
+      "NewtonChart"
+    ],
+    "NewtonSize5Final": [
+      "NewtonSize5Batch0"
+    ],
+    "NewtonSize6Batch0": [
+      "NewtonChart",
+      "HexagonChart"
+    ],
+    "NewtonSize6Batch1": [
+      "NewtonChart",
+      "HexagonChart"
+    ],
+    "NewtonSize6Final": [
+      "NewtonSize6Batch0",
+      "NewtonSize6Batch1"
+    ],
+    "NewtonSize7Batch0": [
+      "NewtonChart",
+      "HeptagonChart"
+    ],
+    "NewtonSize7Batch1": [
+      "NewtonChart",
+      "HeptagonChart"
+    ],
+    "NewtonSize7Batch2": [
+      "NewtonChart",
+      "HeptagonChart"
+    ],
+    "NewtonSize7Batch3": [
+      "NewtonChart",
+      "HeptagonChart"
+    ],
+    "NewtonSize7Batch4": [
+      "NewtonChart",
+      "HeptagonChart"
+    ],
+    "NewtonSize7Batch5": [
+      "NewtonChart",
+      "HeptagonChart"
+    ],
+    "NewtonSize7Final": [
+      "NewtonSize7Batch0",
+      "NewtonSize7Batch1",
+      "NewtonSize7Batch2",
+      "NewtonSize7Batch3",
+      "NewtonSize7Batch4",
+      "NewtonSize7Batch5"
+    ],
+    "NewtonUpperRange": [
+      "NewtonRankTotals",
+      "NewtonPathBudget"
+    ],
+    "NonagonSixCheck0": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck1": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck10": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck11": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck12": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck13": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck14": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck15": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck16": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck17": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck18": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck19": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck2": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck20": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck21": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck22": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck23": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck24": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck25": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck26": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck3": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck4": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck5": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck6": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck7": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck8": [
+      "NonagonSixData"
+    ],
+    "NonagonSixCheck9": [
+      "NonagonSixData"
+    ],
+    "NonagonSixChecks": [
+      "NonagonSixCheck0",
+      "NonagonSixCheck1",
+      "NonagonSixCheck2",
+      "NonagonSixCheck3",
+      "NonagonSixCheck4",
+      "NonagonSixCheck5",
+      "NonagonSixCheck6",
+      "NonagonSixCheck7",
+      "NonagonSixCheck8",
+      "NonagonSixCheck9",
+      "NonagonSixCheck10",
+      "NonagonSixCheck11",
+      "NonagonSixCheck12",
+      "NonagonSixCheck13",
+      "NonagonSixCheck14",
+      "NonagonSixCheck15",
+      "NonagonSixCheck16",
+      "NonagonSixCheck17",
+      "NonagonSixCheck18",
+      "NonagonSixCheck19",
+      "NonagonSixCheck20",
+      "NonagonSixCheck21",
+      "NonagonSixCheck22",
+      "NonagonSixCheck23",
+      "NonagonSixCheck24",
+      "NonagonSixCheck25",
+      "NonagonSixCheck26"
+    ],
+    "NonagonSixData": [
+      "Flip9Complete",
+      "SixthCumulants"
+    ],
+    "NonagonSixFinal": [
+      "NonagonSixChecks",
+      "NonagonSixOutcome"
+    ],
+    "NonagonSixIsometries": [
+      "SixthGeometryTransport",
+      "NonagonSixData"
+    ],
+    "NonagonSixOutcome": [
+      "NonagonSixTransfer"
+    ],
+    "NonagonSixTransfer": [
+      "NonagonSixIsometries"
+    ],
+    "OMAReductions.R_mo_511219_R1": [
+      "OMAStatements.S_mo_511219"
+    ],
+    "OMAStatements.S_mo_511219": [],
+    "OctagonBlocks": [
+      "OctagonData"
+    ],
+    "OctagonCatalog": [
+      "LocalShellCatalog"
+    ],
+    "OctagonClasses": [
+      "OctagonMinimum"
+    ],
+    "OctagonCountCheck": [
+      "OctagonMinimum"
+    ],
+    "OctagonData": [
+      "OctagonCatalog"
+    ],
+    "OctagonDifferences": [
+      "OctagonBlocks"
+    ],
+    "OctagonMetric": [
+      "OctagonMetricBlock0",
+      "OctagonMetricBlock1",
+      "OctagonMetricBlock2",
+      "OctagonMetricBlock3",
+      "OctagonMetricBlock4",
+      "OctagonMetricBlock5",
+      "OctagonMetricBlock6",
+      "OctagonMetricBlock7",
+      "OctagonMetricBlock8",
+      "OctagonMetricBlock9",
+      "OctagonMetricBlock10"
+    ],
+    "OctagonMetricBlock0": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock1": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock10": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock2": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock3": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock4": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock5": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock6": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock7": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock8": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricBlock9": [
+      "OctagonMetricTest"
+    ],
+    "OctagonMetricTest": [
+      "OctagonBlocks"
+    ],
+    "OctagonMinimum": [
+      "OctagonBlocks",
+      "BooleanDiff"
+    ],
+    "OctagonNeighbors": [
+      "OctagonBlocks"
+    ],
+    "OctagonProfileCheck": [
+      "OctagonClasses"
+    ],
+    "OctagonProfiles": [
+      "OctagonProfileCheck",
+      "OctagonTransfer"
+    ],
+    "OctagonSixBlock0": [
+      "OctagonSixData"
+    ],
+    "OctagonSixBlock1": [
+      "OctagonSixData"
+    ],
+    "OctagonSixBlock10": [
+      "OctagonSixData"
+    ],
+    "OctagonSixBlock2": [
+      "OctagonSixData"
+    ],
+    "OctagonSixBlock3": [
+      "OctagonSixData"
+    ],
+    "OctagonSixBlock4": [
+      "OctagonSixData"
+    ],
+    "OctagonSixBlock5": [
+      "OctagonSixData"
+    ],
+    "OctagonSixBlock6": [
+      "OctagonSixData"
+    ],
+    "OctagonSixBlock7": [
+      "OctagonSixData"
+    ],
+    "OctagonSixBlock8": [
+      "OctagonSixData"
+    ],
+    "OctagonSixBlock9": [
+      "OctagonSixData"
+    ],
+    "OctagonSixChecks": [
+      "OctagonSixBlock0",
+      "OctagonSixBlock1",
+      "OctagonSixBlock2",
+      "OctagonSixBlock3",
+      "OctagonSixBlock4",
+      "OctagonSixBlock5",
+      "OctagonSixBlock6",
+      "OctagonSixBlock7",
+      "OctagonSixBlock8",
+      "OctagonSixBlock9",
+      "OctagonSixBlock10"
+    ],
+    "OctagonSixData": [
+      "OctagonProfiles",
+      "SixthCumulants"
+    ],
+    "OctagonSixFinal": [
+      "OctagonSixChecks",
+      "OctagonSixTransfer"
+    ],
+    "OctagonSixTransfer": [
+      "OctagonSixData"
+    ],
+    "OctagonTransfer": [
+      "OctagonDifferences",
+      "OctagonNeighbors",
+      "OctagonMetric",
+      "OctagonCountCheck",
+      "OctagonWeightCheck",
+      "FifthLow"
+    ],
+    "OctagonWeightCheck": [
+      "OctagonMinimum"
+    ],
+    "OrderedFlips": [
+      "CleanMoves"
+    ],
+    "OrdinalFactor": [],
+    "PackedChart": [],
+    "PackedNewtonTransfer": [
+      "NewtonChart"
+    ],
+    "PairFibers": [
+      "OrderedFlips",
+      "TwoDeleted",
+      "ConflictPairs"
+    ],
+    "Pivot": [
+      "Shape"
+    ],
+    "PolygonCut": [
+      "PolygonFrame"
+    ],
+    "PolygonFrame": [
+      "OMAReductions.R_mo_511219_R1"
+    ],
+    "PolymerActivity": [
+      "PolymerGeometry",
+      "FanEnumeration"
+    ],
+    "PolymerComponents": [
+      "PolymerGeometry"
+    ],
+    "PolymerDeletion": [
+      "PolymerFactorization",
+      "PolymerComponents"
+    ],
+    "PolymerFactorization": [
+      "PolymerGeometry"
+    ],
+    "PolymerGeometry": [
+      "FourthQuarticLower",
+      "GlobalShellSums"
+    ],
+    "PolymerGrowth": [
+      "PolymerDeletion",
+      "Conflict"
+    ],
+    "PolymerInitial": [
+      "PolymerActivity",
+      "PolymerWeighted"
+    ],
+    "PolymerTraces": [
+      "PolymerGrowth"
+    ],
+    "PolymerUnits": [
+      "PolymerInitial",
+      "PolymerTraces",
+      "IncidentBudget"
+    ],
+    "PolymerWeighted": [
+      "PolymerActivity",
+      "LinearSeriesMass"
+    ],
+    "ProductSplit": [
+      "ModelStats"
+    ],
+    "ProjectedFlip": [
+      "CleanGeometry"
+    ],
+    "Quad": [
+      "Shape"
+    ],
+    "RankFourProfile": [
+      "ResidualPieces",
+      "HexagonShellTable",
+      "HeptagonShellTable",
+      "SmallShellProfiles"
+    ],
+    "RankThreeIncidence": [
+      "SecondShellScalar"
+    ],
+    "ResidualConvolution": [
+      "CutDistance",
+      "FaceSupport"
+    ],
+    "ResidualPieces": [
+      "ResidualConvolution",
+      "SplitSupport"
+    ],
+    "RootTriangle": [
+      "Geom"
+    ],
+    "SecondShellScalar": [],
+    "SeparatedCorrections": [
+      "SeparatedStats"
+    ],
+    "SeparatedStats": [
+      "JointTriples",
+      "MatchingSum",
+      "ConflictGround"
+    ],
+    "Shape": [
+      "Exchange"
+    ],
+    "ShapeCompression": [
+      "SupportCompression",
+      "ShapeLookup"
+    ],
+    "ShapeLookup": [
+      "ShapeReverse"
+    ],
+    "ShapeLookupDefs": [],
+    "ShapeRelabel": [
+      "ShapeLookupDefs"
+    ],
+    "ShapeReverse": [
+      "ShapeRelabel"
+    ],
+    "ShellFibers": [
+      "PairFibers"
+    ],
+    "SignedNewton": [
+      "NewtonRange"
+    ],
+    "SignedNewtonAudit": [
+      "FifthResolved33"
+    ],
+    "SixthCumulants": [
+      "SixthRankExpansion"
+    ],
+    "SixthGeometryTransport": [
+      "SixthCumulants",
+      "SmallFlipMetric"
+    ],
+    "SixthRankExpansion": [
+      "FifthExactAssembly"
+    ],
+    "SmallFaceTable": [
+      "FanEnumeration"
+    ],
+    "SmallFlipCheck": [
+      "SmallFlipMetric"
+    ],
+    "SmallFlipMetric": [
+      "LocalShellCatalog",
+      "AllFlips"
+    ],
+    "SmallShellProfiles": [
+      "SmallFaceTable",
+      "ResidualConvolution",
+      "TwoDeleted"
+    ],
+    "SplitSupport": [
+      "FaceSupport"
+    ],
+    "SubcubicCounts": [],
+    "SubcubicPaths": [
+      "SubcubicCounts"
+    ],
+    "SupportCompression": [
+      "ShapeRelabel"
+    ],
+    "SwapFree": [
+      "Quad"
+    ],
+    "ThirdIsolated": [],
+    "ThirdNative": [
+      "NativeShellBounds",
+      "ThirdShellInteger"
+    ],
+    "ThirdShellAll": [
+      "DualBudget",
+      "DualDegreeCounts",
+      "TreeShapeCounts"
+    ],
+    "ThirdShellInteger": [
+      "ThirdShellScalar"
+    ],
+    "ThirdShellScalar": [],
+    "ThirdShellSmall": [
+      "ThirdShellInteger"
+    ],
+    "ThreeOrders": [
+      "OrderedFlips",
+      "TwoDeleted"
+    ],
+    "ThreeOrdersBound": [
+      "OrderedFlips",
+      "ThirdIsolated"
+    ],
+    "TreeBudgets": [
+      "TreeLayers"
+    ],
+    "TreeConcretePaths": [
+      "TreeVertexPaths",
+      "ShapeLookupDefs"
+    ],
+    "TreeLayers": [
+      "SubcubicPaths"
+    ],
+    "TreePathFibers": [
+      "TreeBudgets"
+    ],
+    "TreeShapeCounts": [
+      "ShapeCompression",
+      "TreeConcretePaths",
+      "TreeShapeTransport"
+    ],
+    "TreeShapeTransport": [
+      "ShapeRelabel",
+      "TreeVertexPaths",
+      "DualLinked"
+    ],
+    "TreeStarPairs": [
+      "DualLineGraph",
+      "SubcubicCounts"
+    ],
+    "TreeThreeStars": [
+      "TreeStarPairs"
+    ],
+    "TreeVertexPaths": [
+      "TreePathFibers"
+    ],
+    "TriangleFrame": [
+      "PolygonFrame",
+      "RootTriangle"
+    ],
+    "TriangleParts": [
+      "TriangleFrame",
+      "FrameCard",
+      "FanRecurrence"
+    ],
+    "TripleIndex": [
+      "ShellFibers",
+      "RankThreeIncidence",
+      "ThreeOrders"
+    ],
+    "TripleLocal": [
+      "RankThreeIncidence"
+    ],
+    "TripleSums": [
+      "JointTriples",
+      "MatchingSum",
+      "ConflictGround"
+    ],
+    "TwoDeleted": [
+      "FourChordSeparator",
+      "DeletedDistance"
+    ],
+    "UnionWeights": [
+      "BooleanDiff"
+    ]
+  },
+  "pins": {
+    "lake-manifest.json": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "schema": 1
+}

@@ -1,0 +1,3 @@
+d=32: 432 exact controls; minimum -2001821507/34359738368
+d=33: 432 exact controls; minimum 27974972147/468802872747
+The signed Newton box gives strict fifth-shell log concavity for d >= 33.
