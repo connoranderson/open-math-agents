@@ -1,0 +1,46 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Compiled Erdos827Bound.Links
+Compiled WedgeDefs
+Compiled CycleGeometry
+Compiled SevenBoolean
+Compiled Hyperbola
+Compiled FiveBase
+Compiled FiveCollision
+Compiled SevenDefs
+Compiled SevenPart0
+Compiled SevenPart1
+Compiled SevenPart2
+Compiled SevenPart3
+Compiled SevenPart4
+Compiled SevenPart5
+Compiled SevenPart6
+Compiled SevenPart7
+Compiled SevenGood
+Compiled HyperbolaGeometry
+Compiled GeometryBridge
+Compiled ConicTwentyFive
+Compiled Similarity
+Compiled PencilBound
+Compiled RadiusAPI
+Compiled ChordDirections
+Compiled Erdos827Bound.FourGeometry
+Compiled Erdos827Bound.FourWeakGeometry
+Compiled ConvexLiftRows
+Compiled ConvexFiveDirections
+Compiled ConvexFiveModel
+Compiled ConvexFivePlane
+Compiled ConvexChordLift
+Compiled ConvexPentagonGeometry
+Compiled Erdos827Bound.FourInfiniteRadius
+Compiled ChordWeak
+Compiled ExtremeOrderGeometry
+Compiled ExtremeOrderFive
+Compiled ConvexUnordered
+'ConvexFiveDirections.good_quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexChordLift.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexFivePlane.rainbow_pentagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexFiveOrder.ordered_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexFiveOrder.ordered_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexFivePlane.unordered_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexFivePlane.any_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seven endpoint axiom audits passed.

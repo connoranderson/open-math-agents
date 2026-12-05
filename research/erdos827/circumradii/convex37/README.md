@@ -4,6 +4,8 @@ Every strictly convex 37-gon with no four vertices on a circle contains **at lea
 
 The key count charges each pair of equal-radius triangles sharing a chord to a total projective angle of $\pi$ at its two remaining vertices. The angle budget controls short chords. Counting both degree-two and positive-degree vertices in the radius classes of a fixed apex then bounds the number of equal-radius pairs meeting at the apex.
 
+Every five-vertex subset of a finite set in convex position now has a native plane proof that at least one of its four-vertex facets is rainbow. The kernel theorem builds the cyclic ordering from the unordered sites. [Proof and replay](plane/README.md) · [Unordered geometric theorem](plane/lean/ConvexUnordered.lean)
+
 ## What was verified
 
 | Result | Verification |
