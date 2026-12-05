@@ -1,3 +1,9 @@
+import TwelveObstruction
+import Erdos827Bound.EvenConic
+import Erdos827Bound.HeavyDeficiency
+import Erdos827Bound.AggregateYield
+import SharpThreshold
+import Erdos827Bound.GPEightYield
 import NineConsequences
 import Erdos827Bound.ElevenDouble
 import Erdos827Bound.HeavySaturation
@@ -58,3 +64,20 @@ import HyperbolaPencil
 #print axioms ConicExtent.at_59
 #print axioms ConicExtent.eighteen_hundred_sixty_eight_at_60
 #print axioms RectangularCircumradii.Signed.Eight.hyperbola_thirteen_eight
+#print axioms SharpHyperbola.least_point_threshold
+#print axioms SharpHyperbola.least_magnitude_threshold
+#print axioms RectangularCircumradii.CounterEight.sixteen_witness
+#print axioms RectangularCircumradii.Signed.GPEight.rainbow_of_eight_magnitudes
+#print axioms RectangularCircumradii.Signed.GPEight.eight_dichotomy
+#print axioms GPMagnitude.at_25_on_conic
+#print axioms GPMagnitude.at_59
+#print axioms GPMagnitude.at_60
+#print axioms GPMagnitude.at_37
+#print axioms GPMagnitude.heavy_apices_at_37
+#print axioms HyperbolaPasch.twelve_point_obstruction
+#print axioms HyperbolaPasch.thirteen_le_n_five
+#print axioms GPMagnitude.at_34_on_conic
+#print axioms GPMagnitude.at_60_direct
+#print axioms ErdosThirtySeven.heavy_saturation_tradeoff
+#print axioms ErdosThirtySeven.extremal_fifty_seven
+#print axioms FanStability.at_59_aggregate
